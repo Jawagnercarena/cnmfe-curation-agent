@@ -35,3 +35,13 @@ FEATURE_VERSION = 2
 # with ring_contrast forced to 0 and hiconf from the companion 13-col model
 # (bootstrap_preagent honours this; BLA/DG_AL leave it unset = zero-fill).
 BOOTSTRAP_V2B = "b0"
+
+# ADVISORY dim-session flag (noise_flag.py; user 2026-11-29).  The watcher
+# measures each new movie's relative noise after the parameters are final and
+# logs whether it would call the session dim (noise_rel >= NOISE_FLAG_CUT, seed
+# NOISE_FLAG_DIM_SEED) next to the seed the run actually uses.  It changes no
+# parameter: min_corr stays hand-set in config/param_overrides.json.  The cut is
+# calibrated on cohort-5 AVG5x 8-bit movies only (agent/eval/cohort5_2026-09/
+# LOG.md 2026-11-29); remove both lines to switch the check off.
+NOISE_FLAG_CUT = 0.19
+NOISE_FLAG_DIM_SEED = 0.60
