@@ -263,6 +263,16 @@ def process_session(task_dir: Path, tif_path: Path):
     # 4. Estimate min_corr, min_pnr, bd from saved Cn and pnr images
     all_params = param_estimator.estimate_all_params(session_name, session_dir, slog)
 
+    # 4b. Advisory dim-session flag (noise_flag.py): logs and writes
+    # noise_flag.json only, changes no parameter, never stops the run.  Areas
+    # without NOISE_FLAG_CUT in their config skip it.
+    try:
+        import config as area_config
+        import noise_flag
+        noise_flag.watcher_hook(area_config, session_name, session_dir, all_params, slog)
+    except Exception as e:
+        slog(f"  [NOISE] advisory check skipped: {type(e).__name__}: {e}")
+
     # 5. Full headless CNMFe run
     full_ok = run_cnmfe.run_full_cnmfe(session_name, session_dir, all_params, slog)
     if not full_ok:
