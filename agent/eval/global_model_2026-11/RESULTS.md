@@ -378,6 +378,20 @@ are not comparable between blocks.
   PR-AUC column; Amendment 2, the post hoc budget analysis); its hash differs
   from the frozen one for those reasons only. Neither touches a rule.
 
+## Next: prospective confirmation on the 3odor returns (frozen 2026-11-30)
+
+`CONFIRM_3ODOR.md` is a second pre-registration, written and sealed on 11-30
+11:36 before any of the 64 staged cohort-5 3odor sessions was pushed or
+labelled. It freezes the deployed XGBoost (a copy), one CNN fit on the whole
+11-29 pool, and two policies with thresholds from the standing rule: raise
+the XGBoost threshold to 0.04, or keep 0.02 and let the blend reject below
+0.08 on top. Because those sessions are curated at 0.02, the extra junk each
+policy removes and the extra kept cells it loses are measured without bias
+once the labels are back. `s8_confirm.py score` stores each session's scores
+(16 of 64 at the freeze, all before any label existed); hashes are in
+`results/confirm_3odor/manifest.json`. The evaluation script is still to be
+written, against the definitions in that file.
+
 ## Not done in this round
 
 No deployment code and no refreshed Stage 3 brief; no ensemble; no tuning; no

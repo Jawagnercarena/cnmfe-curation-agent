@@ -1,0 +1,13 @@
+{
+ "source": "C:/code/CNMF_E_LEGACY_BIANE_CLAUDE/agent/model/vCA1/classifier.joblib",
+ "sha256": "ca82bdb34821c635d1c0b099b743ac66962da6326ce3e676a4152ae354477e41",
+ "bytes": 1003023,
+ "source_mtime": "2026-11-29T19:27:15",
+ "copied": "2026-11-30T11:29:53",
+ "model_type": "xgboost",
+ "reject_threshold": 0.02,
+ "n_features": 35,
+ "feature_version": 2,
+ "n_sessions": 225,
+ "agent_weight": 5.0
+}

@@ -1,0 +1,5 @@
+[11-30 11:34:36] CHECK 3odor/AVG5x-TSeries-07072026-pnb98-450um-3z-000             98 rows (fully reviewed) candidates same, images same, traces same, trace lengths same, neighbours same | max score difference 0.0e+00 -> ok
+[11-30 11:34:36] CHECK 3odor/AVG5x-TSeries-022326-pnb88-145um-35z-000              20 rows (censored) candidates same, images same, traces same, trace lengths same, neighbours same | max score difference 0.0e+00 -> ok
+[11-30 11:34:36] CHECK 2tones/AVG5x-TSeries-101425-pnb88-115um-35z-000             34 rows (fully reviewed) candidates same, images same, traces same, trace lengths same, neighbours same | max score difference 0.0e+00 -> ok
+[11-30 11:34:37] CHECK 2tones/AVG5x-TSeries-100925-pnb88-153um-33z-000             44 rows (censored) candidates same, images same, traces same, trace lengths same, neighbours same | max score difference 0.0e+00 -> ok
+[11-30 11:34:37] INPUT PARITY PASSED

@@ -1,0 +1,4 @@
+[11-30 11:30:04] corpus vCA1_raw_corpus_gm1129.h5: 63326 rows; frozen rows with CNN input 63326 of 63326 expected
+[11-30 11:32:02] parity with the queue's unit: {'unit': 'C0 P vCA1 seed 42', 'n_rows': 8696, 'n_train': 47084, 'max_abs_diff': 0.0, 'median_abs_diff': 0.0, 'corr': 1.0, 'auc_reviewed_mine': 0.9248313021536786, 'auc_reviewed_queue': 0.9248313021536786}
+[11-30 11:34:22] fit: 55832 training rows (8106 kept), loss 0.4644 -> 0.3147; in-sample {'n_rows': 11610, 'auc_reviewed': 0.9378589912827903, 'corr_with_out_of_fold_seed42': 0.9861017686013883, 'auc_reviewed_out_of_fold_seed42': 0.9266513599008347}
+[11-30 11:34:24] frozen CNN: cnn_vCA1.pt (sha256 64e33ba389fa); read back, max difference on 2000 rows 0.00e+00
