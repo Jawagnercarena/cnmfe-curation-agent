@@ -1,0 +1,13 @@
+[20:50:31] corpus BLA: C:/Users/julia/.conda/envs/ACORN/python.exe -B C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\algo_bakeoff_2026-09\prep_raw_corpus2.py --area BLA --tag gm1129 --patch 32 --out-root D:\Julian_CNMFe
+[20:54:45]    [20:54:25]   190/198 sessions, 48748 rows, 233s
+[20:54:45]    [20:54:43]   198/198 sessions, 52622 rows, 251s
+[20:54:45]    [20:54:44] BLA/gm1129: 52622 rows (52370 with a neighbour; corr quartiles [0.35815025866031647, 0.47086721658706665, 0.5785515308380127]), 198 sessions, 252s -> D:\Julian_CNMFe\BLA\.feature_expansion\_raw_corpus\BLA_raw_corpus_gm1129.h5
+[20:54:45] corpus vCA1: C:/Users/julia/.conda/envs/ACORN/python.exe -B C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\algo_bakeoff_2026-09\prep_raw_corpus2.py --area vCA1 --tag gm1129 --patch 32 --out-root D:\Julian_CNMFe
+[20:59:45]    [20:59:30]   220/225 sessions, 60154 rows, 284s
+[20:59:45]    [20:59:44]   225/225 sessions, 63326 rows, 297s
+[20:59:45]    [20:59:44] vCA1/gm1129: 63326 rows (63014 with a neighbour; corr quartiles [0.3541470766067505, 0.47944721579551697, 0.5853972136974335]), 225 sessions, 298s -> D:\Julian_CNMFe\vCA1\.feature_expansion\_raw_corpus\vCA1_raw_corpus_gm1129.h5
+[20:59:45] corpus DG_AL: C:/Users/julia/.conda/envs/ACORN/python.exe -B C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\algo_bakeoff_2026-09\prep_raw_corpus2.py --area DG_AL --tag gm1129 --patch 32 --out-root D:\Julian_CNMFe
+[21:00:01]    [20:59:55]   10/17 sessions, 1296 rows, 9s
+[21:00:01]    [21:00:01]   17/17 sessions, 2025 rows, 14s
+[21:00:01]    [21:00:01] DG_AL/gm1129: 2025 rows (2009 with a neighbour; corr quartiles [0.11746670305728912, 0.17536383867263794, 0.2531752288341522]), 17 sessions, 14s -> D:\Julian_CNMFe\DG_AL\.feature_expansion\_raw_corpus\DG_AL_raw_corpus_gm1129.h5
+[21:00:01] corpus build done; now run --verify-corpus --tag gm1129 with the same python

@@ -1,0 +1,90 @@
+{
+ "arm": "C0",
+ "view": "S",
+ "area": "vCA1",
+ "seed": 7,
+ "variant": "fixed12+nbtrace",
+ "cfg": {
+  "val_bs_frac": 0.0,
+  "epochs": 25,
+  "fixed_epochs": 12,
+  "ens": 1,
+  "corpus": "v2",
+  "nb": true,
+  "patience": 5,
+  "batch": 256,
+  "lr": 0.001
+ },
+ "smoke": false,
+ "corpus_tag": "gm1129",
+ "torch": "2.11.0+cu128",
+ "device": "NVIDIA GeForce RTX 5060 Ti",
+ "seconds": 602.3,
+ "fits": [
+  {
+   "n_train": 53109,
+   "n_train_pos": 7468,
+   "spw": 4.477022058823529,
+   "loss_last": 0.30688368529081345,
+   "epochs": 12,
+   "model_seed": 4207,
+   "fold": 0,
+   "agw": {
+    "vCA1": 5.0
+   }
+  },
+  {
+   "n_train": 54071,
+   "n_train_pos": 7714,
+   "spw": 4.367236467236467,
+   "loss_last": 0.3036478982078579,
+   "epochs": 12,
+   "model_seed": 4208,
+   "fold": 1,
+   "agw": {
+    "vCA1": 5.0
+   }
+  },
+  {
+   "n_train": 53468,
+   "n_train_pos": 7490,
+   "spw": 4.549604382227632,
+   "loss_last": 0.3163655206347196,
+   "epochs": 12,
+   "model_seed": 4209,
+   "fold": 2,
+   "agw": {
+    "vCA1": 5.0
+   }
+  },
+  {
+   "n_train": 53208,
+   "n_train_pos": 7408,
+   "spw": 4.610486891385768,
+   "loss_last": 0.30999876057299286,
+   "epochs": 12,
+   "model_seed": 4210,
+   "fold": 3,
+   "agw": {
+    "vCA1": 5.0
+   }
+  },
+  {
+   "n_train": 53694,
+   "n_train_pos": 7620,
+   "spw": 4.404566744730679,
+   "loss_last": 0.31390557956127896,
+   "epochs": 12,
+   "model_seed": 4211,
+   "fold": 4,
+   "agw": {
+    "vCA1": 5.0
+   }
+  }
+ ],
+ "scored_rows": {
+  "vCA1": 12365
+ },
+ "readme_sha256": "25990dcf7f9362f6edfffbc6b00ed4157cd4d0b4b96578d641b3fcb0d4c936a9",
+ "written": "2026-11-30T01:01:13"
+}

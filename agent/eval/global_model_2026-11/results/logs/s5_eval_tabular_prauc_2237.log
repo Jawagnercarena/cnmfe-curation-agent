@@ -1,0 +1,626 @@
+# Global model validation -- tables
+
+Generated 2026-11-29T22:37:18 by `s5_eval.py` from `results/scores/`. Rules: `README.md` (sha256 at the freeze 25990dcf7f93; now 6306da5bddbc -- CHANGED SINCE THE FREEZE, see Amendments).
+
+Arms with scores: T0 (A, Asept, P, S, Ssept); T1 (A, Asept, P, S, Ssept, X); T0aa (A, S); T0c13 (A, S); T1c13 (A, S, X); T0nb (A, S); T1nb (A, S)
+
+PENDING (no score file yet): C0, C1
+
+## Verdicts
+
+- **G2 BLA**: pending (no CNN scores)
+- **G2 vCA1**: pending (no CNN scores)
+- **G3 T1 vs T0**: **WORSE**
+    - BLA|S: WORSE -- AUC -0.0049 [-0.0074, -0.0024], junk at matched false auto-reject +1.2 pp [-2.3, +3.6]
+    - BLA|A: NOT WORSE -- AUC -0.0003 [-0.0029, +0.0023], junk at matched false auto-reject +2.9 pp [+0.1, +5.9]
+    - vCA1|S: WORSE -- AUC -0.0008 [-0.0030, +0.0014], junk at matched false auto-reject -2.0 pp [-5.6, -0.8]
+    - vCA1|A: WORSE -- AUC +0.0019 [-0.0007, +0.0044], junk at matched false auto-reject -2.6 pp [-6.9, +0.1]
+- **G3 B1 vs B0**: **pending**
+- **G1 T0**: **FAIL** -- animals held out: 10.0 of 1464 kept missed = 0.68% (worst seed 0.82%, 95% bound 1.16%), junk caught 38.6%; cohort 5 with September training: threshold 0.03, 24.0 of 485 = 4.95% (worst 5.57%), junk caught 63.5%
+- **G1 T1**: **FAIL** -- animals held out: 10.0 of 1464 kept missed = 0.68% (worst seed 0.89%, 95% bound 1.16%), junk caught 36.5%; cohort 5 with September training: threshold 0.05, 32.4 of 485 = 6.68% (worst 7.42%), junk caught 67.0%
+
+## Cells
+
+Per arm: reviewed AUC (mean over seeds); false auto-reject and junk caught at the area's deployed threshold (not comparable across arms whose score scale differs); junk at T0's false auto-reject (matched); the standing-rule threshold on this block and junk at it; difference to T0 with the 90% session-bootstrap interval. Each arm is compared with T0 on the rows both score.
+
+AUC is ROC-AUC with a kept cell as the positive class. PR-AUC junk (report-only, README Amendment 1; it gates nothing) is the average precision with a reviewed delete as the positive class and a low score meaning junk: the precision of an auto-reject list averaged over how much of the junk it has reached. Its chance level is the junk share of the block, printed in each heading, so it is not comparable between blocks or areas; '(n/N)' counts the seeds with a positive difference.
+
+### BLA, view A, all (87 sessions, 2676 kept, 10100 reviewed deletes; reference threshold 0.04; junk share 0.791)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9009 | 0.0009 | 1.00% | 32.5% | 33.7% | 0.03 | 0.76% / 27.8% | - | - | 0.9700 | - | - |
+| T1 | 8 | 0.9006 | 0.0010 | 0.25% | 24.6% | 36.6% | 0.07 | 0.77% / 34.0% | -0.0003 [-0.0029, +0.0023] (3/8) | +2.9 [+0.1, +5.9] | 0.9707 | +0.0007 [-0.0001, +0.0016] (8/8) | - |
+
+### BLA, view A, censored (80 sessions, 2409 kept, 9564 reviewed deletes; reference threshold 0.04; junk share 0.799)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9062 | 0.0009 | 0.87% | 32.1% | 33.4% | 0.03 | 0.73% / 27.5% | - | - | 0.9730 | - | - |
+| T1 | 8 | 0.9055 | 0.0011 | 0.22% | 24.6% | 36.2% | 0.07 | 0.69% / 33.9% | -0.0007 [n/a, n/a] (3/8) | +2.9 [n/a, n/a] | 0.9736 | +0.0006 [n/a, n/a] (8/8) | - |
+
+### BLA, view A, fully_reviewed (7 sessions, 267 kept, 536 reviewed deletes; reference threshold 0.04; junk share 0.667)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.8896 | 0.0038 | 2.25% | 38.7% | 42.3% | 0.02 | 0.09% / 25.6% | - | - | 0.9408 | - | - |
+| T1 | 8 | 0.8799 | 0.0042 | 0.56% | 25.2% | 43.3% | 0.03 | 0.42% / 21.7% | -0.0097 [-0.0143, -0.0023] (1/8) | +1.0 [-11.2, +8.3] | 0.9360 | -0.0048 [-0.0098, +0.0002] (1/8) | - |
+
+### BLA, view P, all (6 sessions, 58 kept, 841 reviewed deletes; reference threshold 0.04; junk share 0.935)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9421 | 0.0019 | 0.00% | 36.8% | 77.3% | 0.12 | 0.00% / 57.4% | - | - | 0.9959 | - | - |
+| T1 | 8 | 0.9414 | 0.0014 | 0.00% | 34.8% | 76.3% | 0.12 | 0.00% / 55.3% | -0.0008 [-0.0060, +0.0031] (4/8) | -1.0 [-5.1, +1.0] | 0.9958 | -0.0001 [-0.0005, +0.0002] (4/8) | - |
+
+### BLA, view P, censored (6 sessions, 58 kept, 841 reviewed deletes; reference threshold 0.04; junk share 0.935)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9421 | 0.0019 | 0.00% | 36.8% | 77.3% | 0.12 | 0.00% / 57.4% | - | - | 0.9959 | - | - |
+| T1 | 8 | 0.9414 | 0.0014 | 0.00% | 34.8% | 76.3% | 0.12 | 0.00% / 55.3% | -0.0008 [n/a, n/a] (4/8) | -1.0 [n/a, n/a] | 0.9958 | -0.0001 [n/a, n/a] (4/8) | - |
+
+### BLA, view S, all (87 sessions, 2676 kept, 10100 reviewed deletes; reference threshold 0.04; junk share 0.791)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9119 | 0.0008 | 0.70% | 33.3% | 33.7% | 0.04 | 0.70% / 33.3% | - | - | 0.9737 | - | - |
+| T1 | 8 | 0.9070 | 0.0007 | 0.30% | 25.5% | 34.9% | 0.07 | 0.75% / 35.4% | -0.0049 [-0.0074, -0.0024] (0/8) | +1.2 [-2.3, +3.6] | 0.9726 | -0.0012 [-0.0021, -0.0003] (0/8) | - |
+
+### BLA, view S, censored (80 sessions, 2409 kept, 9564 reviewed deletes; reference threshold 0.04; junk share 0.799)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9149 | 0.0006 | 0.74% | 33.1% | 33.7% | 0.04 | 0.74% / 33.1% | - | - | 0.9758 | - | - |
+| T1 | 8 | 0.9108 | 0.0004 | 0.29% | 25.5% | 36.2% | 0.07 | 0.73% / 35.4% | -0.0042 [n/a, n/a] (0/8) | +2.5 [n/a, n/a] | 0.9750 | -0.0008 [n/a, n/a] (0/8) | - |
+
+### BLA, view S, fully_reviewed (7 sessions, 267 kept, 536 reviewed deletes; reference threshold 0.04; junk share 0.667)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9074 | 0.0058 | 0.33% | 36.4% | 38.6% | 0.03 | 0.09% / 31.7% | - | - | 0.9520 | - | - |
+| T1 | 8 | 0.8906 | 0.0049 | 0.42% | 25.0% | 27.5% | 0.05 | 0.51% / 28.5% | -0.0169 [-0.0222, -0.0054] (0/8) | -11.1 [-22.5, -4.8] | 0.9420 | -0.0100 [-0.0138, -0.0034] (0/8) | - |
+
+### BLA, view X, all (87 sessions, 2676 kept, 10100 reviewed deletes; reference threshold 0.04; junk share 0.791)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9119 | 0.0008 | 0.70% | 33.3% | 33.7% | 0.04 | 0.70% / 33.3% | - | - | 0.9737 | - | - |
+| T1 | 8 | 0.8937 | 0.0005 | 0.70% | 26.9% | 27.3% | 0.04 | 0.70% / 26.9% | -0.0182 [-0.0227, -0.0136] (0/8) | -6.4 [-11.0, -2.0] | 0.9679 | -0.0058 [-0.0078, -0.0040] (0/8) | - |
+
+### BLA, view X, censored (80 sessions, 2409 kept, 9564 reviewed deletes; reference threshold 0.04; junk share 0.799)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9149 | 0.0006 | 0.74% | 33.1% | 33.7% | 0.04 | 0.74% / 33.1% | - | - | 0.9758 | - | - |
+| T1 | 8 | 0.8984 | 0.0005 | 0.66% | 26.9% | 29.2% | 0.05 | 0.82% / 30.5% | -0.0166 [n/a, n/a] (0/8) | -4.5 [n/a, n/a] | 0.9708 | -0.0049 [n/a, n/a] (0/8) | - |
+
+### BLA, view X, fully_reviewed (7 sessions, 267 kept, 536 reviewed deletes; reference threshold 0.04; junk share 0.667)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9074 | 0.0058 | 0.33% | 36.4% | 38.6% | 0.03 | 0.09% / 31.7% | - | - | 0.9520 | - | - |
+| T1 | 8 | 0.8642 | 0.0014 | 1.03% | 26.8% | 20.3% | 0.025 | 0.56% / 20.0% | -0.0433 [-0.0549, -0.0276] (0/8) | -18.3 [-26.8, -9.1] | 0.9252 | -0.0268 [-0.0358, -0.0112] (0/8) | - |
+
+### DG_AL, view A, all (17 sessions, 1028 kept, 997 reviewed deletes; reference threshold 0.05; junk share 0.492)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.8638 | 0.0011 | 4.37% | 43.2% | 43.4% | 0.005 | 0.38% / 13.5% | - | - | 0.8591 | - | - |
+| T1 | 8 | 0.8954 | 0.0019 | 0.00% | 11.1% | 52.3% | 0.1 | 0.64% / 21.4% | +0.0315 [+0.0201, +0.0415] (8/8) | +8.9 [+0.9, +15.0] | 0.8929 | +0.0338 [+0.0188, +0.0466] (8/8) | - |
+
+### DG_AL, view A, fully_reviewed (17 sessions, 1028 kept, 997 reviewed deletes; reference threshold 0.05; junk share 0.492)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.8638 | 0.0011 | 4.37% | 43.2% | 43.4% | 0.005 | 0.38% / 13.5% | - | - | 0.8591 | - | - |
+| T1 | 8 | 0.8954 | 0.0019 | 0.00% | 11.1% | 52.3% | 0.1 | 0.64% / 21.4% | +0.0315 [+0.0201, +0.0415] (8/8) | +8.9 [+0.9, +15.0] | 0.8929 | +0.0338 [+0.0188, +0.0466] (8/8) | - |
+
+### DG_AL, view S, all (17 sessions, 1028 kept, 997 reviewed deletes; reference threshold 0.05; junk share 0.492)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.8941 | 0.0068 | 2.54% | 42.6% | 43.2% | 0.01 | 0.45% / 17.7% | - | - | 0.8922 | - | - |
+| T1 | 8 | 0.9023 | 0.0038 | 0.01% | 10.8% | 47.3% | 0.1 | 0.44% / 22.2% | +0.0082 [+0.0021, +0.0140] (8/8) | +4.1 [-3.8, +6.3] | 0.9030 | +0.0108 [+0.0013, +0.0197] (8/8) | - |
+
+### DG_AL, view S, fully_reviewed (17 sessions, 1028 kept, 997 reviewed deletes; reference threshold 0.05; junk share 0.492)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.8941 | 0.0068 | 2.54% | 42.6% | 43.2% | 0.01 | 0.45% / 17.7% | - | - | 0.8922 | - | - |
+| T1 | 8 | 0.9023 | 0.0038 | 0.01% | 10.8% | 47.3% | 0.1 | 0.44% / 22.2% | +0.0082 [+0.0021, +0.0140] (8/8) | +4.1 [-3.8, +6.3] | 0.9030 | +0.0108 [+0.0013, +0.0197] (8/8) | - |
+
+### DG_AL, view X, all (17 sessions, 1028 kept, 997 reviewed deletes; reference threshold 0.05; junk share 0.492)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.8941 | 0.0068 | 2.54% | 42.6% | 43.2% | 0.01 | 0.45% / 17.7% | - | - | 0.8922 | - | - |
+| T1 | 8 | 0.8756 | 0.0025 | 2.42% | 34.8% | 35.3% | 0.02 | 0.52% / 14.0% | -0.0186 [-0.0303, -0.0068] (0/8) | -8.0 [-16.8, -1.6] | 0.8703 | -0.0219 [-0.0376, -0.0072] (0/8) | - |
+
+### DG_AL, view X, fully_reviewed (17 sessions, 1028 kept, 997 reviewed deletes; reference threshold 0.05; junk share 0.492)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.8941 | 0.0068 | 2.54% | 42.6% | 43.2% | 0.01 | 0.45% / 17.7% | - | - | 0.8922 | - | - |
+| T1 | 8 | 0.8756 | 0.0025 | 2.42% | 34.8% | 35.3% | 0.02 | 0.52% / 14.0% | -0.0186 [-0.0303, -0.0068] (0/8) | -8.0 [-16.8, -1.6] | 0.8703 | -0.0219 [-0.0376, -0.0072] (0/8) | - |
+
+### vCA1, view A, all (92 sessions, 2830 kept, 8780 reviewed deletes; reference threshold 0.02; junk share 0.756)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9199 | 0.0020 | 0.33% | 22.8% | 23.9% | 0.03 | 0.59% / 29.7% | - | - | 0.9712 | - | - |
+| T1 | 8 | 0.9197 | 0.0014 | 0.13% | 16.4% | 22.0% | 0.04 | 0.61% / 28.6% | -0.0002 [-0.0020, +0.0017] (3/8) | -1.8 [-5.4, +0.3] | 0.9707 | -0.0005 [-0.0013, +0.0004] (1/8) | - |
+
+### vCA1, view A, censored (43 sessions, 1366 kept, 3603 reviewed deletes; reference threshold 0.02; junk share 0.725)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9096 | 0.0018 | 0.31% | 10.8% | 13.0% | 0.03 | 0.61% / 18.3% | - | - | 0.9589 | - | - |
+| T1 | 8 | 0.9069 | 0.0019 | 0.21% | 5.9% | 10.4% | 0.04 | 0.59% / 17.6% | -0.0027 [n/a, n/a] (0/8) | -2.6 [n/a, n/a] | 0.9566 | -0.0024 [n/a, n/a] (0/8) | - |
+
+### vCA1, view A, cohort5_censored (28 sessions, 1139 kept, 3120 reviewed deletes; reference threshold 0.02; junk share 0.733)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9181 | 0.0016 | 0.37% | 11.5% | 14.1% | 0.03 | 0.68% / 19.7% | - | - | 0.9634 | - | - |
+| T1 | 8 | 0.9146 | 0.0012 | 0.25% | 6.2% | 13.0% | 0.04 | 0.63% / 19.0% | -0.0035 [n/a, n/a] (0/8) | -1.1 [n/a, n/a] | 0.9608 | -0.0026 [n/a, n/a] (0/8) | - |
+
+### vCA1, view A, cohort5_fully_reviewed (15 sessions, 485 kept, 2129 reviewed deletes; reference threshold 0.02; junk share 0.814)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9429 | 0.0011 | 0.54% | 36.2% | 39.4% | 0.025 | 0.70% / 39.9% | - | - | 0.9855 | - | - |
+| T1 | 8 | 0.9395 | 0.0019 | 0.00% | 29.5% | 37.7% | 0.025 | 0.28% / 33.5% | -0.0034 [-0.0059, -0.0007] (0/8) | -1.6 [-9.5, +1.4] | 0.9847 | -0.0009 [-0.0018, -0.0001] (0/8) | - |
+
+### vCA1, view A, fully_reviewed (49 sessions, 1464 kept, 5177 reviewed deletes; reference threshold 0.02; junk share 0.780)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9282 | 0.0019 | 0.35% | 31.2% | 33.3% | 0.03 | 0.57% / 37.6% | - | - | 0.9781 | - | - |
+| T1 | 8 | 0.9301 | 0.0011 | 0.05% | 23.8% | 30.6% | 0.04 | 0.61% / 36.2% | +0.0019 [-0.0007, +0.0044] (8/8) | -2.6 [-6.9, +0.1] | 0.9785 | +0.0004 [-0.0005, +0.0013] (7/8) | - |
+
+### vCA1, view A, other_animals_fully_reviewed (34 sessions, 979 kept, 3048 reviewed deletes; reference threshold 0.02; junk share 0.757)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9210 | 0.0020 | 0.26% | 27.7% | 32.5% | 0.04 | 0.65% / 38.6% | - | - | 0.9728 | - | - |
+| T1 | 8 | 0.9270 | 0.0008 | 0.08% | 19.8% | 28.6% | 0.06 | 0.75% / 38.9% | +0.0060 [n/a, n/a] (8/8) | -3.9 [n/a, n/a] | 0.9746 | +0.0018 [n/a, n/a] (8/8) | - |
+
+### vCA1, view P, all (53 sessions, 1896 kept, 6045 reviewed deletes; reference threshold 0.02; junk share 0.761)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9040 | 0.0011 | 2.36% | 43.8% | 43.8% | 0.005 | 0.31% / 15.3% | - | - | 0.9643 | - | - |
+| T1 | 8 | 0.9032 | 0.0008 | 1.64% | 35.1% | 41.2% | 0.01 | 0.53% / 19.3% | -0.0008 [-0.0033, +0.0015] (1/8) | -2.5 [-5.9, +0.2] | 0.9638 | -0.0005 [-0.0017, +0.0008] (1/8) | - |
+
+### vCA1, view P, censored (33 sessions, 1275 kept, 3400 reviewed deletes; reference threshold 0.02; junk share 0.727)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.8967 | 0.0012 | 2.44% | 37.1% | 37.1% | 0.005 | 0.36% / 6.8% | - | - | 0.9507 | - | - |
+| T1 | 8 | 0.8965 | 0.0012 | 1.69% | 28.2% | 35.2% | 0.01 | 0.55% / 11.6% | -0.0002 [n/a, n/a] (3/8) | -1.9 [n/a, n/a] | 0.9512 | +0.0005 [n/a, n/a] (4/8) | - |
+
+### vCA1, view P, cohort5_censored (28 sessions, 1139 kept, 3120 reviewed deletes; reference threshold 0.02; junk share 0.733)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.8981 | 0.0013 | 2.72% | 38.8% | 38.8% | 0.005 | 0.41% / 7.2% | - | - | 0.9520 | - | - |
+| T1 | 8 | 0.8996 | 0.0012 | 1.83% | 30.1% | 38.1% | 0.01 | 0.61% / 12.5% | +0.0015 [n/a, n/a] (7/8) | -0.7 [n/a, n/a] | 0.9536 | +0.0015 [n/a, n/a] (8/8) | - |
+
+### vCA1, view P, cohort5_fully_reviewed (15 sessions, 485 kept, 2129 reviewed deletes; reference threshold 0.02; junk share 0.814)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9152 | 0.0011 | 2.81% | 56.2% | 56.9% | 0.005 | 0.26% / 28.7% | - | - | 0.9782 | - | - |
+| T1 | 8 | 0.9126 | 0.0010 | 1.96% | 48.3% | 54.0% | 0.01 | 0.64% / 32.5% | -0.0026 [-0.0074, +0.0021] (0/8) | -2.9 [-8.4, +2.5] | 0.9773 | -0.0009 [-0.0027, +0.0007] (0/8) | - |
+
+### vCA1, view P, fully_reviewed (20 sessions, 621 kept, 2645 reviewed deletes; reference threshold 0.02; junk share 0.810)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9136 | 0.0012 | 2.19% | 52.4% | 53.1% | 0.005 | 0.20% / 26.3% | - | - | 0.9772 | - | - |
+| T1 | 8 | 0.9120 | 0.0009 | 1.53% | 43.8% | 49.5% | 0.01 | 0.50% / 29.1% | -0.0016 [-0.0063, +0.0028] (0/8) | -3.5 [-8.7, +1.8] | 0.9764 | -0.0007 [-0.0024, +0.0009] (0/8) | - |
+
+### vCA1, view P, other_animals_fully_reviewed (5 sessions, 136 kept, 516 reviewed deletes; reference threshold 0.02; junk share 0.791)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9357 | 0.0014 | 0.00% | 36.6% | 44.7% | 0.03 | 0.18% / 43.8% | - | - | 0.9812 | - | - |
+| T1 | 8 | 0.9454 | 0.0011 | 0.00% | 25.3% | 46.5% | 0.05 | 0.28% / 47.6% | +0.0097 [n/a, n/a] (8/8) | +1.8 [n/a, n/a] | 0.9844 | +0.0032 [n/a, n/a] (8/8) | - |
+
+### vCA1, view S, all (92 sessions, 2830 kept, 8780 reviewed deletes; reference threshold 0.02; junk share 0.756)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9279 | 0.0007 | 0.19% | 22.6% | 23.3% | 0.04 | 0.59% / 34.8% | - | - | 0.9743 | - | - |
+| T1 | 8 | 0.9250 | 0.0004 | 0.10% | 16.6% | 20.7% | 0.05 | 0.76% / 33.3% | -0.0029 [-0.0044, -0.0013] (0/8) | -2.6 [-6.0, -1.2] | 0.9729 | -0.0013 [-0.0020, -0.0006] (0/8) | - |
+
+### vCA1, view S, censored (43 sessions, 1366 kept, 3603 reviewed deletes; reference threshold 0.02; junk share 0.725)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9205 | 0.0006 | 0.14% | 10.6% | 12.4% | 0.05 | 0.84% / 29.4% | - | - | 0.9647 | - | - |
+| T1 | 8 | 0.9152 | 0.0009 | 0.12% | 5.8% | 7.2% | 0.05 | 0.77% / 22.7% | -0.0052 [n/a, n/a] (0/8) | -5.2 [n/a, n/a] | 0.9612 | -0.0034 [n/a, n/a] (0/8) | - |
+
+### vCA1, view S, cohort5_censored (28 sessions, 1139 kept, 3120 reviewed deletes; reference threshold 0.02; junk share 0.733)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9257 | 0.0008 | 0.16% | 11.2% | 13.1% | 0.04 | 0.64% / 26.0% | - | - | 0.9679 | - | - |
+| T1 | 8 | 0.9210 | 0.0009 | 0.13% | 6.1% | 8.3% | 0.05 | 0.77% / 24.2% | -0.0047 [n/a, n/a] (0/8) | -4.9 [n/a, n/a] | 0.9650 | -0.0029 [n/a, n/a] (0/8) | - |
+
+### vCA1, view S, cohort5_fully_reviewed (15 sessions, 485 kept, 2129 reviewed deletes; reference threshold 0.02; junk share 0.814)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9477 | 0.0013 | 0.28% | 35.4% | 38.3% | 0.03 | 0.62% / 42.0% | - | - | 0.9870 | - | - |
+| T1 | 8 | 0.9438 | 0.0007 | 0.05% | 29.0% | 37.6% | 0.03 | 0.26% / 36.2% | -0.0039 [-0.0064, -0.0013] (0/8) | -0.7 [-5.1, +0.8] | 0.9859 | -0.0010 [-0.0019, -0.0003] (0/8) | - |
+
+### vCA1, view S, fully_reviewed (49 sessions, 1464 kept, 5177 reviewed deletes; reference threshold 0.02; junk share 0.780)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9338 | 0.0009 | 0.25% | 30.9% | 32.8% | 0.04 | 0.62% / 42.0% | - | - | 0.9798 | - | - |
+| T1 | 8 | 0.9330 | 0.0002 | 0.09% | 24.1% | 30.8% | 0.05 | 0.76% / 40.6% | -0.0008 [-0.0030, +0.0014] (1/8) | -2.0 [-5.6, -0.8] | 0.9795 | -0.0004 [-0.0011, +0.0004] (1/8) | - |
+
+### vCA1, view S, other_animals_fully_reviewed (34 sessions, 979 kept, 3048 reviewed deletes; reference threshold 0.02; junk share 0.757)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9261 | 0.0008 | 0.23% | 27.8% | 32.6% | 0.04 | 0.50% / 38.8% | - | - | 0.9744 | - | - |
+| T1 | 8 | 0.9286 | 0.0004 | 0.10% | 20.7% | 27.1% | 0.06 | 0.72% / 39.8% | +0.0024 [n/a, n/a] (8/8) | -5.6 [n/a, n/a] | 0.9750 | +0.0006 [n/a, n/a] (7/8) | - |
+
+### vCA1, view X, all (92 sessions, 2830 kept, 8780 reviewed deletes; reference threshold 0.02; junk share 0.756)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9279 | 0.0007 | 0.19% | 22.6% | 23.3% | 0.04 | 0.59% / 34.8% | - | - | 0.9743 | - | - |
+| T1 | 8 | 0.8903 | 0.0012 | 2.07% | 36.8% | 13.0% | 0.01 | 0.57% / 22.3% | -0.0376 [-0.0448, -0.0300] (0/8) | -10.3 [-13.7, -6.7] | 0.9585 | -0.0158 [-0.0195, -0.0122] (0/8) | - |
+
+### vCA1, view X, censored (43 sessions, 1366 kept, 3603 reviewed deletes; reference threshold 0.02; junk share 0.725)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9205 | 0.0006 | 0.14% | 10.6% | 12.4% | 0.05 | 0.84% / 29.4% | - | - | 0.9647 | - | - |
+| T1 | 8 | 0.8854 | 0.0012 | 3.15% | 35.0% | 7.1% | 0.01 | 0.82% / 17.9% | -0.0351 [n/a, n/a] (0/8) | -5.3 [n/a, n/a] | 0.9458 | -0.0189 [n/a, n/a] (0/8) | - |
+
+### vCA1, view X, cohort5_censored (28 sessions, 1139 kept, 3120 reviewed deletes; reference threshold 0.02; junk share 0.733)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9257 | 0.0008 | 0.16% | 11.2% | 13.1% | 0.04 | 0.64% / 26.0% | - | - | 0.9679 | - | - |
+| T1 | 8 | 0.8928 | 0.0013 | 3.63% | 38.4% | 7.9% | 0.005 | 0.12% / 7.2% | -0.0328 [n/a, n/a] (0/8) | -5.3 [n/a, n/a] | 0.9505 | -0.0174 [n/a, n/a] (0/8) | - |
+
+### vCA1, view X, cohort5_fully_reviewed (15 sessions, 485 kept, 2129 reviewed deletes; reference threshold 0.02; junk share 0.814)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9477 | 0.0013 | 0.28% | 35.4% | 38.3% | 0.03 | 0.62% / 42.0% | - | - | 0.9870 | - | - |
+| T1 | 8 | 0.9042 | 0.0021 | 2.99% | 52.7% | 23.7% | 0.005 | 0.21% / 23.0% | -0.0435 [-0.0557, -0.0298] (0/8) | -14.6 [-23.3, -5.5] | 0.9748 | -0.0122 [-0.0162, -0.0078] (0/8) | - |
+
+### vCA1, view X, fully_reviewed (49 sessions, 1464 kept, 5177 reviewed deletes; reference threshold 0.02; junk share 0.780)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9338 | 0.0009 | 0.25% | 30.9% | 32.8% | 0.04 | 0.62% / 42.0% | - | - | 0.9798 | - | - |
+| T1 | 8 | 0.9046 | 0.0012 | 1.07% | 38.0% | 20.4% | 0.015 | 0.67% / 32.4% | -0.0292 [-0.0418, -0.0172] (0/8) | -12.4 [-19.6, -2.4] | 0.9692 | -0.0107 [-0.0152, -0.0063] (0/8) | - |
+
+### vCA1, view X, other_animals_fully_reviewed (34 sessions, 979 kept, 3048 reviewed deletes; reference threshold 0.02; junk share 0.757)
+
+| arm | seeds | AUC | AUC sd | far at T | junk at T | junk at T0 far | rule T | far / junk at rule T | AUC vs T0 [90%] | junk vs T0 [90%] | PR-AUC junk | PR-AUC junk vs T0 [90%] | CNN missing |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 8 | 0.9261 | 0.0008 | 0.23% | 27.8% | 32.6% | 0.04 | 0.50% / 38.8% | - | - | 0.9744 | - | - |
+| T1 | 8 | 0.9253 | 0.0006 | 0.11% | 27.8% | 31.0% | 0.04 | 0.77% / 40.0% | -0.0008 [n/a, n/a] (3/8) | -1.6 [n/a, n/a] | 0.9741 | -0.0003 [n/a, n/a] (3/8) | - |
+
+## Side lanes (primary block of each area; new - reference, mean over seeds)
+
+| area, view | comparison | AUC | min seed | seeds positive | junk at matched false auto-reject | PR-AUC junk (seeds positive) |
+|---|---|---|---|---|---|---|
+| BLA, A | T0aa-T0 | +0.0007 | -0.0001 | 7/8 | +0.4 pp | +0.0003 (8/8) |
+| BLA, A | T0c13-T0 | -0.0159 | -0.0212 | 0/8 | -1.5 pp | -0.0045 (0/8) |
+| BLA, A | T1c13-T0c13 | -0.0044 | -0.0073 | 0/8 | -2.7 pp | -0.0021 (0/8) |
+| BLA, A | T0nb-T0 | -0.0008 | -0.0017 | 0/8 | +0.1 pp | -0.0000 (5/8) |
+| BLA, A | T1nb-T0nb | -0.0005 | -0.0022 | 2/8 | +3.3 pp | +0.0005 (6/8) |
+| BLA, A | T1-T0 | -0.0003 | -0.0016 | 3/8 | +2.9 pp | +0.0007 (8/8) |
+| BLA, S | T0aa-T0 | +0.0001 | -0.0011 | 4/8 | -1.0 pp | +0.0000 (3/8) |
+| BLA, S | T0c13-T0 | -0.0147 | -0.0156 | 0/8 | -4.3 pp | -0.0045 (0/8) |
+| BLA, S | T1c13-T0c13 | -0.0077 | -0.0088 | 0/8 | -4.6 pp | -0.0030 (0/8) |
+| BLA, S | T0nb-T0 | -0.0014 | -0.0022 | 1/8 | -0.3 pp | -0.0003 (1/8) |
+| BLA, S | T1nb-T0nb | -0.0046 | -0.0058 | 0/8 | +3.4 pp | -0.0010 (0/8) |
+| BLA, S | T1-T0 | -0.0049 | -0.0062 | 0/8 | +1.2 pp | -0.0012 (0/8) |
+| DG_AL, A | T0aa-T0 | +0.0000 | -0.0024 | 5/8 | +0.9 pp | +0.0008 (6/8) |
+| DG_AL, A | T0c13-T0 | +0.0000 | +0.0000 | 0/8 | +0.0 pp | +0.0000 (0/8) |
+| DG_AL, A | T1c13-T0c13 | -0.0065 | -0.0113 | 0/8 | -9.4 pp | -0.0118 (0/8) |
+| DG_AL, A | T1-T0 | +0.0315 | +0.0292 | 8/8 | +8.9 pp | +0.0338 (8/8) |
+| DG_AL, S | T0aa-T0 | -0.0014 | -0.0046 | 2/8 | -1.1 pp | -0.0014 (3/8) |
+| DG_AL, S | T0c13-T0 | +0.0000 | +0.0000 | 0/8 | +0.0 pp | +0.0000 (0/8) |
+| DG_AL, S | T1c13-T0c13 | -0.0165 | -0.0219 | 0/8 | -8.9 pp | -0.0213 (0/8) |
+| DG_AL, S | T1-T0 | +0.0082 | +0.0030 | 8/8 | +4.1 pp | +0.0108 (8/8) |
+| vCA1, A | T0aa-T0 | +0.0001 | -0.0007 | 4/8 | -1.2 pp | -0.0000 (4/8) |
+| vCA1, A | T0c13-T0 | -0.0394 | -0.0423 | 0/8 | -4.5 pp | -0.0125 (0/8) |
+| vCA1, A | T1c13-T0c13 | +0.0143 | +0.0116 | 8/8 | -4.6 pp | +0.0038 (8/8) |
+| vCA1, A | T0nb-T0 | -0.0010 | -0.0016 | 0/8 | -0.3 pp | -0.0003 (0/8) |
+| vCA1, A | T1nb-T0nb | +0.0022 | +0.0007 | 8/8 | -1.5 pp | +0.0005 (7/8) |
+| vCA1, A | T1-T0 | +0.0019 | +0.0003 | 8/8 | -2.6 pp | +0.0004 (7/8) |
+| vCA1, S | T0aa-T0 | -0.0000 | -0.0009 | 2/8 | -0.9 pp | -0.0000 (2/8) |
+| vCA1, S | T0c13-T0 | -0.0258 | -0.0277 | 0/8 | -7.2 pp | -0.0084 (0/8) |
+| vCA1, S | T1c13-T0c13 | +0.0038 | +0.0031 | 8/8 | -0.4 pp | +0.0011 (8/8) |
+| vCA1, S | T0nb-T0 | -0.0010 | -0.0019 | 0/8 | -0.4 pp | -0.0003 (0/8) |
+| vCA1, S | T1nb-T0nb | -0.0006 | -0.0023 | 1/8 | -0.7 pp | -0.0002 (1/8) |
+| vCA1, S | T1-T0 | -0.0008 | -0.0019 | 1/8 | -2.0 pp | -0.0004 (1/8) |
+
+## G1 detail: thresholds chosen without the animal
+
+**BLA T0**, animals held out: 2.6 of 267 kept (0.98%), junk caught 33.3% of 536
+
+| animal | threshold | fully reviewed sessions | kept | missed (mean / worst seed) | junk caught |
+|---|---|---|---|---|---|
+| bla12 | 0.03 | 3 | 149 | 1.6 / 4 | 35.5% of 306 |
+| bla16 | 0.03 | 1 | 16 | 0.0 / 0 | 49.2% of 45 |
+| bla21 | 0.03 | 1 | 50 | 1.0 / 1 | 31.2% of 48 |
+| bla36 | 0.03 | 0 | 0 | 0.0 / 0 | - |
+| bla37 | 0.025 | 0 | 0 | 0.0 / 0 | - |
+| bla8 | 0.025 | 2 | 52 | 0.0 / 0 | 23.8% of 137 |
+
+**BLA T1**, animals held out: 4.0 of 267 kept (1.50%), junk caught 34.7% of 536
+
+| animal | threshold | fully reviewed sessions | kept | missed (mean / worst seed) | junk caught |
+|---|---|---|---|---|---|
+| bla12 | 0.07 | 3 | 149 | 3.5 / 5 | 39.1% of 306 |
+| bla16 | 0.07 | 1 | 16 | 0.0 / 0 | 35.8% of 45 |
+| bla21 | 0.07 | 1 | 50 | 0.5 / 1 | 43.0% of 48 |
+| bla36 | 0.07 | 0 | 0 | 0.0 / 0 | - |
+| bla37 | 0.06 | 0 | 0 | 0.0 / 0 | - |
+| bla8 | 0.06 | 2 | 52 | 0.0 / 0 | 21.5% of 137 |
+
+**vCA1 T0**, animals held out: 10.0 of 1464 kept (0.68%), junk caught 38.6% of 5177
+
+| animal | threshold | fully reviewed sessions | kept | missed (mean / worst seed) | junk caught |
+|---|---|---|---|---|---|
+| pnb102 | 0.03 | 3 | 104 | 0.1 / 1 | 44.2% of 471 |
+| pnb104 | 0.03 | 2 | 63 | 0.1 / 1 | 35.9% of 274 |
+| pnb105 | 0.03 | 2 | 58 | 0.0 / 0 | 46.3% of 344 |
+| pnb106 | 0.04 | 2 | 21 | 0.0 / 0 | 46.5% of 357 |
+| pnb109 | 0.04 | 2 | 106 | 4.4 / 6 | 53.2% of 278 |
+| pnb88 | 0.03 | 1 | 19 | 0.0 / 0 | 10.8% of 15 |
+| pnb97 | 0.03 | 9 | 206 | 1.0 / 1 | 32.9% of 994 |
+| pnb98 | 0.03 | 24 | 754 | 3.0 / 5 | 34.5% of 2039 |
+| pnb99 | 0.04 | 4 | 133 | 1.4 / 2 | 46.0% of 405 |
+
+**vCA1 T1**, animals held out: 10.0 of 1464 kept (0.68%), junk caught 36.5% of 5177
+
+| animal | threshold | fully reviewed sessions | kept | missed (mean / worst seed) | junk caught |
+|---|---|---|---|---|---|
+| pnb102 | 0.04 | 3 | 104 | 0.0 / 0 | 39.3% of 471 |
+| pnb104 | 0.04 | 2 | 63 | 0.1 / 1 | 33.8% of 274 |
+| pnb105 | 0.04 | 2 | 58 | 0.0 / 0 | 47.2% of 344 |
+| pnb106 | 0.04 | 2 | 21 | 0.0 / 0 | 44.3% of 357 |
+| pnb109 | 0.05 | 2 | 106 | 4.2 / 6 | 53.2% of 278 |
+| pnb88 | 0.04 | 1 | 19 | 0.0 / 0 | 6.7% of 15 |
+| pnb97 | 0.04 | 9 | 206 | 1.6 / 2 | 31.8% of 994 |
+| pnb98 | 0.04 | 24 | 754 | 2.5 / 3 | 31.8% of 2039 |
+| pnb99 | 0.04 | 4 | 133 | 1.5 / 2 | 43.9% of 405 |
+
+**DG_AL T0**, animals held out: 14.0 of 1028 kept (1.36%), junk caught 19.3% of 997
+
+| animal | threshold | fully reviewed sessions | kept | missed (mean / worst seed) | junk caught |
+|---|---|---|---|---|---|
+| DG6D | 0.005 | 10 | 619 | 1.1 / 2 | 8.1% of 657 |
+| DG6E | 0.015 | 7 | 409 | 12.9 / 16 | 41.0% of 340 |
+
+**DG_AL T1**, animals held out: 7.4 of 1028 kept (0.72%), junk caught 22.0% of 997
+
+| animal | threshold | fully reviewed sessions | kept | missed (mean / worst seed) | junk caught |
+|---|---|---|---|---|---|
+| DG6D | 0.09 | 10 | 619 | 2.2 / 3 | 15.3% of 657 |
+| DG6E | 0.12 | 7 | 409 | 5.1 / 7 | 35.0% of 340 |
+
+## Reviewed AUC by group (mean over seeds)
+
+**BLA, A, animal**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| bla12 | 12 (3) | 541 | 0.9108 | 0.9079 |
+| bla16 | 9 (1) | 169 | 0.9112 | 0.9030 |
+| bla21 | 4 (1) | 106 | 0.8573 | 0.8644 |
+| bla36 | 31 (0) | 748 | 0.9035 | 0.9031 |
+| bla37 | 20 (0) | 783 | 0.9148 | 0.9189 |
+| bla8 | 11 (2) | 329 | 0.9049 | 0.9002 |
+
+**BLA, A, prep**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| BLA | 87 (7) | 2676 | 0.9009 | 0.9006 |
+
+**BLA, A, reviewer**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| Alisia | 8 (0) | 162 | 0.9216 | 0.9213 |
+| Aneesh | 21 (0) | 754 | 0.9165 | 0.9241 |
+| Julian | 28 (7) | 1008 | 0.8890 | 0.8810 |
+| Taylor | 30 (0) | 752 | 0.9304 | 0.9323 |
+
+**BLA, A, seed_lt_070**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| 0.70 or above | 85 (5) | 2641 | 0.9015 | 0.9009 |
+| below 0.70 | 2 (2) | 35 | 0.9221 | 0.9008 |
+
+**BLA, S, animal**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| bla12 | 12 (3) | 541 | 0.9231 | 0.9126 |
+| bla16 | 9 (1) | 169 | 0.9125 | 0.9038 |
+| bla21 | 4 (1) | 106 | 0.8604 | 0.8656 |
+| bla36 | 31 (0) | 748 | 0.9066 | 0.9040 |
+| bla37 | 20 (0) | 783 | 0.9221 | 0.9212 |
+| bla8 | 11 (2) | 329 | 0.9081 | 0.9017 |
+
+**BLA, S, prep**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| BLA | 87 (7) | 2676 | 0.9119 | 0.9070 |
+
+**BLA, S, reviewer**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| Alisia | 8 (0) | 162 | 0.9257 | 0.9221 |
+| Aneesh | 21 (0) | 754 | 0.9260 | 0.9266 |
+| Julian | 28 (7) | 1008 | 0.8953 | 0.8836 |
+| Taylor | 30 (0) | 752 | 0.9378 | 0.9369 |
+
+**BLA, S, seed_lt_070**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| 0.70 or above | 85 (5) | 2641 | 0.9126 | 0.9073 |
+| below 0.70 | 2 (2) | 35 | 0.9316 | 0.9153 |
+
+**DG_AL, A, animal**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| DG6D | 10 (10) | 619 | 0.8621 | 0.8946 |
+| DG6E | 7 (7) | 409 | 0.8830 | 0.9030 |
+
+**DG_AL, A, prep**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| DG_AL | 17 (17) | 1028 | 0.8638 | 0.8954 |
+
+**DG_AL, A, reviewer**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| Alisia | 1 (1) | 60 | 0.8620 | 0.8568 |
+| Aneesh | 5 (5) | 300 | 0.9157 | 0.9373 |
+| Julian | 2 (2) | 110 | 0.8481 | 0.8763 |
+| Taylor | 9 (9) | 558 | 0.8772 | 0.9014 |
+
+**DG_AL, A, seed_lt_070**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| 0.70 or above | 17 (17) | 1028 | 0.8638 | 0.8954 |
+
+**DG_AL, S, animal**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| DG6D | 10 (10) | 619 | 0.9016 | 0.9061 |
+| DG6E | 7 (7) | 409 | 0.8883 | 0.9017 |
+
+**DG_AL, S, prep**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| DG_AL | 17 (17) | 1028 | 0.8941 | 0.9023 |
+
+**DG_AL, S, reviewer**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| Alisia | 1 (1) | 60 | 0.8556 | 0.8497 |
+| Aneesh | 5 (5) | 300 | 0.9237 | 0.9397 |
+| Julian | 2 (2) | 110 | 0.8971 | 0.8946 |
+| Taylor | 9 (9) | 558 | 0.9077 | 0.9102 |
+
+**DG_AL, S, seed_lt_070**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| 0.70 or above | 17 (17) | 1028 | 0.8941 | 0.9023 |
+
+**vCA1, A, animal**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| pnb102 | 8 (3) | 337 | 0.9286 | 0.9306 |
+| pnb104 | 6 (2) | 168 | 0.9297 | 0.9199 |
+| pnb105 | 8 (2) | 273 | 0.9443 | 0.9374 |
+| pnb106 | 6 (2) | 92 | 0.9268 | 0.9208 |
+| pnb109 | 7 (2) | 440 | 0.9142 | 0.9102 |
+| pnb88 | 11 (1) | 110 | 0.8393 | 0.8401 |
+| pnb97 | 12 (9) | 274 | 0.9155 | 0.9207 |
+| pnb98 | 26 (24) | 822 | 0.9173 | 0.9241 |
+| pnb99 | 8 (4) | 314 | 0.9197 | 0.9187 |
+
+**vCA1, A, prep**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| old | 11 (1) | 110 | 0.8393 | 0.8401 |
+| retro | 81 (48) | 2720 | 0.9221 | 0.9220 |
+
+**vCA1, A, reviewer**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+|  | 2 (0) | 70 | 0.8657 | 0.8900 |
+| Alisia | 11 (2) | 247 | 0.9233 | 0.9185 |
+| Aneesh | 15 (15) | 476 | 0.9135 | 0.9148 |
+| Julian | 11 (1) | 110 | 0.8393 | 0.8401 |
+| Taylor | 46 (31) | 1694 | 0.9235 | 0.9243 |
+| Yawen | 7 (0) | 233 | 0.9338 | 0.9236 |
+
+**vCA1, A, seed_lt_070**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| 0.70 or above | 81 (45) | 2478 | 0.9168 | 0.9177 |
+| below 0.70 | 11 (4) | 352 | 0.9409 | 0.9349 |
+
+**vCA1, S, animal**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| pnb102 | 8 (3) | 337 | 0.9324 | 0.9322 |
+| pnb104 | 6 (2) | 168 | 0.9334 | 0.9231 |
+| pnb105 | 8 (2) | 273 | 0.9514 | 0.9446 |
+| pnb106 | 6 (2) | 92 | 0.9281 | 0.9217 |
+| pnb109 | 7 (2) | 440 | 0.9182 | 0.9133 |
+| pnb88 | 11 (1) | 110 | 0.8605 | 0.8585 |
+| pnb97 | 12 (9) | 274 | 0.9172 | 0.9211 |
+| pnb98 | 26 (24) | 822 | 0.9251 | 0.9259 |
+| pnb99 | 8 (4) | 314 | 0.9218 | 0.9196 |
+
+**vCA1, S, prep**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| old | 11 (1) | 110 | 0.8605 | 0.8585 |
+| retro | 81 (48) | 2720 | 0.9293 | 0.9266 |
+
+**vCA1, S, reviewer**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+|  | 2 (0) | 70 | 0.8852 | 0.8907 |
+| Alisia | 11 (2) | 247 | 0.9269 | 0.9194 |
+| Aneesh | 15 (15) | 476 | 0.9172 | 0.9176 |
+| Julian | 11 (1) | 110 | 0.8605 | 0.8585 |
+| Taylor | 46 (31) | 1694 | 0.9318 | 0.9295 |
+| Yawen | 7 (0) | 233 | 0.9416 | 0.9322 |
+
+**vCA1, S, seed_lt_070**
+
+| group | sessions (fully reviewed) | kept | T0 | T1 |
+|---|---|---|---|---|
+| 0.70 or above | 81 (45) | 2478 | 0.9249 | 0.9226 |
+| below 0.70 | 11 (4) | 352 | 0.9475 | 0.9422 |
+
+## Two-point learning curve (cohort 5, fully reviewed sessions, reviewed AUC)
+
+| arm | trained on the September pool | trained on today's pool, animal held out | gain | kept |
+|---|---|---|---|---|
+| T0 | 0.9152 | 0.9429 | +0.0278 | 485 |
+| T1 | 0.9126 | 0.9395 | +0.0270 | 485 |
+

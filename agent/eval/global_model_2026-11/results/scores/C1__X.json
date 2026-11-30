@@ -1,0 +1,17 @@
+{
+ "arm": "C1",
+ "view": "X",
+ "seeds": [
+  42,
+  1,
+  7
+ ],
+ "variant": "fixed12+nbtrace",
+ "assembled_from": "partial",
+ "scored_rows": {
+  "BLA": 12776,
+  "vCA1": 12365,
+  "DG_AL": 2025
+ },
+ "written": "2026-11-30T09:27:16"
+}

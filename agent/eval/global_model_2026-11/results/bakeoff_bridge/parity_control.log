@@ -1,0 +1,13 @@
+[21:01:38] env: {'python': 'C:\\Users\\julia\\.conda\\envs\\ACORN\\python.exe', 'cpu_count': 48, 'threads': 8, 'n_jobs': 8, 'platform': 'Windows-10-10.0.26200-SP0', 'OMP_NUM_THREADS': '8', 'numpy': '2.2.5', 'scipy': '1.15.3', 'sklearn': '1.7.2', 'xgboost': '3.2.0', 'lightgbm': '4.6.0', 'catboost': '1.2.10'}
+[21:01:39] vCA1: pool matches snapshot pool_vCA1.json (225 labeled sessions)
+[21:01:39] vCA1/session: 92 CV sessions (8 agent sessions <5 reals dropped), 14361 rows, 2830 real, 50779 bootstrap rows (6739 weight-0); 92 groups -> 5 folds; agent weight override 5.0; seeds [42, 1, 7, 13, 100, 2024, 31337, 9]
+[21:01:39]   == xgb_deployed (seeds [42, 1, 7, 13, 100, 2024, 31337, 9]) ==
+[21:01:41]     seed 42 done (3s)
+[21:01:44]     seed 1 done (5s)
+[21:01:46]     seed 7 done (8s)
+[21:01:49]     seed 13 done (11s)
+[21:01:52]     seed 100 done (13s)
+[21:01:54]     seed 2024 done (16s)
+[21:01:57]     seed 31337 done (18s)
+[21:01:59]     seed 9 done (21s)
+[21:02:00]   xgb_deployed   AUC full 0.9318  reviewed 0.9177 | FAR@0.04 0.59% (worst 0.74) junk 42.6% | rule_T 0.04 | 21s

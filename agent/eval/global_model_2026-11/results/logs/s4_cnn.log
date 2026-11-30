@@ -1,0 +1,112 @@
+[11-29 21:02:45] BLA    corpus BLA_raw_corpus_gm1129.h5: 52622 rows; frozen rows with CNN input 52622 of 52622 expected (0 without: empty footprints)
+[11-29 21:02:46] vCA1   corpus vCA1_raw_corpus_gm1129.h5: 63326 rows; frozen rows with CNN input 63326 of 63326 expected (0 without: empty footprints)
+[11-29 21:02:46] DG_AL  corpus DG_AL_raw_corpus_gm1129.h5: 2025 rows; frozen rows with CNN input 2025 of 2025 expected (0 without: empty footprints)
+[11-29 21:02:46] corpus on cuda (NVIDIA GeForce RTX 5060 Ti): 117973 rows, 2.7 GB allocated; cfg {'val_bs_frac': 0.0, 'epochs': 25, 'fixed_epochs': 12, 'ens': 1, 'corpus': 'v2', 'nb': True, 'patience': 5, 'batch': 256, 'lr': 0.001}; loaded in 2 s
+[11-29 21:02:46] queue: 97 units, 0 already done, 97 to run
+[11-29 21:04:20] 1/97 C0 P      BLA    seed 42      1 fits     94 s (train rows [41175]) | elapsed 0.03 h
+[11-29 21:06:10] 2/97 C0 P      vCA1   seed 42      1 fits    110 s (train rows [47084]) | elapsed 0.06 h
+[11-29 21:09:36] 3/97 C1 P      ALL    seed 42      1 fits    206 s (train rows [90284]) | elapsed 0.11 h
+[11-29 21:19:40] 4/97 C0 S      vCA1   seed 42      5 fits    604 s (train rows [53757, 53428]) | elapsed 0.28 h
+[11-29 21:29:41] 5/97 C0 A      vCA1   seed 42      5 fits    601 s (train rows [53859, 54422]) | elapsed 0.45 h
+[11-29 21:38:04] 6/97 C0 S      BLA    seed 42      5 fits    503 s (train rows [44774, 44382]) | elapsed 0.59 h
+[11-29 21:46:21] 7/97 C0 A      BLA    seed 42      5 fits    497 s (train rows [44238, 44072]) | elapsed 0.73 h
+[11-29 21:46:41] 8/97 C0 S      DG_AL  seed 42      5 fits     19 s (train rows [1666, 1794]) | elapsed 0.73 h
+[11-29 21:46:45] 9/97 C0 A      DG_AL  seed 42      2 fits      5 s (train rows [749, 1276]) | elapsed 0.73 h
+[11-29 22:05:30] 10/97 C1 S      ALL    seed 42      5 fits   1125 s (train rows [100197, 99604]) | elapsed 1.05 h
+[11-29 22:24:06] 11/97 C1 A      ALL    seed 42      5 fits   1116 s (train rows [98846, 99770]) | elapsed 1.36 h
+[11-29 22:29:18] 12/97 C0 Asept  vCA1   seed 42      3 fits    312 s (train rows [44943, 45884]) | elapsed 1.44 h
+[11-29 22:45:36] 13/97 C1 Asept  ALL    seed 42      5 fits    978 s (train rows [83829, 88028]) | elapsed 1.71 h
+[11-29 22:53:42] 14/97 C1 X      ALL    seed 42      3 fits    486 s (train rows [57857, 49135]) | elapsed 1.85 h
+[11-29 22:55:17] 15/97 C0 P      BLA    seed 1       1 fits     94 s (train rows [41175]) | elapsed 1.88 h
+[11-29 22:57:11] 16/97 C0 P      vCA1   seed 1       1 fits    114 s (train rows [47084]) | elapsed 1.91 h
+[11-29 23:00:44] 17/97 C1 P      ALL    seed 1       1 fits    213 s (train rows [90284]) | elapsed 1.97 h
+[11-29 23:10:58] 18/97 C0 S      vCA1   seed 1       5 fits    614 s (train rows [53195, 53207]) | elapsed 2.14 h
+[11-29 23:21:04] 19/97 C0 A      vCA1   seed 1       5 fits    606 s (train rows [53820, 54930]) | elapsed 2.31 h
+[11-29 23:29:31] 20/97 C0 S      BLA    seed 1       5 fits    507 s (train rows [44570, 44529]) | elapsed 2.45 h
+[11-29 23:37:52] 21/97 C0 A      BLA    seed 1       5 fits    501 s (train rows [44072, 46803]) | elapsed 2.58 h
+[11-29 23:38:11] 22/97 C0 S      DG_AL  seed 1       5 fits     19 s (train rows [1501, 1607]) | elapsed 2.59 h
+[11-29 23:38:16] 23/97 C0 A      DG_AL  seed 1       2 fits      5 s (train rows [1276, 749]) | elapsed 2.59 h
+[11-29 23:56:59] 24/97 C1 S      ALL    seed 1       5 fits   1124 s (train rows [99266, 99343]) | elapsed 2.90 h
+[11-30 00:15:27] 25/97 C1 A      ALL    seed 1       5 fits   1108 s (train rows [99168, 102482]) | elapsed 3.21 h
+[11-30 00:20:35] 26/97 C0 Asept  vCA1   seed 1       3 fits    308 s (train rows [45884, 44943]) | elapsed 3.30 h
+[11-30 00:36:25] 27/97 C1 Asept  ALL    seed 1       5 fits    950 s (train rows [88028, 83995]) | elapsed 3.56 h
+[11-30 00:44:24] 28/97 C1 X      ALL    seed 1       3 fits    479 s (train rows [57857, 49135]) | elapsed 3.69 h
+[11-30 00:45:56] 29/97 C0 P      BLA    seed 7       1 fits     92 s (train rows [41175]) | elapsed 3.72 h
+[11-30 00:47:45] 30/97 C0 P      vCA1   seed 7       1 fits    109 s (train rows [47084]) | elapsed 3.75 h
+[11-30 00:51:11] 31/97 C1 P      ALL    seed 7       1 fits    206 s (train rows [90284]) | elapsed 3.81 h
+[11-30 01:01:13] 32/97 C0 S      vCA1   seed 7       5 fits    602 s (train rows [53109, 54071]) | elapsed 3.97 h
+[11-30 01:11:14] 33/97 C0 A      vCA1   seed 7       5 fits    601 s (train rows [53225, 54880]) | elapsed 4.14 h
+[11-30 01:19:36] 34/97 C0 S      BLA    seed 7       5 fits    501 s (train rows [44391, 44492]) | elapsed 4.28 h
+[11-30 01:27:58] 35/97 C0 A      BLA    seed 7       5 fits    502 s (train rows [44772, 44238]) | elapsed 4.42 h
+[11-30 01:28:17] 36/97 C0 S      DG_AL  seed 7       5 fits     19 s (train rows [1607, 1804]) | elapsed 4.43 h
+[11-30 01:28:22] 37/97 C0 A      DG_AL  seed 7       2 fits      5 s (train rows [1276, 749]) | elapsed 4.43 h
+[11-30 01:47:23] 38/97 C1 S      ALL    seed 7       5 fits   1141 s (train rows [99107, 100367]) | elapsed 4.74 h
+[11-30 02:06:09] 39/97 C1 A      ALL    seed 7       5 fits   1127 s (train rows [99273, 99867]) | elapsed 5.06 h
+[11-30 02:11:23] 40/97 C0 Asept  vCA1   seed 7       3 fits    314 s (train rows [46574, 45884]) | elapsed 5.14 h
+[11-30 02:27:37] 41/97 C1 Asept  ALL    seed 7       5 fits    974 s (train rows [86153, 86115]) | elapsed 5.41 h
+[11-30 02:35:43] 42/97 C1 X      ALL    seed 7       3 fits    486 s (train rows [57857, 49135]) | elapsed 5.55 h
+[11-30 02:37:17] 43/97 C0 P      BLA    seed 13      1 fits     93 s (train rows [41175]) | elapsed 5.58 h
+[11-30 02:39:08] 44/97 C0 P      vCA1   seed 13      1 fits    111 s (train rows [47084]) | elapsed 5.61 h
+[11-30 02:42:38] 45/97 C1 P      ALL    seed 13      1 fits    210 s (train rows [90284]) | elapsed 5.66 h
+[11-30 02:52:51] 46/97 C0 S      vCA1   seed 13      5 fits    613 s (train rows [53728, 53585]) | elapsed 5.83 h
+[11-30 03:02:59] 47/97 C0 A      vCA1   seed 13      5 fits    609 s (train rows [53870, 55211]) | elapsed 6.00 h
+[11-30 03:11:29] 48/97 C0 S      BLA    seed 13      5 fits    509 s (train rows [44358, 44414]) | elapsed 6.15 h
+[11-30 03:19:53] 49/97 C0 A      BLA    seed 13      5 fits    505 s (train rows [45417, 46803]) | elapsed 6.29 h
+[11-30 03:20:12] 50/97 C0 S      DG_AL  seed 13      5 fits     19 s (train rows [1712, 1794]) | elapsed 6.29 h
+[11-30 03:20:17] 51/97 C0 A      DG_AL  seed 13      2 fits      5 s (train rows [749, 1276]) | elapsed 6.29 h
+[11-30 03:39:17] 52/97 C1 S      ALL    seed 13      5 fits   1140 s (train rows [99798, 99793]) | elapsed 6.61 h
+[11-30 03:58:03] 53/97 C1 A      ALL    seed 13      5 fits   1125 s (train rows [100036, 103290]) | elapsed 6.92 h
+[11-30 03:59:36] 54/97 C0 P      BLA    seed 100     1 fits     94 s (train rows [41175]) | elapsed 6.95 h
+[11-30 04:01:27] 55/97 C0 P      vCA1   seed 100     1 fits    111 s (train rows [47084]) | elapsed 6.98 h
+[11-30 04:04:56] 56/97 C1 P      ALL    seed 100     1 fits    209 s (train rows [90284]) | elapsed 7.04 h
+[11-30 04:15:07] 57/97 C0 S      vCA1   seed 100     5 fits    611 s (train rows [53874, 53366]) | elapsed 7.21 h
+[11-30 04:25:14] 58/97 C0 A      vCA1   seed 100     5 fits    607 s (train rows [53283, 55211]) | elapsed 7.37 h
+[11-30 04:33:45] 59/97 C0 S      BLA    seed 100     5 fits    511 s (train rows [44713, 44601]) | elapsed 7.52 h
+[11-30 04:42:10] 60/97 C0 A      BLA    seed 100     5 fits    505 s (train rows [41971, 46803]) | elapsed 7.66 h
+[11-30 04:42:29] 61/97 C0 S      DG_AL  seed 100     5 fits     19 s (train rows [1632, 1576]) | elapsed 7.66 h
+[11-30 04:42:33] 62/97 C0 A      DG_AL  seed 100     2 fits      5 s (train rows [749, 1276]) | elapsed 7.66 h
+[11-30 05:01:35] 63/97 C1 S      ALL    seed 100     5 fits   1141 s (train rows [100219, 99543]) | elapsed 7.98 h
+[11-30 05:20:22] 64/97 C1 A      ALL    seed 100     5 fits   1127 s (train rows [96003, 103290]) | elapsed 8.29 h
+[11-30 05:21:56] 65/97 C0 P      BLA    seed 2024    1 fits     94 s (train rows [41175]) | elapsed 8.32 h
+[11-30 05:23:46] 66/97 C0 P      vCA1   seed 2024    1 fits    111 s (train rows [47084]) | elapsed 8.35 h
+[11-30 05:27:14] 67/97 C1 P      ALL    seed 2024    1 fits    208 s (train rows [90284]) | elapsed 8.41 h
+[11-30 05:37:23] 68/97 C0 S      vCA1   seed 2024    5 fits    609 s (train rows [53608, 53584]) | elapsed 8.58 h
+[11-30 05:47:33] 69/97 C0 A      vCA1   seed 2024    5 fits    610 s (train rows [51428, 54480]) | elapsed 8.75 h
+[11-30 05:56:03] 70/97 C0 S      BLA    seed 2024    5 fits    510 s (train rows [44651, 44733]) | elapsed 8.89 h
+[11-30 06:04:29] 71/97 C0 A      BLA    seed 2024    5 fits    506 s (train rows [46803, 44772]) | elapsed 9.03 h
+[11-30 06:04:48] 72/97 C0 S      DG_AL  seed 2024    5 fits     19 s (train rows [1671, 1631]) | elapsed 9.03 h
+[11-30 06:04:52] 73/97 C0 A      DG_AL  seed 2024    2 fits      5 s (train rows [749, 1276]) | elapsed 9.04 h
+[11-30 06:23:55] 74/97 C1 S      ALL    seed 2024    5 fits   1142 s (train rows [99930, 99948]) | elapsed 9.35 h
+[11-30 06:42:35] 75/97 C1 A      ALL    seed 2024    5 fits   1120 s (train rows [98980, 100528]) | elapsed 9.66 h
+[11-30 06:44:09] 76/97 C0 P      BLA    seed 31337   1 fits     94 s (train rows [41175]) | elapsed 9.69 h
+[11-30 06:46:00] 77/97 C0 P      vCA1   seed 31337   1 fits    111 s (train rows [47084]) | elapsed 9.72 h
+[11-30 06:49:29] 78/97 C1 P      ALL    seed 31337   1 fits    209 s (train rows [90284]) | elapsed 9.78 h
+[11-30 06:59:42] 79/97 C0 S      vCA1   seed 31337   5 fits    613 s (train rows [53282, 53530]) | elapsed 9.95 h
+[11-30 07:09:53] 80/97 C0 A      vCA1   seed 31337   5 fits    611 s (train rows [53801, 54772]) | elapsed 10.12 h
+[11-30 07:18:23] 81/97 C0 S      BLA    seed 31337   5 fits    511 s (train rows [44040, 44434]) | elapsed 10.26 h
+[11-30 07:26:48] 82/97 C0 A      BLA    seed 31337   5 fits    505 s (train rows [41971, 45417]) | elapsed 10.40 h
+[11-30 07:27:08] 83/97 C0 S      DG_AL  seed 31337   5 fits     19 s (train rows [1546, 1645]) | elapsed 10.41 h
+[11-30 07:27:12] 84/97 C0 A      DG_AL  seed 31337   2 fits      5 s (train rows [1276, 749]) | elapsed 10.41 h
+[11-30 07:46:14] 85/97 C1 S      ALL    seed 31337   5 fits   1142 s (train rows [98868, 99609]) | elapsed 10.72 h
+[11-30 08:04:55] 86/97 C1 A      ALL    seed 31337   5 fits   1121 s (train rows [97048, 100938]) | elapsed 11.04 h
+[11-30 08:06:30] 87/97 C0 P      BLA    seed 9       1 fits     94 s (train rows [41175]) | elapsed 11.06 h
+[11-30 08:08:21] 88/97 C0 P      vCA1   seed 9       1 fits    111 s (train rows [47084]) | elapsed 11.09 h
+[11-30 08:11:51] 89/97 C1 P      ALL    seed 9       1 fits    210 s (train rows [90284]) | elapsed 11.15 h
+[11-30 08:22:04] 90/97 C0 S      vCA1   seed 9       5 fits    613 s (train rows [53514, 53912]) | elapsed 11.32 h
+[11-30 08:32:14] 91/97 C0 A      vCA1   seed 9       5 fits    611 s (train rows [53870, 54480]) | elapsed 11.49 h
+[11-30 08:40:45] 92/97 C0 S      BLA    seed 9       5 fits    511 s (train rows [44838, 44447]) | elapsed 11.63 h
+[11-30 08:49:09] 93/97 C0 A      BLA    seed 9       5 fits    504 s (train rows [41971, 44238]) | elapsed 11.77 h
+[11-30 08:49:28] 94/97 C0 S      DG_AL  seed 9       5 fits     19 s (train rows [1607, 1684]) | elapsed 11.78 h
+[11-30 08:49:33] 95/97 C0 A      DG_AL  seed 9       2 fits      5 s (train rows [749, 1276]) | elapsed 11.78 h
+[11-30 09:08:29] 96/97 C1 S      ALL    seed 9       5 fits   1136 s (train rows [99959, 100043]) | elapsed 12.10 h
+[11-30 09:27:15] 97/97 C1 A      ALL    seed 9       5 fits   1126 s (train rows [96590, 99994]) | elapsed 12.41 h
+[11-30 09:27:15] queue finished in 12.41 h
+[11-30 09:27:16] C0 A      assembled 8 seed(s) [42, 1, 7, 13, 100, 2024, 31337, 9], scored rows {'vCA1': 12365, 'BLA': 12776, 'DG_AL': 2025}
+[11-30 09:27:16] C0 Asept  assembled 3 seed(s) [42, 1, 7], scored rows {'vCA1': 3669}
+[11-30 09:27:16] C0 P      assembled 8 seed(s) [42, 1, 7, 13, 100, 2024, 31337, 9], scored rows {'BLA': 899, 'vCA1': 8696}
+[11-30 09:27:16] C0 S      assembled 8 seed(s) [42, 1, 7, 13, 100, 2024, 31337, 9], scored rows {'vCA1': 12365, 'BLA': 12776, 'DG_AL': 2025}
+[11-30 09:27:16] C1 A      assembled 8 seed(s) [42, 1, 7, 13, 100, 2024, 31337, 9], scored rows {'BLA': 12776, 'vCA1': 12365, 'DG_AL': 2025}
+[11-30 09:27:16] C1 Asept  assembled 3 seed(s) [42, 1, 7], scored rows {'BLA': 11877, 'vCA1': 3669, 'DG_AL': 2025}
+[11-30 09:27:16] C1 P      assembled 8 seed(s) [42, 1, 7, 13, 100, 2024, 31337, 9], scored rows {'BLA': 899, 'vCA1': 8696}
+[11-30 09:27:16] C1 S      assembled 8 seed(s) [42, 1, 7, 13, 100, 2024, 31337, 9], scored rows {'BLA': 12776, 'vCA1': 12365, 'DG_AL': 2025}
+[11-30 09:27:16] C1 X      assembled 3 seed(s) [42, 1, 7], scored rows {'BLA': 12776, 'vCA1': 12365, 'DG_AL': 2025}

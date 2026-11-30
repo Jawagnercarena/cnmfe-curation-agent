@@ -1,0 +1,7 @@
+[21:00:04] BLA    BLA_raw_corpus_gm1129.h5: 52622 rows, 198 sessions; frozen sessions checked 198, rows joined 52622; skipped by the builder 0; sessions with a problem 0; join_ok True; neighbours in-session True -> OK
+[21:00:04]        parity with BLA_raw_corpus_v2.h5: 176 sessions in both, 176 identical, 0 different
+[21:00:06] vCA1   vCA1_raw_corpus_gm1129.h5: 63326 rows, 225 sessions; frozen sessions checked 225, rows joined 63326; skipped by the builder 0; sessions with a problem 0; join_ok True; neighbours in-session True -> OK
+[21:00:06]        parity with vCA1_raw_corpus_v3.h5: 157 sessions in both, 157 identical, 0 different
+[21:00:06] DG_AL  DG_AL_raw_corpus_gm1129.h5: 2025 rows, 17 sessions; frozen sessions checked 17, rows joined 2025; skipped by the builder 0; sessions with a problem 0; join_ok True; neighbours in-session True -> OK
+[21:00:06]        parity with DG_AL_raw_corpus.h5: 17 sessions in both, 17 identical, 0 different
+[21:00:06] CORPUS VERIFY PASSED

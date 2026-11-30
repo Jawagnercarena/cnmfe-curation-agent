@@ -1,0 +1,17 @@
+{
+ "arm": "C1",
+ "view": "Asept",
+ "seeds": [
+  42,
+  1,
+  7
+ ],
+ "variant": "fixed12+nbtrace",
+ "assembled_from": "partial",
+ "scored_rows": {
+  "BLA": 11877,
+  "vCA1": 3669,
+  "DG_AL": 2025
+ },
+ "written": "2026-11-30T09:27:16"
+}

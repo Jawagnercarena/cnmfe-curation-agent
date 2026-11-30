@@ -1,0 +1,22 @@
+[11-30 11:34:41] 64 listed, 16 curated, 0 scored already, 16 to score
+[11-30 11:34:42] MATLAB runs active now: 1 (limit 2 including this one)
+[11-30 11:34:42] MATLAB -batch: cd('C:/code/CNMF_E_LEGACY_BIANE_CLAUDE/agent/eval/global_model_2026-11'); extract_confirm('C:/code/CNMF_E_LEGACY_BIANE_CLAUDE', 'C:/code/CNMF_E_LEGACY_BIANE_CLAUDE/agent/eval/global_model_2026-11/results/confirm_3odor/logs/extract_2026-11-30_113442.txt')
+[11-30 11:35:01] MATLAB exit code 0 (a zero does not mean every session worked); log C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\global_model_2026-11\results\confirm_3odor\logs\extract_2026-11-30_113442.log
+[11-30 11:35:01]    [confirm] done: 16 ok, 0 skipped, 0 failed
+[11-30 11:35:03] SCORED AVG5x-TSeries-092326-pnb102-475um-3z-001           N 136, review set 112, CNN 112 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:03] SCORED AVG5x-TSeries-092326-pnb104-474um-3z-000           N  83, review set  53, CNN  53 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:04] SCORED AVG5x-TSeries-092326-pnb105-420um-35z-000          N 144, review set  83, CNN  83 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:04] SCORED AVG5x-TSeries-092326-pnb106-230um-4z-000           N 126, review set  89, CNN  89 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:05] SCORED AVG5x-TSeries-092326-pnb109-360um-25z-000          N 145, review set 121, CNN 121 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:06] SCORED AVG5x-TSeries-092326-pnb99-398um-3z-000            N  60, review set  55, CNN  55 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:07] SCORED AVG5x-TSeries-092426-pnb102-470um-3z-000           N 190, review set 166, CNN 166 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:09] SCORED AVG5x-TSeries-092426-pnb104-470um-3z-000           N 275, review set 171, CNN 171 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:10] SCORED AVG5x-TSeries-092426-pnb105-404um-35z-001          N 149, review set 106, CNN 106 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:11] SCORED AVG5x-TSeries-092426-pnb106-207um-4z-000           N 285, review set 193, CNN 193 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:13] SCORED AVG5x-TSeries-092426-pnb109-351um-25z-000          N 183, review set 147, CNN 147 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:13] SCORED AVG5x-TSeries-092426-pnb99-396um-3z-000            N 111, review set  89, CNN  89 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:15] SCORED AVG5x-TSeries-092926-pnb104-497um-3z-000           N 183, review set 112, CNN 112 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:16] SCORED AVG5x-TSeries-092926-pnb106-257um-4z-000           N 157, review set 106, CNN 106 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:16] SCORED AVG5x-TSeries-093026-pnb102-600um-3z-000           N 128, review set  88, CNN  88 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:18] SCORED AVG5x-TSeries-093026-pnb104-521um-3z-000           N 188, review set 148, CNN 148 | curation = frozen XGBoost: True | labels present: False
+[11-30 11:35:18] scored 16 of 16

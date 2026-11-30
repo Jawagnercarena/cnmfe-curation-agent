@@ -1,0 +1,60 @@
+{
+ "variant": "fixed12+nbtrace",
+ "cfg": {
+  "val_bs_frac": 0.0,
+  "epochs": 25,
+  "fixed_epochs": 12,
+  "ens": 1,
+  "corpus": "v2",
+  "nb": true,
+  "patience": 5,
+  "batch": 256,
+  "lr": 0.001
+ },
+ "smoke": false,
+ "corpus": "D:/Julian_CNMFe/vCA1/.feature_expansion/_raw_corpus/vCA1_raw_corpus_gm1129.h5",
+ "corpus_bytes": 1468999466,
+ "torch": "2.11.0+cu128",
+ "device": "NVIDIA GeForce RTX 5060 Ti",
+ "area": "vCA1",
+ "parity": {
+  "unit": "C0 P vCA1 seed 42",
+  "n_rows": 8696,
+  "n_train": 47084,
+  "max_abs_diff": 0.0,
+  "median_abs_diff": 0.0,
+  "corr": 1.0,
+  "auc_reviewed_mine": 0.9248313021536786,
+  "auc_reviewed_queue": 0.9248313021536786
+ },
+ "n_train": 55832,
+ "n_train_pos": 8106,
+ "spw": 4.279343926191697,
+ "loss_curve": [
+  0.46438374904464913,
+  0.3919707267251733,
+  0.3704300072367333,
+  0.3568807697459443,
+  0.34734386382581983,
+  0.3415420558218542,
+  0.3400235634688373,
+  0.3270520344716773,
+  0.325315141922807,
+  0.31999030927000527,
+  0.31318507380953664,
+  0.314739325207118
+ ],
+ "epochs": 12,
+ "model_seed": 4200,
+ "agent_weight": 5.0,
+ "n_pool_sessions": 225,
+ "in_sample": {
+  "n_rows": 11610,
+  "auc_reviewed": 0.9378589912827903,
+  "corr_with_out_of_fold_seed42": 0.9861017686013883,
+  "auc_reviewed_out_of_fold_seed42": 0.9266513599008347
+ },
+ "reload_max_abs_diff": 0.0,
+ "sha256": "64e33ba389fafd08a233292e298d075784d3762a53db7eed2e31a1cb1916eba7",
+ "written": "2026-11-30T11:34:24"
+}

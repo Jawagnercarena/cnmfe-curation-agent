@@ -1,0 +1,28 @@
+[20:37:03] BLA    full pool: 87 testable sessions / 14847 rows; September pool: 81 testable / 13766 rows
+[20:37:03] vCA1   full pool: 92 testable sessions / 14361 rows; September pool: 39 testable / 3726 rows
+[20:37:03] DG_AL  full pool: 17 testable sessions / 2025 rows; September pool: 17 testable / 2025 rows
+[20:37:03] seeds [42, 1, 7, 13, 100, 2024, 31337, 9]; xgboost 3.2.0; threads 8 (n_jobs 8)
+[20:37:51] T0aa   S        48.6 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:38:33] T0aa   A        41.6 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:39:18] T0     S        44.3 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:40:00] T0     A        42.3 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:40:08] T0     P         7.7 s  scored rows {'BLA': 1081, 'vCA1': 10635}
+[20:40:47] T0     Ssept    39.0 s  scored rows {'BLA': 13766, 'vCA1': 3726, 'DG_AL': 2025}
+[20:41:15] T0     Asept    28.5 s  scored rows {'BLA': 13766, 'vCA1': 3726, 'DG_AL': 2025}
+[20:41:49] T1     S        33.1 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:42:21] T1     A        32.7 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:42:28] T1     P         6.1 s  scored rows {'BLA': 1081, 'vCA1': 10635}
+[20:42:43] T1     X        15.1 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:43:12] T1     Ssept    29.2 s  scored rows {'BLA': 13766, 'vCA1': 3726, 'DG_AL': 2025}
+[20:43:42] T1     Asept    29.6 s  scored rows {'BLA': 13766, 'vCA1': 3726, 'DG_AL': 2025}
+[20:44:13] T0c13  S        31.1 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:44:43] T0c13  A        29.6 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:45:07] T1c13  S        24.2 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:45:30] T1c13  A        23.1 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:45:41] T1c13  X        10.5 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:46:19] T0nb   S        38.5 s  scored rows {'BLA': 14847, 'vCA1': 14361}
+[20:46:58] T0nb   A        38.8 s  scored rows {'BLA': 14847, 'vCA1': 14361}
+[20:47:32] T1nb   S        33.9 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:48:07] T1nb   A        34.2 s  scored rows {'BLA': 14847, 'vCA1': 14361, 'DG_AL': 2025}
+[20:48:07] done, 11.1 min
+exit=0
