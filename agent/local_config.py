@@ -71,3 +71,8 @@ FORCNMFE_ROOT = os.environ.get("CNMFE_FORCNMFE_ROOT",
 # hook; an existing guide is still looked up and checked.
 RETRO_GUIDE_BUILD = (os.environ.get("CNMFE_RETRO_GUIDE_BUILD", "1").strip().lower()
                      not in ("0", "false", "no", "off"))
+
+# Backup mirror of DATA_PARENT (read-only from here). plan_exchange_cleanup.py
+# lists a server exchange folder for deletion only when the local session is
+# also on this mirror, file for file. Empty = nothing is ever listed for deletion.
+BACKUP_MIRROR = os.environ.get("CNMFE_BACKUP_MIRROR", r"E:\D_Backup\Julian_CNMFe")
