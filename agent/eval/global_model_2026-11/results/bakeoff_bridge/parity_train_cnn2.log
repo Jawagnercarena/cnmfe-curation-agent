@@ -1,0 +1,4 @@
+[21:02:03] smoke_fixed12+nbtrace_vCA1_session: control vCA1_session_xgb_deployed_t8.npz: 14361 rows, 2830 real; raw for 12365 rows; bootstrap rows 50779 (6739 weight-0); 92 groups -> 5 folds; corpus vCA1_raw_corpus_gm1129.h5 images (3, 32, 32); device cuda; cfg {'val_bs_frac': 0.0, 'epochs': 2, 'fixed_epochs': 2, 'ens': 1, 'corpus': 'v2', 'nb': True, 'patience': 5, 'batch': 256, 'lr': 0.001}
+[21:02:26]   seed 42 fold 0: train 54178 (agw 5.00, spw 4.49) val 0 (0 bs) | best ep [1] val AUC [nan] | test AUC 0.9044 (members [0.9044]; 2227 rows) | 23s
+[21:02:26]   seed 42: OOF AUC on rows with raw data: full 0.9044 reviewed 0.9044
+[21:02:26] wrote r2/smoke_fixed12+nbtrace_vCA1_session.npz/.json (23s)

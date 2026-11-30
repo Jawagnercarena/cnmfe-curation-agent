@@ -1,0 +1,24 @@
+[20:50:32] BLA: output D:\Julian_CNMFe\BLA\.feature_expansion\_raw_corpus\BLA_raw_corpus_gm1129.h5 (patch 32)
+[20:50:32] BLA: wrote pool snapshot pool_BLA.json (198 labeled sessions)
+[20:50:33] BLA: vs red-team pin_manifest: new=16 gone=0 changed=18 joblib_changed=True
+[20:50:40]   10/198 sessions, 1142 rows, 7s
+[20:50:48]   20/198 sessions, 2495 rows, 16s
+[20:50:57]   30/198 sessions, 3909 rows, 25s
+[20:51:11]   40/198 sessions, 7122 rows, 39s
+[20:51:24]   50/198 sessions, 10424 rows, 52s
+[20:51:39]   60/198 sessions, 14166 rows, 66s
+[20:51:52]   70/198 sessions, 17226 rows, 79s
+[20:52:05]   80/198 sessions, 20415 rows, 92s
+[20:52:17]   90/198 sessions, 23382 rows, 104s
+[20:52:32]   100/198 sessions, 26681 rows, 119s
+[20:52:44]   110/198 sessions, 28422 rows, 132s
+[20:52:53]   120/198 sessions, 29684 rows, 140s
+[20:53:05]   130/198 sessions, 31211 rows, 152s
+[20:53:16]   140/198 sessions, 32755 rows, 164s
+[20:53:31]   150/198 sessions, 35184 rows, 179s
+[20:53:48]   160/198 sessions, 39610 rows, 195s
+[20:53:58]   170/198 sessions, 42176 rows, 205s
+[20:54:13]   180/198 sessions, 46088 rows, 220s
+[20:54:25]   190/198 sessions, 48748 rows, 233s
+[20:54:43]   198/198 sessions, 52622 rows, 251s
+[20:54:44] BLA/gm1129: 52622 rows (52370 with a neighbour; corr quartiles [0.35815025866031647, 0.47086721658706665, 0.5785515308380127]), 198 sessions, 252s -> D:\Julian_CNMFe\BLA\.feature_expansion\_raw_corpus\BLA_raw_corpus_gm1129.h5

@@ -1,0 +1,129 @@
+Censoring simulation (s0_censor_sim.py); stand-in curating model = the control of another seed
+(an upper bound: a real curating model was an earlier, less similar model).
+
+September-19 vCA1 pool, session-grouped: 3726 rows, 3669 reviewed with a CNN score (98.5% of all rows)
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0102      +0.0059      3669
+  5%        +0.0110      +0.0064      3485
+  10%       +0.0120      +0.0071      3302
+  15%       +0.0131      +0.0081      3118
+  20%       +0.0141      +0.0088      2935
+  30%       +0.0170      +0.0112      2568
+
+September-19 vCA1 pool, animal-grouped: 3726 rows, 3669 reviewed with a CNN score (98.5% of all rows)
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0119      +0.0043      3669
+  5%        +0.0128      +0.0047      3485
+  10%       +0.0139      +0.0055      3302
+  15%       +0.0152      +0.0064      3118
+  20%       +0.0167      +0.0074      2935
+  30%       +0.0208      +0.0107      2568
+
+this experiment, BLA fully reviewed sessions, view S, C0 vs T0: 803 rows, 267 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0172      +0.0021      803
+  5%        +0.0186      +0.0024      762
+  10%       +0.0204      +0.0034      722
+  15%       +0.0226      +0.0054      682
+  20%       +0.0256      +0.0086      642
+  30%       +0.0292      +0.0121      562
+
+this experiment, vCA1 fully reviewed sessions, view S, C0 vs T0: 6641 rows, 1464 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0097      +0.0046      6641
+  5%        +0.0104      +0.0050      6309
+  10%       +0.0112      +0.0055      5977
+  15%       +0.0121      +0.0061      5645
+  20%       +0.0131      +0.0067      5313
+  30%       +0.0152      +0.0081      4649
+
+this experiment, DG_AL fully reviewed sessions, view S, C0 vs T0: 2025 rows, 1028 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0072      -0.0188      2025
+  5%        +0.0084      -0.0195      1923
+  10%       +0.0099      -0.0194      1822
+  15%       +0.0112      -0.0189      1721
+  20%       +0.0135      -0.0173      1620
+  30%       +0.0196      -0.0091      1417
+
+this experiment, BLA fully reviewed sessions, view A, C0 vs T0: 803 rows, 267 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0216      +0.0113      803
+  5%        +0.0234      +0.0124      762
+  10%       +0.0256      +0.0144      722
+  15%       +0.0287      +0.0181      682
+  20%       +0.0299      +0.0193      642
+  30%       +0.0321      +0.0217      562
+
+this experiment, vCA1 fully reviewed sessions, view A, C0 vs T0: 6641 rows, 1464 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0101      +0.0029      6641
+  5%        +0.0108      +0.0032      6309
+  10%       +0.0116      +0.0036      5977
+  15%       +0.0126      +0.0042      5645
+  20%       +0.0133      +0.0044      5313
+  30%       +0.0152      +0.0049      4649
+
+this experiment, DG_AL fully reviewed sessions, view A, C0 vs T0: 2025 rows, 1028 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0089      -0.0257      2025
+  5%        +0.0106      -0.0266      1923
+  10%       +0.0126      -0.0268      1822
+  15%       +0.0146      -0.0262      1721
+  20%       +0.0177      -0.0234      1620
+  30%       +0.0253      -0.0159      1417
+
+this experiment, BLA fully reviewed sessions, view S, C1 vs T1: 803 rows, 267 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0257      +0.0127      803
+  5%        +0.0279      +0.0140      762
+  10%       +0.0299      +0.0154      722
+  15%       +0.0320      +0.0170      682
+  20%       +0.0352      +0.0208      642
+  30%       +0.0415      +0.0303      562
+
+this experiment, vCA1 fully reviewed sessions, view S, C1 vs T1: 6641 rows, 1464 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0102      +0.0062      6641
+  5%        +0.0109      +0.0067      6309
+  10%       +0.0117      +0.0074      5977
+  15%       +0.0126      +0.0081      5645
+  20%       +0.0136      +0.0089      5313
+  30%       +0.0159      +0.0104      4649
+
+this experiment, DG_AL fully reviewed sessions, view S, C1 vs T1: 2025 rows, 1028 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0011      -0.0415      2025
+  5%        +0.0017      -0.0424      1923
+  10%       +0.0022      -0.0433      1822
+  15%       +0.0028      -0.0435      1721
+  20%       +0.0038      -0.0412      1620
+  30%       +0.0078      -0.0325      1417
+
+this experiment, BLA fully reviewed sessions, view A, C1 vs T1: 803 rows, 267 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0289      +0.0198      803
+  5%        +0.0313      +0.0216      762
+  10%       +0.0339      +0.0242      722
+  15%       +0.0361      +0.0262      682
+  20%       +0.0388      +0.0298      642
+  30%       +0.0467      +0.0418      562
+
+this experiment, vCA1 fully reviewed sessions, view A, C1 vs T1: 6641 rows, 1464 kept
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0105      +0.0056      6641
+  5%        +0.0113      +0.0061      6309
+  10%       +0.0121      +0.0067      5977
+  15%       +0.0131      +0.0075      5645
+  20%       +0.0141      +0.0082      5313
+  30%       +0.0161      +0.0091      4649
+
+this experiment, DG_AL fully reviewed sessions, view A, C1 vs T1: 2025 rows, 1028 kept
+  censored  blend - T    CNN - T      rows left
+  0%        -0.0040      -0.0583      2025
+  5%        -0.0036      -0.0594      1923
+  10%       -0.0032      -0.0606      1822
+  15%       -0.0030      -0.0617      1721
+  20%       -0.0022      -0.0604      1620
+  30%       +0.0010      -0.0539      1417
+

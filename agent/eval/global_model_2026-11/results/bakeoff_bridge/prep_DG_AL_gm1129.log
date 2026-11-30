@@ -1,0 +1,6 @@
+[20:59:46] DG_AL: output D:\Julian_CNMFe\DG_AL\.feature_expansion\_raw_corpus\DG_AL_raw_corpus_gm1129.h5 (patch 32)
+[20:59:46] DG_AL: wrote pool snapshot pool_DG_AL.json (17 labeled sessions)
+[20:59:46] DG_AL: vs red-team pin_manifest: new=0 gone=0 changed=8 joblib_changed=True
+[20:59:55]   10/17 sessions, 1296 rows, 9s
+[21:00:01]   17/17 sessions, 2025 rows, 14s
+[21:00:01] DG_AL/gm1129: 2025 rows (2009 with a neighbour; corr quartiles [0.11746670305728912, 0.17536383867263794, 0.2531752288341522]), 17 sessions, 14s -> D:\Julian_CNMFe\DG_AL\.feature_expansion\_raw_corpus\DG_AL_raw_corpus_gm1129.h5

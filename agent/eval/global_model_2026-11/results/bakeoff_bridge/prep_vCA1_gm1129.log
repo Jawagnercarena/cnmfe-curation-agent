@@ -1,0 +1,27 @@
+[20:54:46] vCA1: output D:\Julian_CNMFe\vCA1\.feature_expansion\_raw_corpus\vCA1_raw_corpus_gm1129.h5 (patch 32)
+[20:54:46] vCA1: wrote pool snapshot pool_vCA1.json (225 labeled sessions)
+[20:54:46] vCA1: vs red-team pin_manifest: new=77 gone=2 changed=161 joblib_changed=True
+[20:54:48]   10/225 sessions, 304 rows, 1s
+[20:54:50]   20/225 sessions, 580 rows, 3s
+[20:54:51]   30/225 sessions, 785 rows, 5s
+[20:55:00]   40/225 sessions, 1948 rows, 13s
+[20:55:12]   50/225 sessions, 4332 rows, 25s
+[20:55:30]   60/225 sessions, 8766 rows, 44s
+[20:55:45]   70/225 sessions, 12262 rows, 58s
+[20:55:53]   80/225 sessions, 13539 rows, 67s
+[20:56:03]   90/225 sessions, 14826 rows, 77s
+[20:56:18]   100/225 sessions, 16632 rows, 92s
+[20:56:31]   110/225 sessions, 18181 rows, 105s
+[20:56:44]   120/225 sessions, 19884 rows, 118s
+[20:57:00]   130/225 sessions, 21808 rows, 134s
+[20:57:16]   140/225 sessions, 25240 rows, 150s
+[20:57:37]   150/225 sessions, 30372 rows, 171s
+[20:57:45]   160/225 sessions, 32377 rows, 178s
+[20:57:58]   170/225 sessions, 36107 rows, 191s
+[20:58:16]   180/225 sessions, 41085 rows, 210s
+[20:58:32]   190/225 sessions, 44939 rows, 225s
+[20:58:53]   200/225 sessions, 50148 rows, 247s
+[20:59:09]   210/225 sessions, 54495 rows, 262s
+[20:59:30]   220/225 sessions, 60154 rows, 284s
+[20:59:44]   225/225 sessions, 63326 rows, 297s
+[20:59:44] vCA1/gm1129: 63326 rows (63014 with a neighbour; corr quartiles [0.3541470766067505, 0.47944721579551697, 0.5853972136974335]), 225 sessions, 298s -> D:\Julian_CNMFe\vCA1\.feature_expansion\_raw_corpus\vCA1_raw_corpus_gm1129.h5

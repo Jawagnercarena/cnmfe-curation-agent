@@ -1,0 +1,21 @@
+Censoring simulation (s0_censor_sim.py); stand-in curating model = the control of another seed
+(an upper bound: a real curating model was an earlier, less similar model).
+
+September-19 vCA1 pool, session-grouped: 3726 rows, 3669 reviewed with a CNN score (98.5% of all rows)
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0102      +0.0059      3669
+  5%        +0.0110      +0.0064      3485
+  10%       +0.0120      +0.0071      3302
+  15%       +0.0131      +0.0081      3118
+  20%       +0.0141      +0.0088      2935
+  30%       +0.0170      +0.0112      2568
+
+September-19 vCA1 pool, animal-grouped: 3726 rows, 3669 reviewed with a CNN score (98.5% of all rows)
+  censored  blend - T    CNN - T      rows left
+  0%        +0.0119      +0.0043      3669
+  5%        +0.0128      +0.0047      3485
+  10%       +0.0139      +0.0055      3302
+  15%       +0.0152      +0.0064      3118
+  20%       +0.0167      +0.0074      2935
+  30%       +0.0208      +0.0107      2568
+

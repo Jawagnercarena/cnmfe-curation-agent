@@ -1,0 +1,26 @@
+{
+ "arm": "T0nb",
+ "view": "A",
+ "seeds": [
+  42,
+  1,
+  7,
+  13,
+  100,
+  2024,
+  31337,
+  9
+ ],
+ "threads": 8,
+ "n_jobs": 8,
+ "xgboost": "3.2.0",
+ "python": "C:\\ProgramData\\anaconda3\\envs\\valence\\python.exe",
+ "readme_sha256": "25990dcf7f9362f6edfffbc6b00ed4157cd4d0b4b96578d641b3fcb0d4c936a9",
+ "freeze_created": "2026-11-29T20:32:44",
+ "seconds": 38.8,
+ "scored_rows": {
+  "BLA": 14847,
+  "vCA1": 14361
+ },
+ "written": "2026-11-29T20:46:58"
+}

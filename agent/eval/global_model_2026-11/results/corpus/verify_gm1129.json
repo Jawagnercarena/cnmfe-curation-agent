@@ -1,0 +1,59 @@
+{
+ "BLA": {
+  "corpus": "D:\\Julian_CNMFe\\BLA\\.feature_expansion\\_raw_corpus\\BLA_raw_corpus_gm1129.h5",
+  "rows": 52622,
+  "sessions": 198,
+  "frozen_sessions_checked": 198,
+  "frozen_rows_joined": 52622,
+  "frozen_sessions_skipped_by_builder": [],
+  "problems": [],
+  "join_ok": true,
+  "neighbours_in_session": true,
+  "sessions_not_in_freeze": [],
+  "september_parity": {
+   "reference": "BLA_raw_corpus_v2.h5",
+   "sessions_in_both": 176,
+   "identical": 176,
+   "different": []
+  },
+  "ok": true
+ },
+ "vCA1": {
+  "corpus": "D:\\Julian_CNMFe\\vCA1\\.feature_expansion\\_raw_corpus\\vCA1_raw_corpus_gm1129.h5",
+  "rows": 63326,
+  "sessions": 225,
+  "frozen_sessions_checked": 225,
+  "frozen_rows_joined": 63326,
+  "frozen_sessions_skipped_by_builder": [],
+  "problems": [],
+  "join_ok": true,
+  "neighbours_in_session": true,
+  "sessions_not_in_freeze": [],
+  "september_parity": {
+   "reference": "vCA1_raw_corpus_v3.h5",
+   "sessions_in_both": 157,
+   "identical": 157,
+   "different": []
+  },
+  "ok": true
+ },
+ "DG_AL": {
+  "corpus": "D:\\Julian_CNMFe\\DG_AL\\.feature_expansion\\_raw_corpus\\DG_AL_raw_corpus_gm1129.h5",
+  "rows": 2025,
+  "sessions": 17,
+  "frozen_sessions_checked": 17,
+  "frozen_rows_joined": 2025,
+  "frozen_sessions_skipped_by_builder": [],
+  "problems": [],
+  "join_ok": true,
+  "neighbours_in_session": true,
+  "sessions_not_in_freeze": [],
+  "september_parity": {
+   "reference": "DG_AL_raw_corpus.h5",
+   "sessions_in_both": 17,
+   "identical": 17,
+   "different": []
+  },
+  "ok": true
+ }
+}

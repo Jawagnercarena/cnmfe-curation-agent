@@ -1,0 +1,70 @@
+{
+ "variant": "fixed12+nbtrace",
+ "cfg": {
+  "val_bs_frac": 0.0,
+  "epochs": 2,
+  "fixed_epochs": 2,
+  "ens": 1,
+  "corpus": "v2",
+  "nb": true,
+  "patience": 5,
+  "batch": 256,
+  "lr": 0.001
+ },
+ "members": [
+  0
+ ],
+ "area": "vCA1",
+ "grouping": "session",
+ "seeds": [
+  42
+ ],
+ "control": "vCA1_session_xgb_deployed_t8.npz",
+ "corpus": "D:\\Julian_CNMFe\\vCA1\\.feature_expansion\\_raw_corpus\\vCA1_raw_corpus_gm1129.h5",
+ "n_rows": 14361,
+ "n_rows_with_raw": 12365,
+ "smoke": true,
+ "device": "cuda",
+ "torch": "2.11.0+cu128",
+ "runtime_s": 22.971991300582886,
+ "folds": [
+  {
+   "seed": 42,
+   "fold": 0,
+   "n_train": 54178,
+   "agw": 5.0,
+   "spw": 4.493186430849522,
+   "n_val_agent": 0,
+   "n_val_bs": 0,
+   "n_test_scored": 2227,
+   "test_auc": 0.9044168472093264,
+   "member_auc": [
+    0.9044168472093264
+   ],
+   "best_epoch": [
+    1
+   ],
+   "best_val_auc": [
+    NaN
+   ],
+   "epochs_run": [
+    2
+   ],
+   "curve": [
+    [
+     {
+      "epoch": 0,
+      "loss": 0.4780366856534526,
+      "val_auc": NaN
+     },
+     {
+      "epoch": 1,
+      "loss": 0.385664784472506,
+      "val_auc": NaN
+     }
+    ]
+   ]
+  }
+ ],
+ "written_at": "2026-11-29T21:02:26"
+}
