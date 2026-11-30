@@ -389,8 +389,16 @@ the XGBoost threshold to 0.04, or keep 0.02 and let the blend reject below
 policy removes and the extra kept cells it loses are measured without bias
 once the labels are back. `s8_confirm.py score` stores each session's scores
 (16 of 64 at the freeze, all before any label existed); hashes are in
-`results/confirm_3odor/manifest.json`. The evaluation script is still to be
-written, against the definitions in that file.
+`results/confirm_3odor/manifest.json`. The evaluation script,
+`s9_confirm_eval.py`, was written and sealed on 11-30 11:54, also before any
+label existed (its hash and those of the modules it imports are in
+`results/confirm_3odor/manifest_eval.json`, a second file because the first
+manifest is write-once). `run --go` is the one scoring: it refuses when the
+script changed after its seal, when fewer than 48 sessions count, or when a
+labelled session has no frozen scores. `test_s9_confirm_eval.py` (20 checks)
+covers the analysis against brute force, the four outcomes, the session
+bookkeeping in a temp directory, and a rehearsal of the whole chain on 28
+training-pool sessions with out-of-fold scores as stand-ins.
 
 ## Not done in this round
 
