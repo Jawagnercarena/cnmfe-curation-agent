@@ -46,6 +46,12 @@ The exchange scripts have a fixed contract:
   never overwrites an existing bundle input (`review_neuron.mat`, summary,
   report, Cn/pnr/Ybg) with a reviewer's copy, even with `--force` [derived,
   2026-10-12: a stale return overwrote two re-run review sets].
+- `agent/plan_exchange_cleanup.py` [2026-11-29]: read-only on the server, on
+  `DATA_PARENT` and on the backup mirror (`CNMFE_BACKUP_MIRROR`); writes only its
+  run folder under `DATA_PARENT/.exchange_cleanup/`. `plan` sorts inbox/outbox
+  session folders into DELETE / DECIDE / KEEP; `verify <run>` re-checks the
+  DELETE rows and prints a delete command for the operator to paste. It contains
+  no delete call and never runs that command; the deletion is a human action.
 If you edit any of these, or add exchange tooling, grep it for delete/move verbs
 before calling the work done.
 
