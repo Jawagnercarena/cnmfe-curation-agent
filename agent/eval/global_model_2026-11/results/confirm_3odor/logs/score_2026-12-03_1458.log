@@ -1,0 +1,54 @@
+[12-03 14:59:01] 64 listed, 64 curated, 16 scored already, 48 to score
+[12-03 14:59:02] MATLAB runs active now: 0 (limit 2 including this one)
+[12-03 14:59:02] MATLAB -batch: cd('C:/code/CNMF_E_LEGACY_BIANE_CLAUDE/agent/eval/global_model_2026-11'); extract_confirm('C:/code/CNMF_E_LEGACY_BIANE_CLAUDE', 'C:/code/CNMF_E_LEGACY_BIANE_CLAUDE/agent/eval/global_model_2026-11/results/confirm_3odor/logs/extract_2026-12-03_145902.txt')
+[12-03 14:59:59] MATLAB exit code 0 (a zero does not mean every session worked); log C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\global_model_2026-11\results\confirm_3odor\logs\extract_2026-12-03_145902.log
+[12-03 14:59:59]    [confirm] done: 48 ok, 0 skipped, 0 failed
+[12-03 15:00:01] SCORED AVG5x-TSeries-093026-pnb105-340um-35z-000          N 155, review set 110, CNN 110 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:02] SCORED AVG5x-TSeries-093026-pnb106-288um-4z-000           N  95, review set  64, CNN  64 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:02] SCORED AVG5x-TSeries-093026-pnb99-312um-3z-000            N   6, review set   6, CNN   6 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:03] SCORED AVG5x-TSeries-100126-pnb102-680um-3z-000           N 118, review set  90, CNN  90 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:03] SCORED AVG5x-TSeries-100126-pnb104-435um-3z-000           N 107, review set  83, CNN  83 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:04] SCORED AVG5x-TSeries-100126-pnb105-470um-35z-000          N  77, review set  54, CNN  54 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:05] SCORED AVG5x-TSeries-100126-pnb106-195um-4z-000           N 178, review set 119, CNN 119 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:06] SCORED AVG5x-TSeries-100126-pnb109-440um-25z-000          N 214, review set 169, CNN 169 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:07] SCORED AVG5x-TSeries-100226-pnb102-618um-3z-000           N 106, review set  85, CNN  85 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:08] SCORED AVG5x-TSeries-100226-pnb104-433um-3z-000           N 151, review set 120, CNN 120 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:08] SCORED AVG5x-TSeries-100226-pnb105-373um-35z-000          N 160, review set 110, CNN 110 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:09] SCORED AVG5x-TSeries-100226-pnb106-221um-4z-000           N 197, review set  92, CNN  92 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:10] SCORED AVG5x-TSeries-100226-pnb109-310um-25z-000          N  73, review set  64, CNN  64 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:11] SCORED AVG5x-TSeries-100226-pnb99-392um-3z-000            N 137, review set 100, CNN 100 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:12] SCORED AVG5x-TSeries-100326-pnb105-363um-35z-000          N 109, review set  94, CNN  94 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:13] SCORED AVG5x-TSeries-100326-pnb109-515um-25z-000          N 250, review set 182, CNN 182 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:15] SCORED AVG5x-TSeries-100426-pnb109-424um-25z-000          N 295, review set 202, CNN 202 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:16] SCORED AVG5x-TSeries-100826-pnb102-690um-3z-000           N 173, review set 111, CNN 111 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:17] SCORED AVG5x-TSeries-100826-pnb104-524um-3z-000           N 264, review set 147, CNN 147 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:18] SCORED AVG5x-TSeries-100826-pnb105-460um-35z-000          N 111, review set  83, CNN  83 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:18] SCORED AVG5x-TSeries-100826-pnb109-320um-25z-000          N 106, review set  72, CNN  72 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:19] SCORED AVG5x-TSeries-100826-pnb99-492um-3z-000            N 100, review set  72, CNN  72 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:21] SCORED AVG5x-TSeries-100926-pnb102-452um-3z-000           N 236, review set 171, CNN 171 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:22] SCORED AVG5x-TSeries-100926-pnb104-415um-3z-000           N 151, review set 111, CNN 111 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:23] SCORED AVG5x-TSeries-100926-pnb105-375um-35z-000          N 156, review set 125, CNN 125 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:23] SCORED AVG5x-TSeries-100926-pnb99-392um-3z-000            N  96, review set  77, CNN  77 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:24] SCORED AVG5x-TSeries-101226-pnb106-212um-4z-000           N 141, review set  90, CNN  90 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:26] SCORED AVG5x-TSeries-101226-pnb109-427um-25z-000          N 313, review set 221, CNN 221 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:27] SCORED AVG5x-TSeries-101326-pnb102-632um-3z-000           N 164, review set 115, CNN 115 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:28] SCORED AVG5x-TSeries-101326-pnb105-336um-35z-000          N 157, review set 106, CNN 106 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:29] SCORED AVG5x-TSeries-101326-pnb106-263um-4z-000           N 161, review set 126, CNN 126 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:31] SCORED AVG5x-TSeries-101326-pnb109-500um-25z-000          N 341, review set 229, CNN 229 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:32] SCORED AVG5x-TSeries-101326-pnb99-560um-3z-000            N 149, review set 108, CNN 108 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:33] SCORED AVG5x-TSeries-101426-pnb102-688um-3z-000           N 277, review set 164, CNN 164 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:34] SCORED AVG5x-TSeries-101426-pnb105-443um-35z-000          N 135, review set  90, CNN  90 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:35] SCORED AVG5x-TSeries-101426-pnb106-265um-4z-001           N 126, review set  79, CNN  79 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:36] SCORED AVG5x-TSeries-101426-pnb109-267um-25z-000          N 105, review set  81, CNN  81 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:37] SCORED AVG5x-TSeries-101426-pnb99-574um-3z-000            N 212, review set 137, CNN 137 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:38] SCORED AVG5x-TSeries-101526-pnb102-466um-3z-000           N 180, review set 132, CNN 132 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:40] SCORED AVG5x-TSeries-101526-pnb105-374um-35z-000          N 143, review set 107, CNN 107 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:40] SCORED AVG5x-TSeries-101526-pnb106-213um-4z-000           N 121, review set  87, CNN  87 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:42] SCORED AVG5x-TSeries-101526-pnb109-400um-25z-000          N 242, review set 189, CNN 189 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:43] SCORED AVG5x-TSeries-101526-pnb99-473um-3z-000            N 126, review set  95, CNN  95 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:44] SCORED AVG5x-TSeries-101626-pnb102-644um-3z-000           N 282, review set 175, CNN 175 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:45] SCORED AVG5x-TSeries-101626-pnb105-312um-35z-000          N 124, review set 103, CNN 103 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:46] SCORED AVG5x-TSeries-101626-pnb106-255um-4z-000           N 184, review set 121, CNN 121 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:48] SCORED AVG5x-TSeries-101626-pnb109-487um-25z-000          N 323, review set 234, CNN 234 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:49] SCORED AVG5x-TSeries-101626-pnb99-366um-3z-000            N  39, review set  36, CNN  36 | curation = frozen XGBoost: True | labels present: False
+[12-03 15:00:49] scored 48 of 48
