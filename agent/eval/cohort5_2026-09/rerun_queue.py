@@ -109,6 +109,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--list", choices=["A", "B"], help="which half of the 12 pilot sessions")
     ap.add_argument("--sessions", nargs="*", help="explicit session folder names instead of --list")
+    ap.add_argument("--task", default=TASK_DIR.name,
+                    help="vCA1 task folder holding the sessions (default: the pilots' 6odorDualDiffRew)")
     ap.add_argument("--go", action="store_true", help="run (default: dry run)")
     ap.add_argument("--archive", default=ARCHIVE,
                     help="dot-folder name for the pre-run copy of the current outputs; a session is skipped if it already has one")
@@ -122,15 +124,16 @@ def main():
         names, tag = (LIST_A if args.list == "A" else LIST_B), args.list
     else:
         sys.exit("ERROR: give --list A|B or --sessions <names>")
+    task_dir = TASK_DIR.parent / args.task
     setup_log(tag)
     log = watcher.log
     curator.THRESHOLD_OVERRIDE = None if args.threshold.lower() == "model" else float(args.threshold)
     mode = "GO" if args.go else "DRY RUN"
     log(f"[RERUN] {mode} list {tag}: {len(names)} session(s); curator threshold override "
         f"{curator.THRESHOLD_OVERRIDE}; overrides file {params.OVERRIDES_PATH} "
-        f"(exists: {params.OVERRIDES_PATH.exists()}); task folder {TASK_DIR}; archive folder {args.archive}/")
+        f"(exists: {params.OVERRIDES_PATH.exists()}); task folder {task_dir}; archive folder {args.archive}/")
     for name in names:
-        sd = TASK_DIR / name
+        sd = task_dir / name
         why = check(sd)
         if why:
             log(f"[RERUN] {name}: SKIP ({why})")
@@ -147,7 +150,7 @@ def main():
         t0 = time.time()
         old_mtime = (sd / "neuron.mat").stat().st_mtime
         try:
-            watcher.process_session(TASK_DIR, sd / f"{name}.tif")
+            watcher.process_session(task_dir, sd / f"{name}.tif")
         except Exception as e:                      # keep the queue moving
             import traceback
             log(f"[RERUN] {name}: ERROR {e}\n{traceback.format_exc()}")
