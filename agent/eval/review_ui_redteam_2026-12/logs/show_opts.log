@@ -1,0 +1,10 @@
+             type: 'ar1'
+           method: 'thresholded'
+    optimize_pars: 1
+       optimize_b: 1
+    optimize_smin: 0
+
+deconv_flag 1, maxIter 5, min_pixel 5, gSiz 36, gSig 9, search_method ellipse, Fs 3.75
+kernel_pars size [35 1], A [36864 35], C [35 2000], S [35 2000], C_raw [35 2000]
+    {'p'}    {'sn'}    {'kernel_pars'}    {'smin'}    {'sn_neuron'}
+

@@ -1,0 +1,128 @@
+2026-12-14 14:58:28  engine_20261214_145822.log    [review window] engine attached (pid 100512); requests continue at 1.
+2026-12-14 14:58:28  engine_20261214_145822.log  Loading agent pre-curated neurons from review_neuron.mat ...
+2026-12-14 14:58:28  engine_20261214_145822.log    104 neurons in the review set (agent already removed confident rejects).
+2026-12-14 14:58:28  engine_20261214_145822.log  
+2026-12-14 14:58:28  engine_20261214_145822.log  Reloading raw video data (this may take a moment)...
+2026-12-14 14:58:38  engine_20261214_145822.log  Loading full-resolution data (512 x 512 x 15506 frames)...
+2026-12-14 14:58:48  engine_20261214_145822.log  
+2026-12-14 14:58:48  engine_20261214_145822.log  The data has been loaded into RAM. It has 512 X 512 pixels X 15506 frames.
+2026-12-14 14:58:48  engine_20261214_145822.log  Loading all data requires 30.29 GB RAM
+2026-12-14 14:58:48  engine_20261214_145822.log  
+2026-12-14 14:58:48  engine_20261214_145822.log  
+2026-12-14 14:58:48  engine_20261214_145822.log  Loading pre-computed background weights (fast path)...
+2026-12-14 14:58:48  engine_20261214_145822.log    residual Y-A*C             2.2 s
+2026-12-14 14:59:08  engine_20261214_145822.log    demean + downsample       15.3 s
+2026-12-14 14:59:08  engine_20261214_145822.log    transpose to time-major    1.6 s
+2026-12-14 14:59:08  engine_20261214_145822.log  Starting parallel pool (parpool) using the 'Threads' profile ...
+2026-12-14 14:59:08  engine_20261214_145822.log  Connected to parallel pool with 24 workers.
+2026-12-14 14:59:08  engine_20261214_145822.log    ring gather: 65536 pixels on 24 threads (dominant step)...
+2026-12-14 15:00:39  engine_20261214_145822.log    ring gather               90.9 s
+2026-12-14 15:00:39  engine_20261214_145822.log  Parallel pool using the 'Threads' profile is shutting down.
+2026-12-14 15:00:49  engine_20261214_145822.log    upsample + Ysignal         6.2 s
+2026-12-14 15:00:49  engine_20261214_145822.log  Background reconstructed (119.3 s).
+2026-12-14 15:00:49  engine_20261214_145822.log  
+2026-12-14 15:00:49  engine_20261214_145822.log  --- STEP 1: Final neuron inspection (spatial footprints + traces) ---
+2026-12-14 15:00:49  engine_20261214_145822.log  Delete any remaining bad neurons: (d) to delete, or (m) if the neuron
+2026-12-14 15:00:49  engine_20261214_145822.log  is a motion artifact (logged as a motion delete). Close when done.
+2026-12-14 15:00:49  engine_20261214_145822.log  
+2026-12-14 15:00:49  engine_20261214_145822.log    [review window] pass 1 (footprint, 104 neurons): waiting for the reviewer...
+2026-12-14 16:09:43  engine_20261214_145822.log    [review window] pass 1 applied: 62 delete(s), 25 of them motion; 4 split(s) -> 4 new neuron(s), 0 trim(s).
+2026-12-14 16:09:43  engine_20261214_145822.log  Neurons remaining after your review: 46
+2026-12-14 16:09:43  engine_20261214_145822.log    [checkpoint] saved after stage 1 (46 neurons).
+2026-12-14 16:09:43  engine_20261214_145822.log    [review window] question 2 (intermediate_update): waiting for the answer...
+2026-12-14 16:09:43  engine_20261214_145822.log    [review window] answer: Yes
+2026-12-14 16:09:43  engine_20261214_145822.log  
+2026-12-14 16:09:43  engine_20261214_145822.log  --- Intermediate update (temporal + spatial, no BG re-estimation) ---
+2026-12-14 16:09:53  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:09:53  engine_20261214_145822.log  
+2026-12-14 16:09:53  engine_20261214_145822.log  Starting parallel pool (parpool) using the 'Processes' profile ...
+2026-12-14 16:10:13  engine_20261214_145822.log  Connected to parallel pool with 24 workers.
+2026-12-14 16:10:13  engine_20261214_145822.log  2 neurons will be merged into 1 new neurons
+2026-12-14 16:10:13  engine_20261214_145822.log  
+2026-12-14 16:10:23  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:10:23  engine_20261214_145822.log  
+2026-12-14 16:10:33  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:10:33  engine_20261214_145822.log  
+2026-12-14 16:10:33  engine_20261214_145822.log  Intermediate update done (46.3 s). Neurons: 45
+2026-12-14 16:10:33  engine_20261214_145822.log    [checkpoint] saved after stage 2 (45 neurons).
+2026-12-14 16:10:33  engine_20261214_145822.log    [review window] question 3 (pre_video_merge): waiting for the answer...
+2026-12-14 16:10:33  engine_20261214_145822.log    [review window] answer: Yes
+2026-12-14 16:10:33  engine_20261214_145822.log    [review window] merge step 4 (45 neurons): waiting for the reviewer...
+2026-12-14 16:11:54  engine_20261214_145822.log    [review window] merge step 4 applied: 6 group(s), 16 neuron(s) merged away.
+2026-12-14 16:11:54  engine_20261214_145822.log  Merge log saved: 16 neurons merged (C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\merge_log_161151.mat)
+2026-12-14 16:11:54  engine_20261214_145822.log  
+2026-12-14 16:11:54  engine_20261214_145822.log  --- Post-merge update (re-estimating temporal & spatial components) ---
+2026-12-14 16:12:04  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:12:04  engine_20261214_145822.log  
+2026-12-14 16:12:04  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:12:04  engine_20261214_145822.log  
+2026-12-14 16:12:14  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:12:14  engine_20261214_145822.log  
+2026-12-14 16:12:14  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:12:14  engine_20261214_145822.log  
+2026-12-14 16:12:14  engine_20261214_145822.log  Post-merge update done (15.4 s). Neurons: 29
+2026-12-14 16:12:14  engine_20261214_145822.log    [checkpoint] saved after stage 3 (29 neurons).
+2026-12-14 16:12:14  engine_20261214_145822.log  
+2026-12-14 16:12:14  engine_20261214_145822.log  --- STEP 2: Video inspection (motion artifact check) ---
+2026-12-14 16:12:14  engine_20261214_145822.log  Watch for spikes that coincide with global brain motion.
+2026-12-14 16:12:14  engine_20261214_145822.log  Tag motion artifacts with (m) so they are logged as motion deletes.
+2026-12-14 16:12:14  engine_20261214_145822.log  Close the window when done.
+2026-12-14 16:12:14  engine_20261214_145822.log  
+2026-12-14 16:12:14  engine_20261214_145822.log    [review window] pass 5 (video, 29 neurons): waiting for the reviewer...
+2026-12-14 16:22:49  engine_20261214_145822.log    [review window] pass 5 applied: 9 delete(s), 3 of them motion; 1 split(s) -> 1 new neuron(s), 0 trim(s).
+2026-12-14 16:22:49  engine_20261214_145822.log  Neurons remaining: 21
+2026-12-14 16:22:49  engine_20261214_145822.log    [review window] question 6 (another_video_pass): waiting for the answer...
+2026-12-14 16:22:49  engine_20261214_145822.log    [review window] answer: No, continue
+2026-12-14 16:22:49  engine_20261214_145822.log    [checkpoint] saved after stage 4 (21 neurons).
+2026-12-14 16:22:49  engine_20261214_145822.log    [review window] question 7 (manual_merge): waiting for the answer...
+2026-12-14 16:22:59  engine_20261214_145822.log    [review window] answer: Yes
+2026-12-14 16:22:59  engine_20261214_145822.log    [review window] merge step 8 (21 neurons): waiting for the reviewer...
+2026-12-14 16:23:50  engine_20261214_145822.log    [review window] merge step 8 applied: 2 group(s), 2 neuron(s) merged away.
+2026-12-14 16:23:50  engine_20261214_145822.log  Merge log saved: 2 neurons merged (C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\merge_log_162340.mat)
+2026-12-14 16:23:50  engine_20261214_145822.log    [checkpoint] saved after stage 5 (19 neurons).
+2026-12-14 16:23:50  engine_20261214_145822.log  
+2026-12-14 16:23:50  engine_20261214_145822.log  --- Updating spatial & temporal components on curated set ---
+2026-12-14 16:23:50  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:23:50  engine_20261214_145822.log  
+2026-12-14 16:23:50  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:23:50  engine_20261214_145822.log  
+2026-12-14 16:24:00  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:24:00  engine_20261214_145822.log  
+2026-12-14 16:24:00  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:24:00  engine_20261214_145822.log  
+2026-12-14 16:24:00  engine_20261214_145822.log  Update done (12.2 s). Final neuron count: 19
+2026-12-14 16:24:00  engine_20261214_145822.log    [checkpoint] saved after stage 6 (19 neurons).
+2026-12-14 16:24:00  engine_20261214_145822.log    [review window] question 9 (final_check): waiting for the answer...
+2026-12-14 16:24:30  engine_20261214_145822.log    [review window] answer: Delete neurons
+2026-12-14 16:24:30  engine_20261214_145822.log    [review window] pass 10 (footprint, 19 neurons): waiting for the reviewer...
+2026-12-14 16:25:00  engine_20261214_145822.log    [review window] pass 10 applied: 1 delete(s), 1 of them motion.
+2026-12-14 16:25:00  engine_20261214_145822.log  Neurons remaining after deletion: 18
+2026-12-14 16:25:00  engine_20261214_145822.log  Updating components...
+2026-12-14 16:25:10  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:25:10  engine_20261214_145822.log  
+2026-12-14 16:25:10  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:25:10  engine_20261214_145822.log  
+2026-12-14 16:25:10  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:25:10  engine_20261214_145822.log  
+2026-12-14 16:25:20  engine_20261214_145822.log  All pairs of neurons are below the merging criterion!
+2026-12-14 16:25:20  engine_20261214_145822.log  
+2026-12-14 16:25:20  engine_20261214_145822.log  Update done (11.8 s). Neurons: 18
+2026-12-14 16:25:20  engine_20261214_145822.log    [review window] question 11 (video_after_delete): waiting for the answer...
+2026-12-14 16:25:20  engine_20261214_145822.log    [review window] answer: Skip
+2026-12-14 16:25:20  engine_20261214_145822.log    [checkpoint] saved after stage 7 (18 neurons).
+2026-12-14 16:25:20  engine_20261214_145822.log    [review window] question 12 (final_check): waiting for the answer...
+2026-12-14 16:25:20  engine_20261214_145822.log    [review window] answer: Save now
+2026-12-14 16:25:20  engine_20261214_145822.log  
+2026-12-14 16:25:20  engine_20261214_145822.log  Saving keep/delete labels for classifier training...
+2026-12-14 16:25:20  engine_20261214_145822.log    Labels: 17 kept, 87 deleted (from 104 review candidates)
+2026-12-14 16:25:20  engine_20261214_145822.log    Motion deletes: 29 tagged, 27 matched to review candidates.
+2026-12-14 16:25:20  engine_20261214_145822.log    labels.mat saved.
+2026-12-14 16:25:20  engine_20261214_145822.log    review_meta.txt written.
+2026-12-14 16:25:20  engine_20261214_145822.log  
+2026-12-14 16:25:20  engine_20261214_145822.log  --- Saving final outputs to C:/acorn_scratch/realpass_pnb106/session/AVG5x-TSeries-091526-pnb106-235um-4z-000 ---
+2026-12-14 16:25:40  engine_20261214_145822.log  The folder has been created and old results will be overwritten.
+2026-12-14 16:25:40  engine_20261214_145822.log    Checkpoint cleared (session complete).
+2026-12-14 16:25:40  engine_20261214_145822.log  
+2026-12-14 16:25:40  engine_20261214_145822.log  === Done. 18 final neurons saved to C:/acorn_scratch/realpass_pnb106/session/AVG5x-TSeries-091526-pnb106-235um-4z-000 ===
+2026-12-14 16:25:40  engine_20261214_145822.log  You can now close MATLAB or process the next session.
+2026-12-14 16:25:51  engine_20261214_145822.log  Parallel pool using the 'Processes' profile is shutting down.

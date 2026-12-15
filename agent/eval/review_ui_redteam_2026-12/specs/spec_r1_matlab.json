@@ -1,0 +1,3 @@
+{"answers": [["Intermediate Update", "Yes"], ["Pre-Video Merge", "Yes"], ["Video Review", "No, continue"], ["Manual Merge", "Skip"], ["Final Check", "Delete neurons"], ["Video Check", "Skip"], ["Final Check", "Save now"]],
+ "passes": [{"del": [3, 10], "motion": [6], "split": [[2, 90, 102, 91, 95]], "trim": []}, {"del": [2], "motion": [], "split": [], "trim": []}, {"del": [4], "motion": [], "split": [], "trim": []}],
+ "merges_m": [{"groups": [{"pos": [1, 4]}]}]}

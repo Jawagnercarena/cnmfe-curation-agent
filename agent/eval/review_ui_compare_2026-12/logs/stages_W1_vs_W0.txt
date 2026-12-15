@@ -1,0 +1,51 @@
+W0 - W1: the sets the engine exported at each pass and merge step (state files)
+
+== W1 against W0, set of request 0001
+   A: C:\acorn_scratch\compare_pnb106\runs\W1\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\state_0001.mat
+   B: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\state_0001.mat
+   set size 104 vs 104; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 11.9); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 104
+   C_raw: max |diff| 0 (max |value| 28.8); trace correlation lowest 1.000000; rows below 0.999: 0 of 104
+   C: max |diff| 0; S: max |diff| 0
+   ids of the two files equal: True
+   IDENTICAL at this stage (single precision for the traces): True
+
+== W1 against W0, set of request 0004
+   A: C:\acorn_scratch\compare_pnb106\runs\W1\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\state_0004.mat
+   B: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\state_0004.mat
+   set size 45 vs 45; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 22.7); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 45
+   C_raw: max |diff| 0 (max |value| 25.3); trace correlation lowest 1.000000; rows below 0.999: 0 of 45
+   C: max |diff| 0; S: max |diff| 0
+   ids of the two files equal: True
+   IDENTICAL at this stage (single precision for the traces): True
+
+== W1 against W0, set of request 0005
+   A: C:\acorn_scratch\compare_pnb106\runs\W1\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\state_0005.mat
+   B: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\state_0005.mat
+   set size 29 vs 29; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 13.6); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 29
+   C_raw: max |diff| 0 (max |value| 29.9); trace correlation lowest 1.000000; rows below 0.999: 0 of 29
+   C: max |diff| 0; S: max |diff| 0
+   ids of the two files equal: True
+   IDENTICAL at this stage (single precision for the traces): True
+
+== W1 against W0, set of request 0008
+   A: C:\acorn_scratch\compare_pnb106\runs\W1\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\state_0008.mat
+   B: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\state_0008.mat
+   set size 21 vs 21; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 9.95); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 21
+   C_raw: max |diff| 0 (max |value| 29.9); trace correlation lowest 1.000000; rows below 0.999: 0 of 21
+   C: max |diff| 0; S: max |diff| 0
+   ids of the two files equal: True
+   IDENTICAL at this stage (single precision for the traces): True
+
+== W1 against W0, set of request 0010
+   A: C:\acorn_scratch\compare_pnb106\runs\W1\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\state_0010.mat
+   B: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\state_0010.mat
+   set size 19 vs 19; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 14); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 19
+   C_raw: max |diff| 0 (max |value| 30.6); trace correlation lowest 1.000000; rows below 0.999: 0 of 19
+   C: max |diff| 0; S: max |diff| 0
+   ids of the two files equal: True
+   IDENTICAL at this stage (single precision for the traces): True

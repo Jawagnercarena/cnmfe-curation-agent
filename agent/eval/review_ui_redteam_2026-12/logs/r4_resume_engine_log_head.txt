@@ -1,0 +1,40 @@
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+  [review window] engine attached (pid 72124); requests continue at 1.
+Loading agent pre-curated neurons from review_neuron.mat ...
+  35 neurons in the review set (agent already removed confident rejects).
+  [review window] question 1 (resume): waiting for the answer...
+  [review window] answer: Resume
+  Will resume after "intermediate update" (stage 2) once the data finishes reloading -- your curated set is safe.
+
+Reloading raw video data (this may take a moment)...
+Loading full-resolution data (192 x 192 x 2000 frames)...
+
+The data has been loaded into RAM. It has 192 X 192 pixels X 2000 frames. 
+Loading all data requires 0.55 GB RAM
+
+
+Estimating background (no pre-computed weights — takes ~10 min)...
+  [review window] no stored neuron numbers match the checkpoint of stage 2; matching the footprints to the original review set instead.
+  Resumed after "intermediate update" (stage 2): 32 neurons and 1 motion tag(s) restored.
+  [review window] question 2 (pre_video_merge): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 3 (32 neurons).
+
+--- STEP 2: Video inspection (motion artifact check) ---
+Watch for spikes that coincide with global brain motion.
+Tag motion artifacts with (m) so they are logged as motion deletes.
+Close the window when done.
+
+  [review window] pass 3 (video, 32 neurons): waiting for the reviewer...
+[delete] K=32 idx=zeros(1,0)
+  [review window] pass 3 applied: 0 delete(s), 0 of them motion.
+Neurons remaining: 32
+  [review window] question 4 (another_video_pass): waiting for the answer...
+  [review window] answer: No, continue
+  [checkpoint] saved after stage 4 (32 neurons).
+  [review window] question 5 (manual_merge): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 5 (32 neurons).
+
+--- Updating spatial & temporal components on curated set ---

@@ -1,0 +1,57 @@
+mini session: sets stage by stage, new tools vs the reference window run r1_window
+
+== mini_M pass 1 vs r1 state 1
+   A: C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_M\pass_seq0001.mat
+   B: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r1_window\mini_pnb106_a\.review_ui\state_0001.mat
+   set size 35 vs 35; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 9.06); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 35
+   C_raw: max |diff| 0 (max |value| 18.8); trace correlation lowest 1.000000; rows below 0.999: 0 of 35
+   C: max |diff| 0; S: max |diff| 0
+   IDENTICAL at this stage (single precision for the traces): True
+
+== mini_M merge 4 vs r1 state 4
+   A: C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_M\merge_seq0004.mat
+   B: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r1_window\mini_pnb106_a\.review_ui\state_0004.mat
+   set size 32 vs 32; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 9.55); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 32
+   C_raw: max |diff| 0 (max |value| 20.6); trace correlation lowest 1.000000; rows below 0.999: 0 of 32
+   C: max |diff| 0; S: max |diff| 0
+   IDENTICAL at this stage (single precision for the traces): True
+
+== mini_M pass 5 vs r1 state 5
+   A: C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_M\pass_seq0005.mat
+   B: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r1_window\mini_pnb106_a\.review_ui\state_0005.mat
+   set size 30 vs 30; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 14.3); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 30
+   C_raw: max |diff| 0 (max |value| 25.6); trace correlation lowest 1.000000; rows below 0.999: 0 of 30
+   C: max |diff| 0; S: max |diff| 0
+   IDENTICAL at this stage (single precision for the traces): True
+
+== mini_M pass 9 vs r1 state 9
+   A: C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_M\pass_seq0009.mat
+   B: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r1_window\mini_pnb106_a\.review_ui\state_0009.mat
+   set size 29 vs 29; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 12.3); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 29
+   C_raw: max |diff| 0 (max |value| 27.5); trace correlation lowest 1.000000; rows below 0.999: 0 of 29
+   C: max |diff| 0; S: max |diff| 0
+   IDENTICAL at this stage (single precision for the traces): True
+
+== mini_W state 5 vs r1 state 5
+   A: C:\acorn_scratch\compare_pnb106\mini\runs\mini_W\mini_pnb106_a\.review_ui\state_0005.mat
+   B: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r1_window\mini_pnb106_a\.review_ui\state_0005.mat
+   set size 30 vs 30; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 14.3); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 30
+   C_raw: max |diff| 0 (max |value| 25.6); trace correlation lowest 1.000000; rows below 0.999: 0 of 30
+   C: max |diff| 0; S: max |diff| 0
+   ids of the two files equal: True
+   IDENTICAL at this stage (single precision for the traces): True
+
+== mini_W state 9 vs r1 state 9
+   A: C:\acorn_scratch\compare_pnb106\mini\runs\mini_W\mini_pnb106_a\.review_ui\state_0009.mat
+   B: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r1_window\mini_pnb106_a\.review_ui\state_0009.mat
+   set size 29 vs 29; traces compared in single precision
+   A: exactly equal True; max |diff| 0 (max |value| 12.3); footprint cosine lowest 1.000000; columns below 0.999: 0, below 0.60: 0 of 29
+   C_raw: max |diff| 0 (max |value| 27.5); trace correlation lowest 1.000000; rows below 0.999: 0 of 29
+   C: max |diff| 0; S: max |diff| 0
+   ids of the two files equal: True
+   IDENTICAL at this stage (single precision for the traces): True

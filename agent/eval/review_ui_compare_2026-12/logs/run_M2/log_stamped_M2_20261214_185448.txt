@@ -1,0 +1,292 @@
+2026-12-14 18:54:52.2  [Warning: Function input has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+2026-12-14 18:54:52.2  [> In path (line 109)
+2026-12-14 18:54:52.2  In addpath>doPathAddition (line 116)
+2026-12-14 18:54:52.2  In addpath (line 80)] 
+2026-12-14 18:54:52.7  Loading agent pre-curated neurons from review_neuron.mat ...
+2026-12-14 18:54:53.5    104 neurons in the review set (agent already removed confident rejects).
+2026-12-14 18:54:53.5  
+2026-12-14 18:54:53.5  Reloading raw video data (this may take a moment)...
+2026-12-14 18:54:53.5  Loading full-resolution data (512 x 512 x 15506 frames)...
+2026-12-14 18:55:09.4  
+2026-12-14 18:55:09.4  The data has been loaded into RAM. It has 512 X 512 pixels X 15506 frames. 
+2026-12-14 18:55:09.4  Loading all data requires 30.29 GB RAM
+2026-12-14 18:55:09.4  
+2026-12-14 18:55:09.4  
+2026-12-14 18:55:09.4  Loading pre-computed background weights (fast path)...
+2026-12-14 18:55:12.2    residual Y-A*C             2.4 s
+2026-12-14 18:55:17.1    demean + downsample        5.1 s
+2026-12-14 18:55:18.8    transpose to time-major    1.2 s
+2026-12-14 18:55:19.4  Starting parallel pool (parpool) using the 'Threads' profile ...
+2026-12-14 18:55:19.9  Connected to parallel pool with 24 workers.
+2026-12-14 18:55:19.9    ring gather: 65536 pixels on 24 threads (dominant step)...
+2026-12-14 18:56:49.4    ring gather               89.4 s
+2026-12-14 18:56:49.4  Parallel pool using the 'Threads' profile is shutting down.
+2026-12-14 18:56:56.4    upsample + Ysignal         6.4 s
+2026-12-14 18:56:56.4  Background reconstructed (106.8 s).
+2026-12-14 18:56:56.4  
+2026-12-14 18:56:56.4  --- STEP 1: Final neuron inspection (spatial footprints + traces) ---
+2026-12-14 18:56:56.4  Delete any remaining bad neurons: (d) to delete, or (m) if the neuron
+2026-12-14 18:56:56.4  is a motion artifact (logged as a motion delete). Close when done.
+2026-12-14 18:56:56.4  
+2026-12-14 18:56:58.2  Neuron 1, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    
+2026-12-14 18:56:58.2  [double] viewer pass 1 (request 1, footprint): handed 104 neurons as recorded; 108 answers scripted; snapshot C:\acorn_scratch\compare_pnb106\snapshots\M2\pass_seq0001.mat
+2026-12-14 18:56:58.2  k
+2026-12-14 18:56:58.7  Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:56:58.7  Neuron 3, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 3, outline 1 of this pass, 376 pixels
+2026-12-14 18:56:58.7  Neuron 3, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 3, outline 2 of this pass, 387 pixels
+2026-12-14 18:56:58.7  Neuron 3, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:58.7  Neuron 4, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:58.7  Neuron 5, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:58.7  Neuron 6, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:56:58.7  Neuron 7, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:58.7  Neuron 8, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:58.7  Neuron 9, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:58.7  Neuron 10, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:58.7  Neuron 11, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:58.7  Neuron 12, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:58.7  Neuron 13, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:58.7  Neuron 14, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:56:59.2  Neuron 15, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.2  Neuron 16, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.2  Neuron 17, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.2  Neuron 18, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:56:59.2  Neuron 19, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:56:59.2  Neuron 20, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.2  Neuron 21, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.2  Neuron 22, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.2  Neuron 23, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.2  Neuron 24, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.2  Neuron 25, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.2  Neuron 26, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.2  Neuron 27, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.2  Neuron 28, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:56:59.2  Neuron 29, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:56:59.2  Neuron 30, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.2  Neuron 31, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:56:59.2  Neuron 32, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.2  Neuron 33, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.2  Neuron 34, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 35, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 36, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 37, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 38, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 39, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 40, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 41, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 42, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:56:59.9  Neuron 43, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 44, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 45, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 46, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 47, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 48, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 49, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 50, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 51, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 52, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:56:59.9  Neuron 53, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 54, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 55, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 56, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 57, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 58, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 59, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:56:59.9  Neuron 60, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:56:59.9  Neuron 61, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.4  Neuron 62, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.4  Neuron 63, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.4  Neuron 64, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.4  Neuron 65, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.4  Neuron 66, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.4  Neuron 67, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.4  Neuron 68, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.4  Neuron 69, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.4  Neuron 70, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.4  Neuron 71, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.4  Neuron 72, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.4  Neuron 73, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.4  Neuron 74, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.4  Neuron 75, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.4  Neuron 76, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.4  Neuron 77, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.4  Neuron 78, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.4  Neuron 79, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.4  Neuron 80, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.4  Neuron 81, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.9  Neuron 82, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.9  Neuron 83, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.9  Neuron 84, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.9  Neuron 85, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.9  Neuron 86, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 86, outline 3 of this pass, 68 pixels
+2026-12-14 18:57:00.9  Neuron 86, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 86, outline 4 of this pass, 25 pixels
+2026-12-14 18:57:00.9  Neuron 86, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:57:00.9  Neuron 87, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.9  Neuron 88, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.9  Neuron 89, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.9  Neuron 90, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.9  Neuron 91, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.9  Neuron 92, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.9  Neuron 93, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.9  Neuron 94, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.9  Neuron 95, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.9  Neuron 96, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:00.9  Neuron 97, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:00.9  Neuron 98, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:01.4  Neuron 99, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:01.4  Neuron 100, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:01.4  Neuron 101, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:57:01.4  Neuron 102, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:01.4  Neuron 103, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:01.4  Neuron 104, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:57:01.4  Neurons remaining after your review: 46
+2026-12-14 18:57:02.1    [checkpoint] saved after stage 1 (46 neurons).
+2026-12-14 18:57:02.1  [double] dialog 1 "Intermediate Update" -> Yes
+2026-12-14 18:57:02.1  
+2026-12-14 18:57:02.1  --- Intermediate update (temporal + spatial, no BG re-estimation) ---
+2026-12-14 18:57:13.2  All pairs of neurons are below the merging criterion!
+2026-12-14 18:57:13.2  
+2026-12-14 18:57:13.2  Starting parallel pool (parpool) using the 'Processes' profile ...
+2026-12-14 18:57:36.2  Connected to parallel pool with 24 workers.
+2026-12-14 18:57:41.1  2 neurons will be merged into 1 new neurons
+2026-12-14 18:57:41.1  
+2026-12-14 18:57:50.6  All pairs of neurons are below the merging criterion!
+2026-12-14 18:57:50.6  
+2026-12-14 18:57:53.2  All pairs of neurons are below the merging criterion!
+2026-12-14 18:57:53.2  
+2026-12-14 18:57:53.2  Intermediate update done (50.7 s). Neurons: 45
+2026-12-14 18:57:55.2    [checkpoint] saved after stage 2 (45 neurons).
+2026-12-14 18:57:55.2  [double] dialog 2 "Pre-Video Merge" -> Yes
+2026-12-14 18:57:55.2  [double] merge step 1 (request 4): handed 45 neurons as recorded; 6 group(s); snapshot C:\acorn_scratch\compare_pnb106\snapshots\M2\merge_seq0004.mat
+2026-12-14 18:57:55.2  [double] real set-up statements run: overlapA drew 45 random colours
+2026-12-14 18:57:55.2  [double]   group 1: columns [21 30 3]
+2026-12-14 18:57:55.2  [double]   group 2: columns [18 19 39 25 42]
+2026-12-14 18:57:55.7  [double]   group 3: columns [34 17 33 4 36 43]
+2026-12-14 18:57:55.7  [double]   group 4: columns [26 37 5]
+2026-12-14 18:57:55.7  [double]   group 5: columns [9 7 31]
+2026-12-14 18:57:57.8  [double]   group 6: columns [10 8]
+2026-12-14 18:57:57.8  [double] merge step 1 done: 16 neuron(s) merged away, 29 left
+2026-12-14 18:57:57.8  Merge log saved: 16 neurons merged (C:\acorn_scratch\compare_pnb106\runs\M2\AVG5x-TSeries-091526-pnb106-235um-4z-000\merge_log_185756.mat)
+2026-12-14 18:57:57.8  
+2026-12-14 18:57:57.8  --- Post-merge update (re-estimating temporal & spatial components) ---
+2026-12-14 18:58:04.7  All pairs of neurons are below the merging criterion!
+2026-12-14 18:58:04.7  
+2026-12-14 18:58:07.3  All pairs of neurons are below the merging criterion!
+2026-12-14 18:58:07.3  
+2026-12-14 18:58:14.4  All pairs of neurons are below the merging criterion!
+2026-12-14 18:58:14.4  
+2026-12-14 18:58:16.8  All pairs of neurons are below the merging criterion!
+2026-12-14 18:58:16.8  
+2026-12-14 18:58:16.8  Post-merge update done (19.0 s). Neurons: 29
+2026-12-14 18:58:16.8    [checkpoint] saved after stage 3 (29 neurons).
+2026-12-14 18:58:16.8  
+2026-12-14 18:58:16.8  --- STEP 2: Video inspection (motion artifact check) ---
+2026-12-14 18:58:16.8  Watch for spikes that coincide with global brain motion.
+2026-12-14 18:58:16.8  Tag motion artifacts with (m) so they are logged as motion deletes.
+2026-12-14 18:58:16.8  Close the window when done.
+2026-12-14 18:58:16.8  
+2026-12-14 18:58:16.8  Showing neurons..
+2026-12-14 18:58:33.4  Neuron 1, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    
+2026-12-14 18:58:33.4  [double] viewer pass 2 (request 5, video): handed 29 neurons as recorded; 30 answers scripted; snapshot C:\acorn_scratch\compare_pnb106\snapshots\M2\pass_seq0005.mat
+2026-12-14 18:58:33.4  d
+2026-12-14 18:58:33.4  Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:35.4  Neuron 3, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:35.4  Neuron 4, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:35.4  Neuron 5, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:58:35.4  Neuron 6, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:58:37.4  Neuron 7, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:37.4  Neuron 8, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:37.4  Neuron 9, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:37.4  Neuron 10, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:39.4  Neuron 11, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:39.4  Neuron 12, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:39.4  Neuron 13, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:58:39.4  Neuron 14, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:39.9  Neuron 15, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:41.0  Neuron 16, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 16, outline 1 of this pass, 224 pixels
+2026-12-14 18:58:41.0  Neuron 16, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:58:41.0  Neuron 17, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:41.0  Neuron 18, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:43.8  Neuron 19, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:43.8  Neuron 20, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:43.8  Neuron 21, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:43.8  Neuron 22, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:44.3  Neuron 23, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:46.3  Neuron 24, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:58:46.3  Neuron 25, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:58:46.3  Neuron 26, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:46.3  Neuron 27, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:58:46.8  Neuron 28, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+2026-12-14 18:58:48.8  Neuron 29, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:58:48.8  Neurons remaining: 21
+2026-12-14 18:58:48.8  [double] dialog 3 "Video Review" -> No, continue
+2026-12-14 18:58:48.8    [checkpoint] saved after stage 4 (21 neurons).
+2026-12-14 18:58:48.8  [double] dialog 4 "Manual Merge" -> Yes
+2026-12-14 18:58:48.8  [double] merge step 2 (request 8): handed 21 neurons as recorded; 2 group(s); snapshot C:\acorn_scratch\compare_pnb106\snapshots\M2\merge_seq0008.mat
+2026-12-14 18:58:48.8  [double] real set-up statements run: overlapA drew 21 random colours
+2026-12-14 18:58:48.8  [double]   group 1: columns [6 9]
+2026-12-14 18:58:49.3  [double]   group 2: columns [15 18]
+2026-12-14 18:58:51.2  [double] merge step 2 done: 2 neuron(s) merged away, 19 left
+2026-12-14 18:58:51.2  Merge log saved: 2 neurons merged (C:\acorn_scratch\compare_pnb106\runs\M2\AVG5x-TSeries-091526-pnb106-235um-4z-000\merge_log_185849.mat)
+2026-12-14 18:58:51.2    [checkpoint] saved after stage 5 (19 neurons).
+2026-12-14 18:58:51.2  
+2026-12-14 18:58:51.2  --- Updating spatial & temporal components on curated set ---
+2026-12-14 18:58:56.5  All pairs of neurons are below the merging criterion!
+2026-12-14 18:58:56.5  
+2026-12-14 18:58:59.4  All pairs of neurons are below the merging criterion!
+2026-12-14 18:58:59.4  
+2026-12-14 18:59:03.7  All pairs of neurons are below the merging criterion!
+2026-12-14 18:59:03.7  
+2026-12-14 18:59:06.8  All pairs of neurons are below the merging criterion!
+2026-12-14 18:59:06.8  
+2026-12-14 18:59:06.8  Update done (15.2 s). Final neuron count: 19
+2026-12-14 18:59:06.8    [checkpoint] saved after stage 6 (19 neurons).
+2026-12-14 18:59:06.8  [double] dialog 5 "Final Check" -> Delete neurons
+2026-12-14 18:59:06.8  Neuron 1, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    
+2026-12-14 18:59:06.8  [double] viewer pass 3 (request 10, footprint): handed 19 neurons as recorded; 19 answers scripted; snapshot C:\acorn_scratch\compare_pnb106\snapshots\M2\pass_seq0010.mat
+2026-12-14 18:59:06.8  k
+2026-12-14 18:59:06.8  Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:06.8  Neuron 3, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:06.8  Neuron 4, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:06.8  Neuron 5, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:06.8  Neuron 6, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:06.8  Neuron 7, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:06.8  Neuron 8, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:06.8  Neuron 9, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:06.8  Neuron 10, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:06.8  Neuron 11, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:06.8  Neuron 12, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+2026-12-14 18:59:06.8  Neuron 13, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:09.0  Neuron 14, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:09.0  Neuron 15, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:09.0  Neuron 16, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:09.0  Neuron 17, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:09.0  Neuron 18, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:09.0  Neuron 19, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+2026-12-14 18:59:09.0  Neurons remaining after deletion: 18
+2026-12-14 18:59:09.0  Updating components...
+2026-12-14 18:59:13.8  All pairs of neurons are below the merging criterion!
+2026-12-14 18:59:13.8  
+2026-12-14 18:59:16.1  All pairs of neurons are below the merging criterion!
+2026-12-14 18:59:16.1  
+2026-12-14 18:59:20.5  All pairs of neurons are below the merging criterion!
+2026-12-14 18:59:20.5  
+2026-12-14 18:59:22.9  All pairs of neurons are below the merging criterion!
+2026-12-14 18:59:22.9  
+2026-12-14 18:59:22.9  Update done (13.9 s). Neurons: 18
+2026-12-14 18:59:22.9  [double] dialog 6 "Video Check" -> Skip
+2026-12-14 18:59:22.9    [checkpoint] saved after stage 7 (18 neurons).
+2026-12-14 18:59:22.9  [double] dialog 7 "Final Check" -> Save now
+2026-12-14 18:59:22.9  
+2026-12-14 18:59:22.9  Saving keep/delete labels for classifier training...
+2026-12-14 18:59:22.9    Labels: 17 kept, 87 deleted (from 104 review candidates)
+2026-12-14 18:59:22.9    Motion deletes: 29 tagged, 27 matched to review candidates.
+2026-12-14 18:59:22.9    labels.mat saved.
+2026-12-14 18:59:22.9    review_meta.txt written.
+2026-12-14 18:59:27.5  
+2026-12-14 18:59:27.5  --- Saving final outputs to C:/acorn_scratch/compare_pnb106/runs/M2/AVG5x-TSeries-091526-pnb106-235um-4z-000 ---
+2026-12-14 18:59:34.1  The folder has been created and old results will be overwritten. 
+2026-12-14 18:59:38.2    Checkpoint cleared (session complete).
+2026-12-14 18:59:38.2  
+2026-12-14 18:59:38.2  === Done. 18 final neurons saved to C:/acorn_scratch/compare_pnb106/runs/M2/AVG5x-TSeries-091526-pnb106-235um-4z-000 ===
+2026-12-14 18:59:38.2  You can now close MATLAB or process the next session.
+2026-12-14 18:59:48.2  Parallel pool using the 'Processes' profile is shutting down.

@@ -1,0 +1,170 @@
+session folder: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000
+frame 512 x 512; review set 104; x = column, y = row (1-based); cosine is with the review candidate of the same id
+
+id 1 (#1)
+    request 1 (pass footprint, 104)      165 px  centre x  185.9 y  238.5  sum     367.9  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)                165 px  centre x  185.9 y  238.5  sum     360.8  cosine own candidate  1.000  cosine previous state  1.000
+    request 5 (pass video, 29)           161 px  centre x  185.9 y  238.5  sum     361.9  cosine own candidate  1.000  cosine previous state  1.000
+    request 8 (merge, 21)                161 px  centre x  185.9 y  238.5  sum     361.9  cosine own candidate  1.000  cosine previous state  1.000
+    request 10 (pass footprint, 19)      161 px  centre x  185.9 y  238.5  sum     516.9  cosine own candidate  0.998  cosine previous state  0.997
+    saved result (18)                    160 px  centre x  185.9 y  238.5  sum     521.4  cosine own candidate  0.998  cosine previous state  1.000
+
+id 33 (#37)
+    request 1 (pass footprint, 104)      845 px  centre x  297.0 y  297.0  sum     747.4  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)                813 px  centre x  295.8 y  297.3  sum     734.6  cosine own candidate  0.959  cosine previous state  0.959
+    request 5 (pass video, 29)           970 px  centre x  296.3 y  298.7  sum     825.4  cosine own candidate  0.959  cosine previous state  0.965
+    request 8 (merge, 21)                970 px  centre x  296.3 y  298.7  sum     825.4  cosine own candidate  0.959  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1033 px  centre x  296.9 y  299.3  sum    1609.4  cosine own candidate  0.935  cosine previous state  0.965
+    saved result (18)                   1072 px  centre x  297.0 y  299.5  sum    1622.7  cosine own candidate  0.929  cosine previous state  0.988
+
+id 18 (#19)
+    request 1 (pass footprint, 104)     1217 px  centre x  380.0 y  273.3  sum    2360.1  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1200 px  centre x  380.0 y  273.1  sum    2341.1  cosine own candidate  0.995  cosine previous state  0.995
+    request 5 (pass video, 29)          1374 px  centre x  382.3 y  274.7  sum    3327.2  cosine own candidate  0.938  cosine previous state  0.940
+    request 8 (merge, 21)               1374 px  centre x  382.3 y  274.7  sum    3327.2  cosine own candidate  0.938  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1395 px  centre x  382.5 y  274.6  sum    3371.7  cosine own candidate  0.936  cosine previous state  0.999
+    saved result (18)                   1397 px  centre x  382.5 y  274.6  sum    3375.0  cosine own candidate  0.936  cosine previous state  1.000
+
+id 11 (#11)
+    request 1 (pass footprint, 104)     1093 px  centre x  335.7 y  194.9  sum    1423.7  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1173 px  centre x  335.5 y  194.3  sum    1531.6  cosine own candidate  0.987  cosine previous state  0.987
+    request 5 (pass video, 29)          1191 px  centre x  335.5 y  194.5  sum    1552.5  cosine own candidate  0.986  cosine previous state  0.997
+    request 8 (merge, 21)               1191 px  centre x  335.5 y  194.5  sum    1552.5  cosine own candidate  0.986  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1189 px  centre x  335.5 y  194.7  sum    1566.7  cosine own candidate  0.985  cosine previous state  0.995
+    saved result (18)                   1201 px  centre x  335.6 y  194.7  sum    1579.1  cosine own candidate  0.984  cosine previous state  0.999
+
+id 16 (#17)
+    request 1 (pass footprint, 104)     1080 px  centre x  313.0 y  265.2  sum    2210.4  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1119 px  centre x  312.5 y  264.8  sum    2324.3  cosine own candidate  0.971  cosine previous state  0.971
+    request 5 (pass video, 29)          1125 px  centre x  312.6 y  265.0  sum    2424.4  cosine own candidate  0.973  cosine previous state  0.989
+    request 8 (merge, 21)               1125 px  centre x  312.6 y  265.0  sum    2424.4  cosine own candidate  0.973  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1149 px  centre x  311.3 y  264.9  sum    2670.2  cosine own candidate  0.958  cosine previous state  0.979
+    saved result (18)                   1168 px  centre x  310.5 y  265.0  sum    2840.6  cosine own candidate  0.950  cosine previous state  0.988
+
+id 52 (#67)
+    request 1 (pass footprint, 104)      458 px  centre x  198.7 y  244.7  sum    1222.6  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)                564 px  centre x  197.9 y  246.0  sum    1404.9  cosine own candidate  0.827  cosine previous state  0.827
+    request 5 (pass video, 29)           775 px  centre x  201.2 y  252.1  sum    2665.8  cosine own candidate  0.711  cosine previous state  0.809
+    request 8 (merge, 21)                775 px  centre x  201.2 y  252.1  sum    2665.8  cosine own candidate  0.711  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1448 px  centre x  207.4 y  259.0  sum    3297.5  cosine own candidate  0.401  cosine previous state  0.751
+    saved result (18)                   1450 px  centre x  207.5 y  259.1  sum    3308.7  cosine own candidate  0.399  cosine previous state  0.999
+
+id 46 (#59)
+    request 1 (pass footprint, 104)     1369 px  centre x  209.8 y  329.5  sum    1969.8  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1412 px  centre x  209.3 y  329.6  sum    2204.7  cosine own candidate  0.986  cosine previous state  0.986
+    request 5 (pass video, 29)          1490 px  centre x  210.5 y  329.5  sum    1509.6  cosine own candidate  0.957  cosine previous state  0.958
+    request 8 (merge, 21)               1490 px  centre x  210.5 y  329.5  sum    1509.6  cosine own candidate  0.957  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1508 px  centre x  211.3 y  329.3  sum    1516.3  cosine own candidate  0.940  cosine previous state  0.975
+    saved result (18)                   1494 px  centre x  215.6 y  330.2  sum    1395.7  cosine own candidate  0.736  cosine previous state  0.854
+
+id 31 (#34)
+    request 1 (pass footprint, 104)     1040 px  centre x  179.8 y  365.5  sum    1248.5  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1039 px  centre x  180.0 y  364.6  sum    1540.7  cosine own candidate  0.977  cosine previous state  0.977
+    request 5 (pass video, 29)          1116 px  centre x  179.4 y  364.1  sum    1500.1  cosine own candidate  0.971  cosine previous state  0.983
+    request 8 (merge, 21)               1116 px  centre x  179.4 y  364.1  sum    1500.1  cosine own candidate  0.971  cosine previous state  1.000
+    request 10 (pass footprint, 19)      266 px  centre x  196.5 y  355.3  sum     574.6  cosine own candidate  0.026  cosine previous state  0.063
+    saved result (18)                    451 px  centre x  198.0 y  354.1  sum     592.3  cosine own candidate  0.029  cosine previous state  0.843
+
+id 77 (#104)
+    request 1 (pass footprint, 104)     1184 px  centre x  384.8 y  171.9  sum    2047.1  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1251 px  centre x  384.2 y  171.2  sum    2160.7  cosine own candidate  0.990  cosine previous state  0.990
+    request 5 (pass video, 29)          1350 px  centre x  385.5 y  170.4  sum    4107.1  cosine own candidate  0.977  cosine previous state  0.971
+    request 8 (merge, 21)               1350 px  centre x  385.5 y  170.4  sum    4107.1  cosine own candidate  0.977  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1345 px  centre x  385.5 y  170.4  sum    4155.6  cosine own candidate  0.977  cosine previous state  1.000
+    saved result (18)                   1346 px  centre x  385.5 y  170.4  sum    4153.7  cosine own candidate  0.977  cosine previous state  1.000
+
+id 19 (#20)
+    request 1 (pass footprint, 104)      608 px  centre x  286.6 y  356.2  sum     824.0  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)                635 px  centre x  286.6 y  355.3  sum     885.5  cosine own candidate  0.985  cosine previous state  0.985
+    request 5 (pass video, 29)           650 px  centre x  286.6 y  355.2  sum     895.0  cosine own candidate  0.982  cosine previous state  0.994
+    request 8 (merge, 21)                650 px  centre x  286.6 y  355.2  sum     895.0  cosine own candidate  0.982  cosine previous state  1.000
+    request 10 (pass footprint, 19)      634 px  centre x  286.4 y  355.1  sum     879.0  cosine own candidate  0.983  cosine previous state  0.996
+    saved result (18)                    635 px  centre x  286.4 y  355.1  sum     875.4  cosine own candidate  0.983  cosine previous state  0.999
+
+id 69 (#89)
+    request 1 (pass footprint, 104)      495 px  centre x  352.0 y  247.6  sum     521.5  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)                475 px  centre x  352.1 y  247.8  sum     517.5  cosine own candidate  0.992  cosine previous state  0.992
+    request 5 (pass video, 29)           478 px  centre x  352.0 y  247.9  sum     524.9  cosine own candidate  0.991  cosine previous state  0.993
+    request 8 (merge, 21)                478 px  centre x  352.0 y  247.9  sum     524.9  cosine own candidate  0.991  cosine previous state  1.000
+    request 10 (pass footprint, 19)      473 px  centre x  352.1 y  247.8  sum     520.1  cosine own candidate  0.990  cosine previous state  0.994
+    saved result (18)                    479 px  centre x  352.2 y  247.8  sum     520.9  cosine own candidate  0.993  cosine previous state  0.997
+
+id 104 (#159)
+    request 1 (pass footprint, 104)      862 px  centre x  205.5 y  328.5  sum    1324.6  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)                916 px  centre x  205.7 y  328.9  sum    1413.7  cosine own candidate  0.990  cosine previous state  0.990
+    request 5 (pass video, 29)           995 px  centre x  207.8 y  329.1  sum    1517.2  cosine own candidate  0.950  cosine previous state  0.958
+    request 8 (merge, 21)                995 px  centre x  207.8 y  329.1  sum    1517.2  cosine own candidate  0.950  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1144 px  centre x  208.7 y  329.4  sum    1595.0  cosine own candidate  0.923  cosine previous state  0.988
+    saved result (18)                   1294 px  centre x  210.5 y  329.6  sum    2061.0  cosine own candidate  0.850  cosine previous state  0.972
+
+id 96 (#145)
+    request 1 (pass footprint, 104)      879 px  centre x  204.6 y  300.7  sum    1285.7  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)                843 px  centre x  205.7 y  292.2  sum    1613.5  cosine own candidate  0.717  cosine previous state  0.717
+    request 5 (pass video, 29)           938 px  centre x  213.7 y  279.9  sum    3139.8  cosine own candidate  0.170  cosine previous state  0.519
+    request 8 (merge, 21)                938 px  centre x  213.7 y  279.9  sum    3139.8  cosine own candidate  0.170  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1265 px  centre x  221.9 y  277.2  sum    2688.0  cosine own candidate  0.051  cosine previous state  0.794
+    saved result (18)                   1268 px  centre x  221.9 y  277.2  sum    2701.6  cosine own candidate  0.051  cosine previous state  1.000
+
+id 78 (#106)
+    request 1 (pass footprint, 104)     1091 px  centre x  152.9 y  225.3  sum     829.2  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1178 px  centre x  152.3 y  227.8  sum     895.2  cosine own candidate  0.930  cosine previous state  0.930
+    request 5 (pass video, 29)          1236 px  centre x  152.3 y  228.6  sum     905.9  cosine own candidate  0.906  cosine previous state  0.975
+    request 8 (merge, 21)               1236 px  centre x  152.3 y  228.6  sum     905.9  cosine own candidate  0.906  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1157 px  centre x  152.0 y  229.0  sum     876.1  cosine own candidate  0.887  cosine previous state  0.976
+    saved result (18)                   1158 px  centre x  152.0 y  229.0  sum     877.7  cosine own candidate  0.886  cosine previous state  0.986
+
+id 29 (#32)
+    request 1 (pass footprint, 104)     1030 px  centre x  238.8 y   63.9  sum     753.9  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1042 px  centre x  238.7 y   63.5  sum     754.9  cosine own candidate  0.994  cosine previous state  0.994
+    request 5 (pass video, 29)          1041 px  centre x  238.8 y   63.7  sum     751.7  cosine own candidate  0.991  cosine previous state  0.992
+    request 8 (merge, 21)               1041 px  centre x  238.8 y   63.7  sum     751.7  cosine own candidate  0.991  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1057 px  centre x  238.7 y   63.6  sum     755.7  cosine own candidate  0.990  cosine previous state  0.996
+    saved result (18)                   1058 px  centre x  238.7 y   63.6  sum     757.1  cosine own candidate  0.990  cosine previous state  1.000
+
+id 92 (#137)
+    request 1 (pass footprint, 104)      930 px  centre x  295.5 y  266.5  sum    1578.8  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1182 px  centre x  294.4 y  264.9  sum    1818.0  cosine own candidate  0.873  cosine previous state  0.873
+    request 5 (pass video, 29)          1279 px  centre x  294.6 y  262.2  sum    2261.8  cosine own candidate  0.806  cosine previous state  0.916
+    request 8 (merge, 21)               1279 px  centre x  294.6 y  262.2  sum    2261.8  cosine own candidate  0.806  cosine previous state  1.000
+    request 10 (pass footprint, 19)      151 px  centre x  310.8 y  246.5  sum     458.8  cosine own candidate  0.000  cosine previous state  0.013
+    saved result (18)                    178 px  centre x  313.8 y  246.1  sum     431.0  cosine own candidate  0.000  cosine previous state  0.829
+
+id 93 (#139)
+    request 1 (pass footprint, 104)     1010 px  centre x  181.9 y  313.2  sum    1079.3  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1165 px  centre x  181.7 y  313.4  sum    1452.3  cosine own candidate  0.967  cosine previous state  0.967
+    request 5 (pass video, 29)          1216 px  centre x  181.8 y  313.5  sum    1518.4  cosine own candidate  0.962  cosine previous state  0.990
+    request 8 (merge, 21)               1216 px  centre x  181.8 y  313.5  sum    1518.4  cosine own candidate  0.962  cosine previous state  1.000
+    request 10 (pass footprint, 19)     1214 px  centre x  181.9 y  313.4  sum    1527.0  cosine own candidate  0.960  cosine previous state  0.994
+    saved result (18)                   1238 px  centre x  182.0 y  313.5  sum    1560.0  cosine own candidate  0.955  cosine previous state  0.993
+
+id 109 (#164)   [made by a split: no review candidate of its own]
+    request 1 (pass footprint, 104)    not in the set
+    request 4 (merge, 45)              not in the set
+    request 5 (pass video, 29)         not in the set
+    request 8 (merge, 21)                207 px  centre x  197.5 y  373.1  sum     344.6  cosine own candidate    n/a  cosine previous state    n/a
+    request 10 (pass footprint, 19)      687 px  centre x  196.1 y  372.5  sum     825.5  cosine own candidate    n/a  cosine previous state  0.786
+    saved result (18)                   1171 px  centre x  193.6 y  371.8  sum    1036.3  cosine own candidate    n/a  cosine previous state  0.899
+
+id 83 (#122)
+    request 1 (pass footprint, 104)     1201 px  centre x  298.8 y  262.5  sum    1905.0  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)                700 px  centre x  300.9 y  252.0  sum    1794.7  cosine own candidate  0.301  cosine previous state  0.301
+    request 5 (pass video, 29)           254 px  centre x  312.8 y  246.2  sum     494.3  cosine own candidate  0.084  cosine previous state  0.747
+    request 8 (merge, 21)              not in the set
+    request 10 (pass footprint, 19)    not in the set
+    saved result (18)                  not in the set
+
+id 108 (#163)   [made by a split: no review candidate of its own]
+    request 1 (pass footprint, 104)    not in the set
+    request 4 (merge, 45)                286 px  centre x  298.4 y  241.0  sum     724.2  cosine own candidate    n/a  cosine previous state    n/a
+    request 5 (pass video, 29)           529 px  centre x  300.3 y  243.0  sum    1192.2  cosine own candidate    n/a  cosine previous state  0.734
+    request 8 (merge, 21)              not in the set
+    request 10 (pass footprint, 19)    not in the set
+    saved result (18)                  not in the set
+
+id 65 (#85)
+    request 1 (pass footprint, 104)      942 px  centre x  420.2 y  260.8  sum     741.0  cosine own candidate  1.000  cosine previous state    n/a
+    request 4 (merge, 45)               1038 px  centre x  418.5 y  258.7  sum     840.3  cosine own candidate  0.876  cosine previous state  0.876
+    request 5 (pass video, 29)           149 px  centre x  398.7 y  267.0  sum     122.3  cosine own candidate  0.008  cosine previous state  0.017
+    request 8 (merge, 21)              not in the set
+    request 10 (pass footprint, 19)    not in the set
+    saved result (18)                  not in the set

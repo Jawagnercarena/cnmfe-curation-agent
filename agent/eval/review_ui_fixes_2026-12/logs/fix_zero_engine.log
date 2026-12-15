@@ -1,0 +1,111 @@
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+  [review window] engine attached (pid 59928); requests continue at 1.
+Loading agent pre-curated neurons from review_neuron.mat ...
+  35 neurons in the review set (agent already removed confident rejects).
+
+Reloading raw video data (this may take a moment)...
+Loading full-resolution data (192 x 192 x 2000 frames)...
+
+The data has been loaded into RAM. It has 192 X 192 pixels X 2000 frames. 
+Loading all data requires 0.55 GB RAM
+
+
+Estimating background (no pre-computed weights — takes ~10 min)...
+
+--- STEP 1: Final neuron inspection (spatial footprints + traces) ---
+Delete any remaining bad neurons: (d) to delete, or (m) if the neuron
+is a motion artifact (logged as a motion delete). Close when done.
+
+[order] [17 1 8 12 3 4 5 34 7 2 19 24 18 32 6 14 20 10 21 33 13 22 26 25 23 35 11 15 29 31 28 9 30 27 16]
+  [review window] pass 1 (footprint, 35 neurons): waiting for the reviewer...
+[delete] K=36 idx=zeros(1,0)
+  [review window] pass 1 applied: 0 delete(s), 0 of them motion; 1 split(s) -> 1 new neuron(s), 1 trim(s).
+[delete] K=36 idx=5
+  [review window] pass 1: 1 neuron(s) left with an empty footprint by its split / trim, removed before any update: id 3.
+Neurons remaining after your review: 35
+  [checkpoint] saved after stage 1 (35 neurons).
+  [review window] question 2 (intermediate_update): waiting for the answer...
+  [review window] answer: Yes
+
+--- Intermediate update (temporal + spatial, no BG re-estimation) ---
+2 neurons will be merged into 1 new neurons
+
+[delete] K=35 idx=35
+[delete] K=34 idx=34
+[delete] K=33 idx=zeros(1,0)
+[delete] K=33 idx=zeros(1,0)
+[delete] K=33 idx=zeros(1,0)
+2 neurons will be merged into 1 new neurons
+
+[delete] K=33 idx=23
+All pairs of neurons are below the merging criterion!
+
+[delete] K=32 idx=zeros(1,0)
+[delete] K=32 idx=zeros(1,0)
+[delete] K=32 idx=zeros(1,0)
+[delete] K=32 idx=zeros(1,0)
+All pairs of neurons are below the merging criterion!
+
+Intermediate update done (4.0 s). Neurons: 32
+  [checkpoint] saved after stage 2 (32 neurons).
+  [review window] question 3 (pre_video_merge): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 3 (32 neurons).
+
+--- STEP 2: Video inspection (motion artifact check) ---
+Watch for spikes that coincide with global brain motion.
+Tag motion artifacts with (m) so they are logged as motion deletes.
+Close the window when done.
+
+  [review window] pass 4 (video, 32 neurons): waiting for the reviewer...
+[delete] K=32 idx=zeros(1,0)
+  [review window] pass 4 applied: 0 delete(s), 0 of them motion.
+Neurons remaining: 32
+  [review window] question 5 (another_video_pass): waiting for the answer...
+  [review window] answer: No, continue
+  [checkpoint] saved after stage 4 (32 neurons).
+  [review window] question 6 (manual_merge): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 5 (32 neurons).
+
+--- Updating spatial & temporal components on curated set ---
+[rng] lt0 n=1 first=0.5376671395
+[rng] lt0 n=1 first=1.833885015
+[rng] lt0 n=1 first=-2.258846861
+[rng] lt0 n=1 first=0.8621733204
+[rng] lt0 n=1 first=0.3187652399
+All pairs of neurons are below the merging criterion!
+
+[delete] K=32 idx=zeros(1,0)
+[delete] K=32 idx=zeros(1,0)
+[delete] K=32 idx=zeros(1,0)
+[delete] K=32 idx=zeros(1,0)
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+[delete] K=32 idx=zeros(1,0)
+[delete] K=32 idx=zeros(1,0)
+[delete] K=32 idx=zeros(1,0)
+[delete] K=32 idx=zeros(1,0)
+All pairs of neurons are below the merging criterion!
+
+Update done (2.8 s). Final neuron count: 32
+  [checkpoint] saved after stage 6 (32 neurons).
+  [review window] question 7 (final_check): waiting for the answer...
+  [review window] answer: Save now
+
+Saving keep/delete labels for classifier training...
+  Labels: 23 kept, 12 deleted (from 35 review candidates)
+  Motion deletes: 0 tagged, 0 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/Users/julia/AppData/Local/Temp/claude/s/470017950079/scratchpad/fx/runs/fix_zero/mini_pnb106_a ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 32 final neurons saved to C:/Users/julia/AppData/Local/Temp/claude/s/470017950079/scratchpad/fx/runs/fix_zero/mini_pnb106_a ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.

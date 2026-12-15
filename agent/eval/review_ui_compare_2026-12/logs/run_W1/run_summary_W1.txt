@@ -1,0 +1,47 @@
+run W1: window path, answered with the recorded reply files
+session copy: C:\acorn_scratch\compare_pnb106\runs\W1\AVG5x-TSeries-091526-pnb106-235um-4z-000
+engine root:  C:\acorn_scratch\realpass_pnb106\engine_root
+record:       C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui (requests 1..13, token 527c89669be23009)
+free physical memory before the launch: 209.7 GB
+process listing warmed up in 9.4 s
+launched 2026-12-14 18:44:07: launcher pid 69580, engine log engine_20261214_184407.log, token 4219150216d00909, pool None
+  2026-12-14 18:46:40 request 0001 pass footprint n 104: equals the record; answered with the recorded reply (11792 bytes)
+  2026-12-14 18:46:41 request 0002 ask intermediate_update: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-14 18:47:28 request 0003 ask pre_video_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-14 18:47:29 request 0004 merge n 45: equals the record; answered with the recorded reply (704 bytes)
+  2026-12-14 18:47:47 request 0005 pass video n 29: equals the record; answered with the recorded reply (3568 bytes)
+  2026-12-14 18:47:47 request 0006 ask another_video_pass: equals the record; answered with the recorded reply (344 bytes)
+  2026-12-14 18:47:49 request 0007 ask manual_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-14 18:47:49 request 0008 merge n 21: equals the record; answered with the recorded reply (528 bytes)
+  2026-12-14 18:48:04 request 0009 ask final_check: equals the record; answered with the recorded reply (344 bytes)
+  2026-12-14 18:48:05 request 0010 pass footprint n 19: equals the record; answered with the recorded reply (632 bytes)
+  2026-12-14 18:48:17 request 0011 ask video_after_delete: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-14 18:48:19 request 0012 ask final_check: equals the record; answered with the recorded reply (336 bytes)
+  2026-12-14 18:48:31 request 0013 done: n_final 18, n_keep 17, n_motion 27 = recorded
+launcher exit code: 0; run time 275 s (4.6 min); ended 2026-12-14 18:48:42
+requests answered or seen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; 'done' request seen: True
+processes of this run's tree seen: 27; still alive now: []
+free physical memory after the run: 211.0 GB
+engine log C:\acorn_scratch\compare_pnb106\runs\W1\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\engine_20261214_184407.log: 128 lines
+---- lines with warning / error / interrupted / not split ----
+(0 such line(s))
+---- log tail ----
+  [review window] question 12 (final_check): waiting for the answer...
+  [review window] answer: Save now
+
+Saving keep/delete labels for classifier training...
+  Labels: 17 kept, 87 deleted (from 104 review candidates)
+  Motion deletes: 29 tagged, 27 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/acorn_scratch/compare_pnb106/runs/W1/AVG5x-TSeries-091526-pnb106-235um-4z-000 ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 18 final neurons saved to C:/acorn_scratch/compare_pnb106/runs/W1/AVG5x-TSeries-091526-pnb106-235um-4z-000 ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.
+standard outputs present: 12 of 12
+review_checkpoint.mat left: False
+reply files in the copy that are byte-identical to the record: 12 of 12

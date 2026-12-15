@@ -1,0 +1,28 @@
+CONTROL (not a result): M1's set before the final update against its set after it; the tool must report differences here
+
+== M1 after merge step 8 vs M1 at pass 10 (the final update lies between)
+   A: C:\acorn_scratch\compare_pnb106\snapshots\M1\merge_seq0008_after.mat
+   B: C:\acorn_scratch\compare_pnb106\snapshots\M1\pass_seq0010.mat
+   set size 19 vs 19; traces compared in double precision
+   A: exactly equal False; max |diff| 14 (max |value| 9.73); footprint cosine lowest 0.012644; columns below 0.999: 18, below 0.60: 2 of 19
+   C_raw: max |diff| 9.88 (max |value| 23.6); trace correlation lowest 0.209784; rows below 0.999: 13 of 19
+   C: max |diff| 29.8; S: max |diff| 21.5
+      column 1: footprint cosine 0.997194, trace correlation 0.788998
+      column 2: footprint cosine 0.965049, trace correlation 0.991760
+      column 3: footprint cosine 0.998587, trace correlation 0.999981
+      column 4: footprint cosine 0.995445, trace correlation 0.999606
+      column 5: footprint cosine 0.978679, trace correlation 0.989299
+      column 6: footprint cosine 0.993816, trace correlation 0.985752
+      column 7: footprint cosine 0.974860, trace correlation 0.987134
+      column 8: footprint cosine 0.062543, trace correlation 0.532220
+      column 10: footprint cosine 0.995556, trace correlation 0.999120
+      column 11: footprint cosine 0.994493, trace correlation 0.999709
+      column 12: footprint cosine 0.994750, trace correlation 0.992857
+      column 13: footprint cosine 0.988447, trace correlation 0.987148
+      column 14: footprint cosine 0.994766, trace correlation 0.973738
+      column 15: footprint cosine 0.975597, trace correlation 0.997707
+      column 16: footprint cosine 0.996047, trace correlation 0.998863
+      column 17: footprint cosine 0.012644, trace correlation 0.209784
+      column 18: footprint cosine 0.993827, trace correlation 0.999638
+      column 19: footprint cosine 0.786002, trace correlation 0.932282
+   IDENTICAL at this stage (double precision for the traces): False

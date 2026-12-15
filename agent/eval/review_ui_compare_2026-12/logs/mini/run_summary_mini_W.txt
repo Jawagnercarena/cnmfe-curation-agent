@@ -1,0 +1,45 @@
+run mini_W: window path, answered with the recorded reply files
+session copy: C:\acorn_scratch\compare_pnb106\mini\runs\mini_W\mini_pnb106_a
+engine root:  C:\acorn_scratch\realpass_pnb106\engine_root
+record:       C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r1_window\mini_pnb106_a\.review_ui (requests 1..12, token f5a17eccb490e648)
+free physical memory before the launch: 211.1 GB
+launched 2026-12-14 18:38:38: launcher pid 72204, engine log engine_20261214_183838.log, token 3b95db0f0a2af475, pool 4
+  2026-12-14 18:39:22 request 0001 pass footprint n 35: equals the record; answered with the recorded reply (1600 bytes)
+  2026-12-14 18:39:22 request 0002 ask intermediate_update: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-14 18:39:25 request 0003 ask pre_video_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-14 18:39:25 request 0004 merge n 32: equals the record; answered with the recorded reply (504 bytes)
+  2026-12-14 18:39:28 request 0005 pass video n 30: equals the record; answered with the recorded reply (624 bytes)
+  2026-12-14 18:39:28 request 0006 ask another_video_pass: equals the record; answered with the recorded reply (344 bytes)
+  2026-12-14 18:39:29 request 0007 ask manual_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-14 18:39:31 request 0008 ask final_check: equals the record; answered with the recorded reply (344 bytes)
+  2026-12-14 18:39:31 request 0009 pass footprint n 29: equals the record; answered with the recorded reply (624 bytes)
+  2026-12-14 18:39:33 request 0010 ask video_after_delete: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-14 18:39:33 request 0011 ask final_check: equals the record; answered with the recorded reply (336 bytes)
+  2026-12-14 18:39:43 request 0012 done: n_final 28, n_keep 19, n_motion 1 = recorded
+launcher exit code: 0; run time 70 s (1.2 min); ended 2026-12-14 18:39:48
+requests answered or seen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; 'done' request seen: True
+processes of this run's tree seen: 7; still alive now: []
+free physical memory after the run: 211.1 GB
+engine log C:\acorn_scratch\compare_pnb106\mini\runs\mini_W\mini_pnb106_a\.review_ui\engine_20261214_183838.log: 115 lines
+---- lines with warning / error / interrupted / not split ----
+(0 such line(s))
+---- log tail ----
+  [review window] question 11 (final_check): waiting for the answer...
+  [review window] answer: Save now
+
+Saving keep/delete labels for classifier training...
+  Labels: 19 kept, 16 deleted (from 35 review candidates)
+  Motion deletes: 1 tagged, 1 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/acorn_scratch/compare_pnb106/mini/runs/mini_W/mini_pnb106_a ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 28 final neurons saved to C:/acorn_scratch/compare_pnb106/mini/runs/mini_W/mini_pnb106_a ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.
+standard outputs present: 12 of 12
+review_checkpoint.mat left: False
+reply files in the copy that are byte-identical to the record: 11 of 11

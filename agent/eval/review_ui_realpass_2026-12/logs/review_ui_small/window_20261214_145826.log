@@ -1,0 +1,514 @@
+2026-12-14 14:58:26  window log opened; python 3.10.19, pid 63848
+2026-12-14 14:58:26  review C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000
+2026-12-14 14:58:26  MATLAB engine log: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\engine_20261214_145822.log
+2026-12-14 14:58:27  window log: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\window_20261214_145826.log
+2026-12-14 14:58:27  waiting for MATLAB: it loads the review set and the movie first (on a full session that takes a while). Its messages appear here.
+2026-12-14 14:58:27  MATLAB: [review window] engine attached (pid 100512); requests continue at 1.
+2026-12-14 14:58:27  MATLAB: Loading agent pre-curated neurons from review_neuron.mat ...
+2026-12-14 14:58:28  MATLAB: 104 neurons in the review set (agent already removed confident rejects).
+2026-12-14 14:58:28  MATLAB: Reloading raw video data (this may take a moment)...
+2026-12-14 14:58:28  MATLAB: Loading full-resolution data (512 x 512 x 15506 frames)...
+2026-12-14 14:58:34  whole-field scan done
+2026-12-14 14:58:43  MATLAB: The data has been loaded into RAM. It has 512 X 512 pixels X 15506 frames.
+2026-12-14 14:58:43  MATLAB: Loading all data requires 30.29 GB RAM
+2026-12-14 14:58:43  MATLAB: Loading pre-computed background weights (fast path)...
+2026-12-14 14:58:46  MATLAB: residual Y-A*C             2.2 s
+2026-12-14 14:59:01  MATLAB: demean + downsample       15.3 s
+2026-12-14 14:59:03  MATLAB: transpose to time-major    1.6 s
+2026-12-14 14:59:05  MATLAB: Starting parallel pool (parpool) using the 'Threads' profile ...
+2026-12-14 14:59:05  MATLAB: Connected to parallel pool with 24 workers.
+2026-12-14 14:59:05  MATLAB: ring gather: 65536 pixels on 24 threads (dominant step)...
+2026-12-14 15:00:36  MATLAB: ring gather               90.9 s
+2026-12-14 15:00:36  MATLAB: Parallel pool using the 'Threads' profile is shutting down.
+2026-12-14 15:00:43  MATLAB: upsample + Ysignal         6.2 s
+2026-12-14 15:00:43  MATLAB: Background reconstructed (119.3 s).
+2026-12-14 15:00:48  MATLAB: --- STEP 1: Final neuron inspection (spatial footprints + traces) ---
+2026-12-14 15:00:48  MATLAB: Delete any remaining bad neurons: (d) to delete, or (m) if the neuron
+2026-12-14 15:00:48  MATLAB: is a motion artifact (logged as a motion delete). Close when done.
+2026-12-14 15:00:48  MATLAB: [review window] pass 1 (footprint, 104 neurons): waiting for the reviewer...
+2026-12-14 15:00:48  MATLAB sent the footprint pass (request 1): preparing 104 neurons ...
+2026-12-14 15:00:50  orientation check: OK -- median r 0.91 on the footprint vs -0.47 on its transpose, 8 cells
+2026-12-14 15:00:50  #75 outline lies on 1 other: #1 97% r 0.30   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:00:50  footprint pass: 104 neurons. Mark with k / d / m, split or trim with s / t; e ends the pass and sends everything to MATLAB (unmarked neurons are kept).
+2026-12-14 15:02:11  #75: keep
+2026-12-14 15:02:11  #2 outline lies on 2 others: #121 43% r 0.78; #69 19% r 0.30   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:02:29  #2: motion delete
+2026-12-14 15:02:29  #3 outline lies on 10 others: #130 93% r 0.30; #47 92% r 0.29; #115 88% r 0.36; #153 87% r 0.32; +6 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:02:36  split #3: hold the left mouse button and drag an outline on the clip panel around the part that becomes a NEW neuron (the cell keeps the rest). Enter accepts, Esc cancels; , and . step frames meanwhile.
+2026-12-14 15:02:52  split #3: the 375 px inside the outline (32% of the footprint's weight) would become a NEW neuron with the same trace (dashed outline); #3 keeps the rest. Enter accepts, Esc cancels, or draw again.
+2026-12-14 15:02:56  #3: split accepted (split). MATLAB makes the new neuron when the pass ends; it appears in the next pass. u takes it back.
+2026-12-14 15:03:01  split #3: hold the left mouse button and drag an outline on the clip panel around the part that becomes a NEW neuron (the cell keeps the rest). Enter accepts, Esc cancels; , and . step frames meanwhile.
+2026-12-14 15:03:12  split #3: the 383 px inside the outline (59% of the footprint's weight) would become a NEW neuron with the same trace (dashed outline); #3 keeps the rest. Enter accepts, Esc cancels, or draw again.
+2026-12-14 15:03:18  #3: split accepted (split x2). MATLAB makes the new neuron when the pass ends; it appears in the next pass. u takes it back.
+2026-12-14 15:03:25  #3: delete -- only what is left of it. The 2 parts split off it stay: separate new neurons, shown in the next pass.
+2026-12-14 15:03:25  #1 outline lies on 1 other: #75 97% r 0.30 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:03:30  #1: keep
+2026-12-14 15:03:30  #6 outline lies on 2 others: #154 98% r 0.31; #104 92% r 0.33   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:11:26  #6: keep
+2026-12-14 15:11:27  #54 outline lies on 2 others: #10 55% r 0.58; #146 34% r 0.42   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:11:46  #54: motion delete
+2026-12-14 15:11:56  colour map: fire
+2026-12-14 15:14:49  #4: delete
+2026-12-14 15:14:49  #47 outline lies on 6 others: #130 96% r 0.41; #153 94% r 0.32; #3 92% r 0.29 (delete); #115 82% r 0.39; +2 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:14:51  #47: keep
+2026-12-14 15:15:24  #51: delete
+2026-12-14 15:15:24  #56 outline lies on 1 other: #140 48% r 0.34   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:16:10  #56: delete
+2026-12-14 15:16:10  #5 outline lies on 5 others: #157 100% r 0.58; #21 97% r 0.68; #90 78% r 0.48; #59 51% r 0.45; +1 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:16:19  #5: keep
+2026-12-14 15:16:19  #37 outline lies on 1 other: #60 17% r 0.20   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:44:59  colour map: viridis
+2026-12-14 15:44:59  colour map: gray
+2026-12-14 15:45:01  colour map: fire
+2026-12-14 15:45:07  colour map: viridis
+2026-12-14 15:45:08  colour map: gray
+2026-12-14 15:45:09  colour map: fire
+2026-12-14 15:45:11  colour map: viridis
+2026-12-14 15:45:12  colour map: gray
+2026-12-14 15:45:12  colour map: fire
+2026-12-14 15:45:17  colour map: viridis
+2026-12-14 15:45:17  colour map: gray
+2026-12-14 15:45:18  colour map: fire
+2026-12-14 15:45:19  colour map: viridis
+2026-12-14 15:45:22  colour map: gray
+2026-12-14 15:45:22  colour map: fire
+2026-12-14 15:46:27  #37: keep
+2026-12-14 15:46:48  #12: delete
+2026-12-14 15:46:48  #21 outline lies on 5 others: #5 97% r 0.68 (keep); #157 96% r 0.60; #90 84% r 0.51; #59 50% r 0.43; +1 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:47:02  #21: motion delete
+2026-12-14 15:47:02  #80 outline lies on 1 other: #86 69% r 0.61   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:47:39  #80: delete
+2026-12-14 15:47:39  #18 outline lies on 1 other: #79 59% r 0.47   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:48:02  #18: delete
+2026-12-14 15:48:02  #9 outline lies on 2 others: #19 78% r 0.47; #14 74% r 0.52   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:48:09  #9: keep
+2026-12-14 15:48:09  #119 outline lies on 1 other: #81 80% r 0.62   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:48:48  #119: motion delete
+2026-12-14 15:48:48  #121 outline lies on 2 others: #69 86% r 0.51; #2 43% r 0.78 (motion delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:48:52  #121: motion delete
+2026-12-14 15:48:52  #41 outline lies on 2 others: #87 100% r 0.65; #63 71% r 0.41   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:48:55  #41: keep
+2026-12-14 15:48:55  #10 outline lies on 2 others: #54 55% r 0.58 (motion delete); #147 16% r 0.58   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:49:50  split #10: hold the left mouse button and drag an outline on the clip panel around the part that becomes a NEW neuron (the cell keeps the rest). Enter accepts, Esc cancels; , and . step frames meanwhile.
+2026-12-14 15:49:58  #10: outline cancelled, nothing changed
+2026-12-14 15:50:04  #10: delete
+2026-12-14 15:50:04  #19 outline lies on 2 others: #9 78% r 0.47 (keep); #14 61% r 0.56   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:50:10  #19: keep
+2026-12-14 15:50:10  #63 outline lies on 2 others: #87 73% r 0.57; #41 71% r 0.41 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:50:56  #63: keep
+2026-12-14 15:51:38  #8: keep
+2026-12-14 15:51:38  #146 outline lies on 1 other: #54 34% r 0.42 (motion delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:51:58  #146: delete
+2026-12-14 15:52:06  #11: keep
+2026-12-14 15:52:09  #26: delete
+2026-12-14 15:52:09  #44 outline lies on 1 other: #93 58% r 0.45   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:52:28  #44: motion delete
+2026-12-14 15:52:28  #79 outline lies on 1 other: #18 59% r 0.47 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:52:46  #79: motion delete
+2026-12-14 15:52:50  #79 outline lies on 1 other: #18 59% r 0.47 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:53:27  #79: motion delete
+2026-12-14 15:53:38  #101: delete
+2026-12-14 15:53:38  #147 outline lies on 1 other: #10 16% r 0.58 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:54:23  #147: motion delete
+2026-12-14 15:54:24  #7 outline lies on 1 other: #31 32% r 0.45   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:54:28  #7: delete
+2026-12-14 15:54:29  #31 outline lies on 1 other: #7 32% r 0.45 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:54:32  #31: delete
+2026-12-14 15:54:32  #17 outline lies on 2 others: #137 20% r 0.49; #122 18% r 0.53   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:54:42  #17: keep
+2026-12-14 15:54:43  #33 outline lies on 1 other: #82 56% r 0.56   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:54:55  #33: delete
+2026-12-14 15:54:55  #67 outline lies on 4 others: #127 91% r 0.64; #25 57% r 0.40; #158 36% r 0.43; #23 31% r 0.38   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:55:00  #67: keep
+2026-12-14 15:55:15  #13: delete
+2026-12-14 15:55:15  #59 outline lies on 5 others: #159 99% r 0.48; #90 72% r 0.49; #5 51% r 0.45 (keep); #21 50% r 0.43 (motion delete); +1 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:55:20  #59: keep
+2026-12-14 15:55:20  #24 outline lies on 1 other: #123 56% r 0.64   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:55:31  #24: delete
+2026-12-14 15:55:31  #34 outline lies on 1 other: #28 22% r 0.54   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:55:33  #34: keep
+2026-12-14 15:55:33  #153 outline lies on 6 others: #47 94% r 0.32 (keep); #130 92% r 0.54; #3 87% r 0.32 (delete); #115 84% r 0.50; +2 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:55:34  #153: keep
+2026-12-14 15:55:49  #22: motion delete
+2026-12-14 15:56:09  #71: delete
+2026-12-14 15:56:10  #25 outline lies on 6 others: #158 91% r 0.54; #23 89% r 0.43; #91 76% r 0.43; #127 67% r 0.52; +2 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:56:12  #25: keep
+2026-12-14 15:56:48  #73: delete
+2026-12-14 15:57:17  #78: delete
+2026-12-14 15:57:18  #23 outline lies on 6 others: #158 94% r 0.54; #25 89% r 0.43 (keep); #91 83% r 0.45; #3 65% r 0.39 (delete); +2 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:57:19  #23: keep
+2026-12-14 15:57:37  #66: keep
+2026-12-14 15:57:49  #98: delete
+2026-12-14 15:58:10  #29: delete
+2026-12-14 15:58:10  #104 outline lies on 2 others: #6 92% r 0.33 (keep); #154 89% r 0.51   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:58:13  #104: keep
+2026-12-14 15:58:19  #129: motion delete
+2026-12-14 15:58:26  #20: keep
+2026-12-14 15:58:26  #28 outline lies on 1 other: #34 22% r 0.54 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:58:53  #28: keep
+2026-12-14 15:58:53  #81 outline lies on 1 other: #119 80% r 0.62 (motion delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:58:59  #81: delete
+2026-12-14 15:59:19  #89: keep
+2026-12-14 15:59:19  #91 outline lies on 4 others: #23 83% r 0.45 (keep); #158 82% r 0.58; #3 76% r 0.39 (delete); #25 76% r 0.43 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:59:20  #91: keep
+2026-12-14 15:59:20  #35 outline lies on 1 other: #139 73% r 0.68   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:59:29  #91 outline lies on 4 others: #23 83% r 0.45 (keep); #158 82% r 0.58; #3 76% r 0.39 (delete); #25 76% r 0.43 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:59:35  #91: keep
+2026-12-14 15:59:35  #35 outline lies on 1 other: #139 73% r 0.68   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 15:59:42  #35: delete
+2026-12-14 15:59:42  #60 outline lies on 1 other: #37 17% r 0.20 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:00:17  #60: delete
+2026-12-14 16:00:17  #90 outline lies on 5 others: #157 86% r 0.54; #21 84% r 0.51 (motion delete); #5 78% r 0.48 (keep); #59 72% r 0.49 (keep); +1 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:00:25  #90: keep
+2026-12-14 16:00:25  #93 outline lies on 1 other: #44 58% r 0.45 (motion delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:01:05  #93: motion delete
+2026-12-14 16:01:14  #58: delete
+2026-12-14 16:01:34  #99: delete
+2026-12-14 16:01:51  #84: motion delete
+2026-12-14 16:01:51  #87 outline lies on 2 others: #41 100% r 0.65 (keep); #63 73% r 0.57 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:02:07  #87: delete
+2026-12-14 16:02:07  #86 outline lies on 1 other: #80 69% r 0.61 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:02:18  #86: delete
+2026-12-14 16:02:18  #135 outline lies on 6 others: #68 40% r 0.57; #115 28% r 0.55; #153 24% r 0.44 (keep); #3 23% r 0.46 (delete); +2 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:02:21  #135: delete
+2026-12-14 16:02:21  #159 outline lies on 4 others: #59 99% r 0.48 (keep); #90 51% r 0.40 (keep); #5 21% r 0.34 (keep); #21 17% r 0.37 (motion delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:02:24  #159: keep
+2026-12-14 16:02:30  #38: motion delete
+2026-12-14 16:02:45  #65: delete
+2026-12-14 16:02:45  #88 outline lies on 1 other: #106 29% r 0.37   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:02:57  #88: delete
+2026-12-14 16:03:05  #145: keep
+2026-12-14 16:03:12  #39: keep
+2026-12-14 16:03:16  #39: delete
+2026-12-14 16:03:37  #46: delete
+2026-12-14 16:03:37  #106 outline lies on 1 other: #88 29% r 0.37 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:03:48  #46: delete
+2026-12-14 16:03:48  #106 outline lies on 1 other: #88 29% r 0.37 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:03:59  #106: keep
+2026-12-14 16:04:20  #15: motion delete
+2026-12-14 16:04:20  #154 outline lies on 2 others: #6 98% r 0.31 (keep); #104 89% r 0.51 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:04:22  #154: keep
+2026-12-14 16:04:22  #14 outline lies on 2 others: #9 74% r 0.52 (keep); #19 61% r 0.56 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:04:25  #14: keep
+2026-12-14 16:04:30  #77: delete
+2026-12-14 16:04:38  #32: keep
+2026-12-14 16:04:38  #82 outline lies on 1 other: #33 56% r 0.56 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:05:14  #82: delete
+2026-12-14 16:05:14  #140 outline lies on 1 other: #56 48% r 0.34 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:05:29  #140: motion delete
+2026-12-14 16:05:44  #53: delete
+2026-12-14 16:05:44  #115 outline lies on 6 others: #3 88% r 0.36 (delete); #130 86% r 0.65; #153 84% r 0.50 (keep); #47 82% r 0.39 (keep); +2 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:05:45  #115: keep
+2026-12-14 16:06:05  #108: motion delete
+2026-12-14 16:06:25  split #133: hold the left mouse button and drag an outline on the clip panel around the part that becomes a NEW neuron (the cell keeps the rest). Enter accepts, Esc cancels; , and . step frames meanwhile.
+2026-12-14 16:06:31  split #133: the 63 px inside the outline (14% of the footprint's weight) would become a NEW neuron with the same trace (dashed outline); #133 keeps the rest. Enter accepts, Esc cancels, or draw again.
+2026-12-14 16:06:33  #133: split accepted (split). MATLAB makes the new neuron when the pass ends; it appears in the next pass. u takes it back.
+2026-12-14 16:06:34  split #133: hold the left mouse button and drag an outline on the clip panel around the part that becomes a NEW neuron (the cell keeps the rest). Enter accepts, Esc cancels; , and . step frames meanwhile.
+2026-12-14 16:06:39  split #133: the 19 px inside the outline (4% of the footprint's weight) would become a NEW neuron with the same trace (dashed outline); #133 keeps the rest. Enter accepts, Esc cancels, or draw again.
+2026-12-14 16:06:44  #133: split accepted (split x2). MATLAB makes the new neuron when the pass ends; it appears in the next pass. u takes it back.
+2026-12-14 16:06:46  #133: delete -- only what is left of it. The 2 parts split off it stay: separate new neurons, shown in the next pass.
+2026-12-14 16:07:01  #149: motion delete
+2026-12-14 16:07:02  #68 outline lies on 6 others: #153 78% r 0.52 (keep); #115 73% r 0.63 (keep); #130 73% r 0.64; #47 72% r 0.41 (keep); +2 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:07:04  #68: keep
+2026-12-14 16:07:04  #122 outline lies on 2 others: #137 73% r 0.74; #17 18% r 0.53 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:07:07  #122: keep
+2026-12-14 16:07:11  #42: motion delete
+2026-12-14 16:07:27  #143: motion delete
+2026-12-14 16:07:27  #130 outline lies on 6 others: #47 96% r 0.41 (keep); #3 93% r 0.30 (delete); #153 92% r 0.54 (keep); #115 86% r 0.65 (keep); +2 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:07:29  #130: keep
+2026-12-14 16:07:29  #157 outline lies on 4 others: #5 100% r 0.58 (keep); #21 96% r 0.60 (motion delete); #90 86% r 0.54 (keep); #59 41% r 0.43 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:07:32  #157: keep
+2026-12-14 16:07:45  #85: keep
+2026-12-14 16:07:51  #126: motion delete
+2026-12-14 16:08:11  #132: motion delete
+2026-12-14 16:08:11  #158 outline lies on 6 others: #23 94% r 0.54 (keep); #25 91% r 0.54 (keep); #91 82% r 0.58 (keep); #3 71% r 0.36 (delete); +2 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:08:12  #158: keep
+2026-12-14 16:08:12  #137 outline lies on 2 others: #122 73% r 0.74 (keep); #17 20% r 0.49 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:08:15  #158 outline lies on 6 others: #23 94% r 0.54 (keep); #25 91% r 0.54 (keep); #91 82% r 0.58 (keep); #3 71% r 0.36 (delete); +2 more   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:08:17  #158: keep
+2026-12-14 16:08:17  #137 outline lies on 2 others: #122 73% r 0.74 (keep); #17 20% r 0.49 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:08:22  #137: keep
+2026-12-14 16:08:23  #139 outline lies on 1 other: #35 73% r 0.68 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:08:30  #139: keep
+2026-12-14 16:08:55  #94: motion delete
+2026-12-14 16:08:55  #127 outline lies on 4 others: #67 91% r 0.64 (keep); #25 67% r 0.52 (keep); #158 52% r 0.67 (keep); #23 49% r 0.49 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:08:58  #127: keep
+2026-12-14 16:09:00  #62: motion delete
+2026-12-14 16:09:00  #123 outline lies on 1 other: #24 56% r 0.64 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:09:12  #123: motion delete
+2026-12-14 16:09:12  #69 outline lies on 2 others: #121 86% r 0.51 (motion delete); #2 19% r 0.30 (motion delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:09:25  #69: motion delete
+2026-12-14 16:09:25  that was the last neuron of this pass: press e to end the pass
+2026-12-14 16:09:34  pass ended: 62 delete(s), 25 of them motion, 4 split(s), 0 trim(s), sent to MATLAB
+2026-12-14 16:09:35  MATLAB: [review window] pass 1 applied: 62 delete(s), 25 of them motion; 4 split(s) -> 4 new neuron(s), 0 trim(s).
+2026-12-14 16:09:35  MATLAB: Neurons remaining after your review: 46
+2026-12-14 16:09:35  MATLAB: [checkpoint] saved after stage 1 (46 neurons).
+2026-12-14 16:09:36  MATLAB: [review window] question 2 (intermediate_update): waiting for the answer...
+2026-12-14 16:09:37  Intermediate Update: Yes
+2026-12-14 16:09:38  MATLAB: [review window] answer: Yes
+2026-12-14 16:09:38  MATLAB: --- Intermediate update (temporal + spatial, no BG re-estimation) ---
+2026-12-14 16:09:48  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:09:48  MATLAB: Starting parallel pool (parpool) using the 'Processes' profile ...
+2026-12-14 16:10:08  MATLAB: Connected to parallel pool with 24 workers.
+2026-12-14 16:10:13  MATLAB: 2 neurons will be merged into 1 new neurons
+2026-12-14 16:10:22  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:10:24  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:10:24  MATLAB: Intermediate update done (46.3 s). Neurons: 45
+2026-12-14 16:10:25  MATLAB: [checkpoint] saved after stage 2 (45 neurons).
+2026-12-14 16:10:25  MATLAB: [review window] question 3 (pre_video_merge): waiting for the answer...
+2026-12-14 16:10:29  Pre-Video Merge: Yes
+2026-12-14 16:10:29  MATLAB: [review window] answer: Yes
+2026-12-14 16:10:30  MATLAB: [review window] merge step 4 (45 neurons): waiting for the reviewer...
+2026-12-14 16:10:30  MATLAB is at the merge step (request 4): preparing 45 neurons ...
+2026-12-14 16:10:31  merge step: 45 neurons, 0 suggested pair(s). Click the cells that are ONE cell (the first picked survives); drag a box or use the mouse wheel to zoom in. Enter makes the picked cells a group, e finishes. MATLAB computes the merged neurons when you finish.
+2026-12-14 16:10:35  click at x 379, y 170: 3 outlines here: #104 (picked now), #6, #154. Click again at this spot for the next (2 left here). It is the survivor; pick the cell(s) to merge into it.
+2026-12-14 16:10:36  click at x 386, y 168: 3 outlines here: #154 (picked now), #6, #104 (picked). Click again at this spot for the next (1 left here). 2 picked; with the survivor #104: footprints overlap 93%, trace r 0.50. Enter merges.
+2026-12-14 16:10:38  click at x 381, y 162: 3 outlines here: #6 (picked now), #154 (picked), #104 (picked). 3 picked; with the survivor #104: footprints overlap 96%, trace r 0.32. Enter merges.
+2026-12-14 16:10:38  click at x 375, y 169: nothing new to pick here -- #104 (picked), #6 (picked), #154 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:10:39  click at x 387, y 172: nothing new to pick here -- #154 (picked), #6 (picked), #104 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:10:40  click at x 391, y 167: nothing new to pick here -- #154 (picked), #6 (picked), #104 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:10:45  group 1: #104 takes in #154, #6. MATLAB computes the merged neuron when the step is finished; u undoes.
+2026-12-14 16:10:49  click at x 206, y 257: 5 outlines here: #25 (picked now), #23, #160, #158, #91. Click again at this spot for the next (4 left here). It is the survivor; pick the cell(s) to merge into it.
+2026-12-14 16:10:49  click at x 205, y 257: 5 outlines here: #25 (picked), #23 (picked now), #160, #158, #91. Click again at this spot for the next (3 left here). 2 picked; with the survivor #25: footprints overlap 96%, trace r 0.36. Enter merges.
+2026-12-14 16:10:50  click at x 205, y 261: 5 outlines here: #158 (picked now), #23 (picked), #160, #91, #25 (picked). Click again at this spot for the next (2 left here). 3 picked; with the survivor #25: footprints overlap 95%, trace r 0.45. Enter merges.
+2026-12-14 16:10:50  click at x 208, y 261: 5 outlines here: #91 (picked now), #158 (picked), #160, #23 (picked), #25 (picked). Click again at this spot for the next (1 left here). 4 picked; with the survivor #25: footprints overlap 91%, trace r 0.32. Enter merges.
+2026-12-14 16:10:51  click at x 212, y 257: 5 outlines here: #91 (picked), #160 (picked now), #158 (picked), #23 (picked), #25 (picked). 5 picked; with the survivor #25: footprints overlap 98%, trace r 0.56. Enter merges.
+2026-12-14 16:10:51  click at x 210, y 252: nothing new to pick here -- #25 (picked), #160 (picked), #23 (picked), #158 (picked), #91 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:10:52  click at x 203, y 258: nothing new to pick here -- #25 (picked), #23 (picked), #158 (picked), #160 (picked), #91 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:10:52  click at x 199, y 260: nothing new to pick here -- #23 (picked), #25 (picked), #158 (picked), #160 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:10:54  click at x 202, y 265: nothing new to pick here -- #158 (picked), #23 (picked), #91 (picked), #160 (picked), #25 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:10:54  click at x 205, y 265: nothing new to pick here -- #91 (picked), #158 (picked), #23 (picked), #160 (picked), #25 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:10:55  click at x 209, y 250: nothing new to pick here -- #25 (picked), #160 (picked), #23 (picked), #158 (picked), #91 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:10:56  group 2: #25 takes in #23, #158, #91, #160. MATLAB computes the merged neuron when the step is finished; u undoes.
+2026-12-14 16:10:58  click at x 226, y 282: 6 outlines here: #68 (picked now), #115, #153, #161, #130, #47. Click again at this spot for the next (5 left here). It is the survivor; pick the cell(s) to merge into it.
+2026-12-14 16:10:59  click at x 224, y 279: 6 outlines here: #68 (picked), #153 (picked now), #115, #161, #130, #47. Click again at this spot for the next (4 left here). 2 picked; with the survivor #68: footprints overlap 91%, trace r 0.44. Enter merges.
+2026-12-14 16:10:59  click at x 222, y 276: 6 outlines here: #115 (picked now), #153 (picked), #161, #130, #47, #68 (picked). Click again at this spot for the next (3 left here). 3 picked; with the survivor #68: footprints overlap 87%, trace r 0.56. Enter merges.
+2026-12-14 16:10:59  click at x 218, y 276: 6 outlines here: #47 (picked now), #130, #153 (picked), #161, #68 (picked), #115 (picked). Click again at this spot for the next (2 left here). 4 picked; with the survivor #68: footprints overlap 90%, trace r 0.38. Enter merges.
+2026-12-14 16:10:59  click at x 216, y 276: 6 outlines here: #47 (picked), #130 (picked now), #153 (picked), #161, #68 (picked), #115 (picked). Click again at this spot for the next (1 left here). 5 picked; with the survivor #68: footprints overlap 89%, trace r 0.56. Enter merges.
+2026-12-14 16:11:00  click at x 216, y 277: 6 outlines here: #47 (picked), #130 (picked), #153 (picked), #161 (picked now), #68 (picked), #115 (picked). 6 picked; with the survivor #68: footprints overlap 93%, trace r 0.53. Enter merges.
+2026-12-14 16:11:00  field: zoomed in to 48 x 48 px. Drag another box to go closer; a (or the zoom out button) shows the whole field again.
+2026-12-14 16:11:00  click at x 240, y 304: no cell there
+2026-12-14 16:11:00  click at x 240, y 304: no cell there
+2026-12-14 16:11:02  field of view: 48 x 48 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:11:02  field of view: 48 x 48 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:11:02  field of view: 72 x 72 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:11:03  field of view: 108 x 108 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:11:04  field of view: 162 x 162 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:11:04  field of view: 243 x 243 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:11:04  field of view: 364 x 364 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:11:06  click at x 225, y 275: nothing new to pick here -- #115 (picked), #161 (picked), #130 (picked), #153 (picked), #47 (picked), #68 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:08  group 3: #68 takes in #153, #115, #47, #130, #161. MATLAB computes the merged neuron when the step is finished; u undoes.
+2026-12-14 16:11:10  click at x 214, y 328: 4 outlines here: #90 (picked now), #5, #157, #59. Click again at this spot for the next (3 left here). It is the survivor; pick the cell(s) to merge into it.
+2026-12-14 16:11:10  click at x 217, y 332: 3 outlines here: #157 (picked now), #5, #90 (picked). Click again at this spot for the next (1 left here). 2 picked; with the survivor #90: footprints overlap 93%, trace r 0.54. Enter merges.
+2026-12-14 16:11:11  click at x 219, y 328: 3 outlines here: #157 (picked), #5 (picked now), #90 (picked). 3 picked; with the survivor #90: footprints overlap 89%, trace r 0.44. Enter merges.
+2026-12-14 16:11:12  click at x 215, y 328: 4 outlines here: #5 (picked), #90 (picked), #157 (picked), #59 (picked now). 4 picked; with the survivor #90: footprints overlap 76%, trace r 0.50. Enter merges.
+2026-12-14 16:11:12  click at x 214, y 330: nothing new to pick here -- #90 (picked), #5 (picked), #157 (picked), #59 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:13  click at x 214, y 334: nothing new to pick here -- #90 (picked), #5 (picked), #157 (picked), #59 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:13  click at x 218, y 328: nothing new to pick here -- #157 (picked), #5 (picked), #90 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:15  #59 unpicked (3 picked)
+2026-12-14 16:11:17  group 4: #90 takes in #157, #5. MATLAB computes the merged neuron when the step is finished; u undoes.
+2026-12-14 16:11:18  field of view: the whole field  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:11:18  field of view: the whole field  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:11:21  click at x 379, y 268: 2 outlines here: #19 (picked now), #9. Click again at this spot for the next (1 left here). It is the survivor; pick the cell(s) to merge into it.
+2026-12-14 16:11:22  click at x 385, y 275: 1 outline here: #9 (picked now). 2 picked; with the survivor #19: footprints overlap 84%, trace r 0.47. Enter merges.
+2026-12-14 16:11:22  click at x 386, y 270: nothing new to pick here -- #9 (picked), #19 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:23  click at x 387, y 266: nothing new to pick here -- #9 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:23  click at x 381, y 276: 3 outlines here: #9 (picked), #19 (picked), #14 (picked now). 3 picked; with the survivor #19: footprints overlap 68%, trace r 0.55. Enter merges.
+2026-12-14 16:11:24  click at x 382, y 270: nothing new to pick here -- #19 (picked), #9 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:24  click at x 384, y 270: nothing new to pick here -- #9 (picked), #19 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:26  group 5: #19 takes in #9, #14. MATLAB computes the merged neuron when the step is finished; u undoes.
+2026-12-14 16:11:36  click at x 368, y 313: 2 outlines here: #63 (picked now), #41. Click again at this spot for the next (1 left here). It is the survivor; pick the cell(s) to merge into it.
+2026-12-14 16:11:37  click at x 366, y 311: 2 outlines here: #63 (picked), #41 (picked now). 2 picked; with the survivor #63: footprints overlap 93%, trace r 0.43. Enter merges.
+2026-12-14 16:11:37  click at x 366, y 311: nothing new to pick here -- #63 (picked), #41 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:37  click at x 368, y 311: nothing new to pick here -- #63 (picked), #41 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:38  click at x 369, y 311: nothing new to pick here -- #41 (picked), #63 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:11:40  group 6: #63 takes in #41. MATLAB computes the merged neuron when the step is finished; u undoes.
+2026-12-14 16:11:50  merge step finished: 6 group(s) sent to MATLAB
+2026-12-14 16:11:51  MATLAB: [review window] merge step 4 applied: 6 group(s), 16 neuron(s) merged away.
+2026-12-14 16:11:51  MATLAB: Merge log saved: 16 neurons merged (C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\merge_log_161151.mat)
+2026-12-14 16:11:51  MATLAB: --- Post-merge update (re-estimating temporal & spatial components) ---
+2026-12-14 16:11:58  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:11:59  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:12:05  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:12:07  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:12:07  MATLAB: Post-merge update done (15.4 s). Neurons: 29
+2026-12-14 16:12:07  MATLAB: Watch for spikes that coincide with global brain motion.
+2026-12-14 16:12:07  MATLAB: Tag motion artifacts with (m) so they are logged as motion deletes.
+2026-12-14 16:12:07  MATLAB: Close the window when done.
+2026-12-14 16:12:07  MATLAB: [review window] pass 5 (video, 29 neurons): waiting for the reviewer...
+2026-12-14 16:12:07  MATLAB sent the video pass (request 5): preparing 29 neurons ...
+2026-12-14 16:12:08  #75 outline lies on 1 other: #1 97% r 0.32   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:12:08  NOTE: 2 neuron(s) could not be traced back to a review candidate and carry new numbers above 159
+2026-12-14 16:12:08  video pass: 29 neurons. Mark with k / d / m, split or trim with s / t; e ends the pass and sends everything to MATLAB (unmarked neurons are kept).
+2026-12-14 16:12:18  #75: delete
+2026-12-14 16:12:18  #1 outline lies on 1 other: #75 97% r 0.32 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:12:29  #75 outline lies on 1 other: #1 97% r 0.32   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:12:33  #75: delete
+2026-12-14 16:12:33  #1 outline lies on 1 other: #75 97% r 0.32 (delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:12:44  #1: keep
+2026-12-14 16:13:00  #37: keep
+2026-12-14 16:13:03  #19: keep
+2026-12-14 16:13:24  #63: delete
+2026-12-14 16:13:46  #8: motion delete
+2026-12-14 16:13:54  #11: keep
+2026-12-14 16:13:54  #17 outline lies on 1 other: #137 13% r 0.44   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:13:56  #17: keep
+2026-12-14 16:13:56  #67 outline lies on 1 other: #25 62% r 0.56   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:14:02  #67: keep
+2026-12-14 16:14:02  #59 outline lies on 2 others: #159 99% r 0.48; #90 71% r 0.54   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:14:25  #59: keep
+2026-12-14 16:14:25  #34 outline lies on 1 other: #28 12% r 0.61   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:14:35  #34: keep
+2026-12-14 16:14:35  #25 outline lies on 1 other: #67 62% r 0.56 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:14:43  #25: keep
+2026-12-14 16:16:15  #66: motion delete
+2026-12-14 16:16:17  #104: keep
+2026-12-14 16:16:23  #20: keep
+2026-12-14 16:16:23  #28 outline lies on 1 other: #34 12% r 0.61 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:17:16  split #28: hold the left mouse button and drag an outline on the clip panel around the part that becomes a NEW neuron (the cell keeps the rest). Enter accepts, Esc cancels; , and . step frames meanwhile.
+2026-12-14 16:17:24  split #28: the 207 px inside the outline (34% of the footprint's weight) would become a NEW neuron with the same trace (dashed outline); #28 keeps the rest. Enter accepts, Esc cancels, or draw again.
+2026-12-14 16:17:28  #28: split accepted (split). MATLAB makes the new neuron when the pass ends; it appears in the next pass. u takes it back.
+2026-12-14 16:17:28  #28: delete -- only what is left of it. The 1 part split off it stays: separate new neurons, shown in the next pass.
+2026-12-14 16:18:09  colour map: viridis
+2026-12-14 16:18:09  colour map: gray
+2026-12-14 16:18:10  colour map: fire
+2026-12-14 16:18:49  #89: keep
+2026-12-14 16:18:49  #90 outline lies on 2 others: #59 71% r 0.54 (keep); #159 15% r 0.33   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:18:54  #90: keep
+2026-12-14 16:18:54  #159 outline lies on 2 others: #59 99% r 0.48 (keep); #90 15% r 0.33 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:19:05  #159: keep
+2026-12-14 16:19:05  #145 outline lies on 1 other: #68 72% r 0.36   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:19:07  #145: keep
+2026-12-14 16:19:24  #106: keep
+2026-12-14 16:19:27  #32: keep
+2026-12-14 16:19:27  #68 outline lies on 1 other: #145 72% r 0.36 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:19:40  #68: keep
+2026-12-14 16:19:44  #122: delete
+2026-12-14 16:19:48  #85: delete
+2026-12-14 16:19:48  #137 outline lies on 1 other: #17 13% r 0.44 (keep)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:19:50  #137: keep
+2026-12-14 16:20:07  brightness step 1 of 5: white at 125% of the raw range  (darkest)
+2026-12-14 16:21:06  trace units: dF/F
+2026-12-14 16:21:07  trace units: MATLAB viewer units
+2026-12-14 16:21:08  trace units: noise SD
+2026-12-14 16:21:12  #139: keep
+2026-12-14 16:21:54  #162: delete
+2026-12-14 16:22:36  #163: motion delete
+2026-12-14 16:22:36  that was the last neuron of this pass: press e to end the pass
+2026-12-14 16:22:44  pass ended: 9 delete(s), 3 of them motion, 1 split(s), 0 trim(s), sent to MATLAB
+2026-12-14 16:22:44  MATLAB: [review window] pass 5 applied: 9 delete(s), 3 of them motion; 1 split(s) -> 1 new neuron(s), 0 trim(s).
+2026-12-14 16:22:44  MATLAB: Neurons remaining: 21
+2026-12-14 16:22:44  MATLAB: [review window] question 6 (another_video_pass): waiting for the answer...
+2026-12-14 16:22:47  Video Review: No, continue
+2026-12-14 16:22:48  MATLAB: [review window] answer: No, continue
+2026-12-14 16:22:48  MATLAB: [checkpoint] saved after stage 4 (21 neurons).
+2026-12-14 16:22:48  MATLAB: [review window] question 7 (manual_merge): waiting for the answer...
+2026-12-14 16:22:50  Manual Merge: Yes
+2026-12-14 16:22:50  MATLAB: [review window] answer: Yes
+2026-12-14 16:22:50  MATLAB: [review window] merge step 8 (21 neurons): waiting for the reviewer...
+2026-12-14 16:22:50  MATLAB is at the merge step (request 8): preparing 21 neurons ...
+2026-12-14 16:22:51  merge step: 21 neurons, 0 suggested pair(s). Click the cells that are ONE cell (the first picked survives); drag a box or use the mouse wheel to zoom in. Enter makes the picked cells a group, e finishes. MATLAB computes the merged neurons when you finish.
+2026-12-14 16:22:54  click at x 203, y 253: 2 outlines here: #67 (picked now), #25. Click again at this spot for the next (1 left here). It is the survivor; pick the cell(s) to merge into it.
+2026-12-14 16:22:54  click at x 206, y 255: 1 outline here: #25 (picked now). 2 picked; with the survivor #67: footprints overlap 85%, trace r 0.56. Enter merges.
+2026-12-14 16:22:55  click at x 202, y 250: nothing new to pick here -- #67 (picked), #25 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:22:55  click at x 199, y 248: nothing new to pick here -- #67 (picked), #25 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:22:55  click at x 198, y 247: nothing new to pick here -- #67 (picked), #25 (picked). A click never unpicks: right-click a picked cell (or u) takes it out.
+2026-12-14 16:22:55  field: zoomed in to 48 x 48 px. Drag another box to go closer; a (or the zoom out button) shows the whole field again.
+2026-12-14 16:22:56  field: zoomed in to 48 x 48 px. Drag another box to go closer; a (or the zoom out button) shows the whole field again.
+2026-12-14 16:22:56  click at x 234, y 298: inside no outline; nearest centre: #68 (picked now). 3 picked; with the survivor #67: footprints overlap 0%, trace r 0.44. Enter merges.
+2026-12-14 16:22:57  field of view: 48 x 48 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:22:57  field of view: 48 x 48 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:22:57  field of view: 48 x 48 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:22:57  field of view: 48 x 48 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:22:57  field of view: 72 x 72 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:22:57  field of view: 108 x 108 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:22:58  field of view: 162 x 162 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:22:58  field of view: 243 x 243 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:22:58  #68 unpicked (2 picked)
+2026-12-14 16:22:59  field of view: 364 x 364 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:22:59  field of view: the whole field  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:22:59  field of view: the whole field  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:23:01  group 1: #67 takes in #25. MATLAB computes the merged neuron when the step is finished; u undoes.
+2026-12-14 16:23:03  click at x 216, y 286: inside no outline; nearest centre: #145 (picked now). It is the survivor; pick the cell(s) to merge into it.
+2026-12-14 16:23:04  click at x 224, y 272: 1 outline here: #68 (picked now). 2 picked; with the survivor #145: footprints overlap 80%, trace r 0.36. Enter merges.
+2026-12-14 16:23:05  group 2: #145 takes in #68. MATLAB computes the merged neuron when the step is finished; u undoes.
+2026-12-14 16:23:07  click at x 219, y 330: 2 outlines here: #90 (picked now), #59. Click again at this spot for the next (1 left here). It is the survivor; pick the cell(s) to merge into it.
+2026-12-14 16:23:08  field: zoomed in to 48 x 48 px. Drag another box to go closer; a (or the zoom out button) shows the whole field again.
+2026-12-14 16:23:09  field of view: 72 x 72 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:23:09  field of view: 108 x 108 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:23:09  field of view: 162 x 162 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:23:09  field of view: 243 x 243 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:23:10  click at x 211, y 325: 2 outlines here: #59 (picked now), #159. Click again at this spot for the next (1 left here). 2 picked; with the survivor #90: footprints overlap 82%, trace r 0.54. Enter merges.
+2026-12-14 16:23:14  field of view: 365 x 365 px shown  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:23:14  field of view: the whole field  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:23:18  #90 unpicked (1 picked)
+2026-12-14 16:23:22  #59 unpicked (0 picked)
+2026-12-14 16:23:25  field of view: the whole field  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:23:25  field of view: the whole field  (mouse wheel on it zooms around the mouse, a shows all of it)
+2026-12-14 16:23:34  zoomed all the way out: the whole field, the whole session
+2026-12-14 16:23:40  merge step finished: 2 group(s) sent to MATLAB
+2026-12-14 16:23:40  MATLAB: [review window] merge step 8 applied: 2 group(s), 2 neuron(s) merged away.
+2026-12-14 16:23:41  MATLAB: Merge log saved: 2 neurons merged (C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\merge_log_162340.mat)
+2026-12-14 16:23:41  MATLAB: [checkpoint] saved after stage 5 (19 neurons).
+2026-12-14 16:23:41  MATLAB: --- Updating spatial & temporal components on curated set ---
+2026-12-14 16:23:46  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:23:47  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:23:52  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:23:53  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:23:53  MATLAB: Update done (12.2 s). Final neuron count: 19
+2026-12-14 16:23:54  MATLAB: [checkpoint] saved after stage 6 (19 neurons).
+2026-12-14 16:23:54  MATLAB: [review window] question 9 (final_check): waiting for the answer...
+2026-12-14 16:24:29  Final Check: Delete neurons
+2026-12-14 16:24:30  MATLAB: [review window] answer: Delete neurons
+2026-12-14 16:24:30  MATLAB: [review window] pass 10 (footprint, 19 neurons): waiting for the reviewer...
+2026-12-14 16:24:30  MATLAB sent the footprint pass (request 10): preparing 19 neurons ...
+2026-12-14 16:24:30  NOTE: 1 neuron(s) could not be traced back to a review candidate and carry new numbers above 159
+2026-12-14 16:24:30  footprint pass: 19 neurons. Mark with k / d / m, split or trim with s / t; e ends the pass and sends everything to MATLAB (unmarked neurons are kept).
+2026-12-14 16:24:34  click at x 203, y 325: 2 outlines here: #159 (undecided), #59 (undecided) -> showing #159; click again for the next
+2026-12-14 16:24:34  #159 outline lies on 2 others: #59 97% r 0.46; #90 19% r 0.36   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:24:40  click at x 218, y 330: 2 outlines here: #90 (undecided), #59 (undecided) -> showing #90; click again for the next
+2026-12-14 16:24:40  #90 outline lies on 2 others: #59 85% r 0.54; #159 19% r 0.36   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:24:52  #90: motion delete
+2026-12-14 16:24:52  #159 outline lies on 2 others: #59 97% r 0.46; #90 19% r 0.36 (motion delete)   [% of the smaller outline shared, r = trace correlation]
+2026-12-14 16:24:59  pass ended: 1 delete(s), 1 of them motion, sent to MATLAB
+2026-12-14 16:25:00  MATLAB: [review window] pass 10 applied: 1 delete(s), 1 of them motion.
+2026-12-14 16:25:00  MATLAB: Neurons remaining after deletion: 18
+2026-12-14 16:25:00  MATLAB: Updating components...
+2026-12-14 16:25:04  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:25:06  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:25:10  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:25:12  MATLAB: All pairs of neurons are below the merging criterion!
+2026-12-14 16:25:12  MATLAB: Update done (11.8 s). Neurons: 18
+2026-12-14 16:25:12  MATLAB: [review window] question 11 (video_after_delete): waiting for the answer...
+2026-12-14 16:25:15  Video Check: Skip
+2026-12-14 16:25:15  MATLAB: [review window] answer: Skip
+2026-12-14 16:25:16  MATLAB: [checkpoint] saved after stage 7 (18 neurons).
+2026-12-14 16:25:16  MATLAB: [review window] question 12 (final_check): waiting for the answer...
+2026-12-14 16:25:19  Final Check: Save now
+2026-12-14 16:25:19  MATLAB: [review window] answer: Save now
+2026-12-14 16:25:19  MATLAB: Saving keep/delete labels for classifier training...
+2026-12-14 16:25:19  MATLAB: Labels: 17 kept, 87 deleted (from 104 review candidates)
+2026-12-14 16:25:19  MATLAB: Motion deletes: 29 tagged, 27 matched to review candidates.
+2026-12-14 16:25:19  MATLAB: labels.mat saved.
+2026-12-14 16:25:19  MATLAB: review_meta.txt written.
+2026-12-14 16:25:19  MATLAB: --- Saving final outputs to C:/acorn_scratch/realpass_pnb106/session/AVG5x-TSeries-091526-pnb106-235um-4z-000 ---
+2026-12-14 16:25:32  MATLAB: The folder has been created and old results will be overwritten.
+2026-12-14 16:25:38  MATLAB: Checkpoint cleared (session complete).
+2026-12-14 16:25:38  MATLAB: === Done. 18 final neurons saved to C:/acorn_scratch/realpass_pnb106/session/AVG5x-TSeries-091526-pnb106-235um-4z-000 ===
+2026-12-14 16:25:38  MATLAB: You can now close MATLAB or process the next session.
+2026-12-14 16:25:48  MATLAB: Parallel pool using the 'Processes' profile is shutting down.
+2026-12-14 16:25:55  what was answered
+2026-12-14 16:25:55      0001 pass footprint: K 104, delete ids [2, 3, 4, 7, 10, 12, 13, 15, 17, 20, 21, 23, 25, 27, 28, 30, 32, 34, 35, 37, 38, 39, 41, 42, 43, 44, 45, 47, 48, 50, 54, 55, 56, 58, 59, 60, 61, 62, 63, 64, 66, 67, 68, 72, 73, 74, 75, 76, 79, 81, 82, 84, 85, 87, 89, 90, 91, 94, 95, 97, 98, 99], motion ids [2, 15, 20, 21, 34, 37, 38, 43, 48, 54, 60, 64, 72, 73, 79, 81, 82, 84, 85, 87, 89, 94, 95, 98, 99], split ids [3, 3, 90, 90], trim ids []
+2026-12-14 16:25:55      0002 ask intermediate_update: Yes
+2026-12-14 16:25:55      0003 ask pre_video_merge: Yes
+2026-12-14 16:25:55      0004 merge: groups [[77, 101, 6], [24, 22, 103, 71, 105], [53, 100, 80, 40, 88, 106], [70, 102, 5], [18, 9, 14], [49, 36]]
+2026-12-14 16:25:55      0005 pass video: K 29, delete ids [8, 26, 49, 51, 57, 65, 83, 107, 108], motion ids [8, 51, 108], split ids [26], trim ids []
+2026-12-14 16:25:55      0006 ask another_video_pass: No, continue
+2026-12-14 16:25:55      0007 ask manual_merge: Yes
+2026-12-14 16:25:55      0008 merge: groups [[52, 24], [96, 53]]
+2026-12-14 16:25:55      0009 ask final_check: Delete neurons
+2026-12-14 16:25:55      0010 pass footprint: K 19, delete ids [70], motion ids [70]
+2026-12-14 16:25:55      0011 ask video_after_delete: Skip
+2026-12-14 16:25:55      0012 ask final_check: Save now
+2026-12-14 16:25:55      0013 done: n_final 18
+2026-12-14 16:25:55  window log closed

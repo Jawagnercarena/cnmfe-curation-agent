@@ -1,0 +1,101 @@
+function out = input(varargin)
+% TEST DOUBLE (scratch only, never in the repo as .m): scripted answers for the
+% review viewers' input('', 's'), replaying a recorded review.
+%
+% The spec file named by ACORN_TEST_SPEC (made by record_to_spec.py) lists, per
+% viewer pass, every answer the reviewer gives, call by call:
+%   passes(p).n       the set size the viewer must be handed
+%   passes(p).view    'footprint' (viewNeurons) or 'video' (viewNeuronsVideo)
+%   passes(p).steps   struct array {m, cmd, mask}: the viewer must be at
+%                     position m; cmd is what is typed ('s', 'k', 'd', 'm');
+%                     mask > 0 names the outline of passes(p).masks that the
+%                     imfreehand double hands back next
+%   passes(p).masks   struct array {px}: 1-based linear pixel indices
+% At the first call of a pass the set the viewer was handed (A, C, C_raw, S)
+% is saved into the folder named by ACORN_TEST_SNAPDIR; nothing of the neuron
+% object is changed and no random number is drawn.
+% A mismatch (wrong set size, wrong viewer, the viewer at another neuron than
+% the record says) and any error in this file end MATLAB through
+% acorn_double_stop: both viewers catch every error raised inside their loop
+% and would carry on with a partial pass.
+persistent spec pass_no step_no cur
+global ACORN_TEST_NEXT_MASK
+out = '';
+try
+    if isempty(spec)
+        spec = jsondecode(fileread(getenv('ACORN_TEST_SPEC')));
+        pass_no = 0;
+        step_no = 0;
+        cur = [];
+    end
+    m = evalin('caller', 'm');
+    if pass_no == 0 || step_no >= numel(cur.steps)
+        pass_no = pass_no + 1;
+        step_no = 0;
+        if pass_no > numel(spec.passes)
+            acorn_double_stop(sprintf('viewer pass %d is not in the spec (it holds %d)', pass_no, numel(spec.passes)));
+        end
+        cur = spec.passes(pass_no);
+        if ~isstruct(cur) || ~isstruct(cur.steps)
+            acorn_double_stop(sprintf('viewer pass %d: the spec did not decode into struct arrays', pass_no));
+        end
+        K = numel(evalin('caller', 'ind'));
+        stack = dbstack;
+        caller = '';
+        if numel(stack) >= 2; caller = stack(2).name; end
+        if ~isempty(strfind(caller, 'viewNeuronsVideo'))
+            view_kind = 'video';
+        elseif ~isempty(strfind(caller, 'viewNeurons'))
+            view_kind = 'footprint';
+        else
+            view_kind = ['unknown caller ' caller];
+        end
+        if ~strcmp(view_kind, cur.view)
+            acorn_double_stop(sprintf('viewer pass %d (request %d) is a %s pass here, the record has a %s pass', pass_no, cur.seq, view_kind, cur.view));
+        end
+        if K ~= cur.n
+            acorn_double_stop(sprintf('viewer pass %d (request %d, %s) was handed %d neurons, the record has %d', pass_no, cur.seq, view_kind, K, cur.n));
+        end
+        if m ~= 1
+            acorn_double_stop(sprintf('viewer pass %d (request %d) starts at neuron %d, not at 1', pass_no, cur.seq, m));
+        end
+        snapdir = getenv('ACORN_TEST_SNAPDIR');
+        snap = '';
+        if ~isempty(snapdir)
+            A = sparse(double(evalin('caller', 'obj.A')));
+            C = full(double(evalin('caller', 'obj.C')));
+            C_raw = full(double(evalin('caller', 'obj.C_raw')));
+            S = full(double(evalin('caller', 'obj.S')));
+            d1 = evalin('caller', 'obj.options.d1');
+            d2 = evalin('caller', 'obj.options.d2');
+            seq = cur.seq;
+            if size(A, 2) ~= K || size(C, 1) ~= K || size(C_raw, 1) ~= K || size(S, 1) ~= K
+                acorn_double_stop(sprintf('viewer pass %d: A, C, C_raw, S do not all have %d neurons', pass_no, K));
+            end
+            snap = fullfile(snapdir, sprintf('pass_seq%04d.mat', seq));
+            if exist(snap, 'file')
+                acorn_double_stop(sprintf('snapshot %s exists already', snap));
+            end
+            save(snap, 'A', 'C', 'C_raw', 'S', 'd1', 'd2', 'K', 'view_kind', 'seq', '-v7');
+            clear A C C_raw S;
+        end
+        fprintf('\n[double] viewer pass %d (request %d, %s): handed %d neurons as recorded; %d answers scripted; snapshot %s\n', ...
+            pass_no, cur.seq, view_kind, K, numel(cur.steps), snap);
+    end
+    step_no = step_no + 1;
+    st = cur.steps(step_no);
+    if st.m ~= m
+        acorn_double_stop(sprintf('viewer pass %d (request %d), answer %d: the viewer is at neuron %d, the record expects %d', pass_no, cur.seq, step_no, m, st.m));
+    end
+    out = st.cmd;
+    if st.mask > 0
+        px = cur.masks(st.mask).px;
+        ACORN_TEST_NEXT_MASK = px(:);
+        fprintf('%s  [double] neuron %d, outline %d of this pass, %d pixels\n', out, m, st.mask, numel(px));
+    else
+        fprintf('%s\n', out);
+    end
+catch acorn_input_err
+    acorn_double_stop(['error inside the input double: ' getReport(acorn_input_err, 'extended', 'hyperlinks', 'off')]);
+end
+end

@@ -1,0 +1,64 @@
+pre-flight 4, 5, 6 -- 2026-12-14 14:56:07
+--- 4 memory
+installed physical GB: 255.2
+free physical GB: 207.8   (gate: at least 130; pass: True)
+commit limit GB 431.2, commit free GB 362
+--- 5 MATLAB processes (all, by image name; none is ours)
+matlab   pid  36144  start 2026-12-09 13:35:19  WS    0.01 GB  private    0.00 GB  cpu_s 0
+MATLAB   pid  21640  start 2026-12-09 13:35:19  WS    0.19 GB  private    0.20 GB  cpu_s 1,972
+MATLAB   pid  55380  start 2026-12-09 13:35:20  WS    0.94 GB  private    4.49 GB  cpu_s 2,670
+pid 5444 (named in the handoff as the open MATLAB review of 091526-pnb99-442um): NO process with this pid
+--- 5 python processes
+python   pid   6648  start 2026-11-20 15:29:49  WS   0.17 GB  cpu_s 13,055
+python   pid  27364  start 2026-11-20 13:36:20  WS   0.03 GB  cpu_s 3,597
+python   pid  90460  start 2026-12-09 10:29:53  WS   0.01 GB  cpu_s 0
+python   pid  93984  start 2026-12-09 10:29:53  WS   0.21 GB  cpu_s 20
+--- 5 watcher logs
+## agent\logs\watcher.log  last write 2026-12-14 14:56:01
+   2026-12-14 14:53:01  [WATCH] No new .tif files. Next check in 60s.
+   2026-12-14 14:54:01  [WATCH] No new .tif files. Next check in 60s.
+   2026-12-14 14:55:01  [WATCH] No new .tif files. Next check in 60s.
+   2026-12-14 14:56:01  [WATCH] No new .tif files. Next check in 60s.
+   lines in the last 400 that are not 'No new .tif files': 0
+## agent\logs\watcher_vCA1.log  last write 2026-12-14 14:55:48
+   2026-12-14 14:52:48  [WATCH] No new .tif files. Next check in 60s.
+   2026-12-14 14:53:48  [WATCH] No new .tif files. Next check in 60s.
+   2026-12-14 14:54:48  [WATCH] No new .tif files. Next check in 60s.
+   2026-12-14 14:55:48  [WATCH] No new .tif files. Next check in 60s.
+   lines in the last 400 that are not 'No new .tif files': 0
+--- 6 real session folder markers (all must be False)
+labels.mat : False
+review_checkpoint.mat : False
+.review_ui : False
+review_assigned.txt : False
+--- sleep on mains (AC value 0 = never)
+   Current AC Power Setting Index: 0x00000000
+   hibernate: Current AC Power Setting Index: 0x00000000
+--- git status --short after the tests
+    M agent/config/animal_params.json
+    M agent/config/param_overrides.json
+    M agent/eval/cohort5_2026-09/LOG.md
+    M docs/HANDOFF_2026-11-20_3ODOR_STAGING.md
+   ?? agent/eval/cohort5_2026-09/analysis_2026-11-27/
+   ?? agent/eval/cohort5_2026-09/dimrun_2026-11-21/dimrun_labels_2026-11-27.py
+   ?? agent/eval/cohort5_2026-09/dimrun_2026-11-21/dimrun_labels_2026-11-27.txt
+   ?? agent/eval/cohort5_2026-09/push_3odor_first20_2026-11-29.log
+   ?? agent/eval/exchange_cleanup_2026-11-29/
+   ?? agent/eval/noise_flag_2026-11/validate_vs_1111.err
+   ?? agent/eval/review_ui_fixes_2026-12/
+   ?? agent/eval/review_ui_realpass_2026-12/
+   ?? agent/eval/review_ui_redteam_2026-12/
+   ?? agent/review_gui.py
+   ?? agent/review_stats_reference.py
+   ?? agent/review_ui/
+   ?? agent/test_review_ui_orient.py
+   ?? agent/test_review_ui_panels.py
+   ?? agent/test_review_ui_protocol.py
+   ?? agent/test_review_ui_reference.py
+   ?? agent/test_review_ui_stats.py
+   ?? agent/test_review_ui_window.py
+   ?? agent/test_review_ui_winlog.py
+   ?? docs/HANDOFF_2026-12-13_REVIEW_UI_FIXES.md
+   ?? docs/HANDOFF_2026-12-13_REVIEW_UI_REDTEAM.md
+   ?? docs/HANDOFF_2026-12-14_REVIEW_UI_REAL_PASS.md
+   ?? review_engine/

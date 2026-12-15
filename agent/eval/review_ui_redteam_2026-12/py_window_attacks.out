@@ -1,0 +1,25 @@
+frame 96 rows x 150 columns; test cell centre (row, col) = (30.0, 118.0); crop box (5, 56, 93, 144)
+
+A. what is rendered on the clip panel against what a real mouse event selects
+   brightest 1% of the rendered clip panel: centred at screen (643.2, 774.9) px
+   a real mouse event there lands in the clip panel: True; its data coordinates are x 117.9, y 30.1
+   distance from the cell's true centre (row = y, col = x): 0.13 px  -> ok
+   one image pixel = 6.33 screen px on the clip panel (y axis runs down)
+   outline drawn with real mouse events around the bright spot: preview made True
+   pixels sent to MATLAB: 25; decoded column-major: rows 28-32, cols 116-120 (0-based)
+   centre of those pixels vs the cell's true centre: 0.00 px; they hold 23% of the true footprint's weight  -> ok
+
+B. trim to the core, then split the core off (same cell, trim not cancelled)
+   trim accepted: True  (#1: trim accepted (trimmed). MATLAB trims the footprint when the pass ends. u takes it bac)
+   split accepted: True  (preview said: split #1: the 117 px inside the outline (71% of the footprint's weight) would become a NEW neuron with the sam ...)
+   footprint weight outside the split outline (untrimmed): 210.90 -- that is what the window's check looks at
+   what the cell keeps after BOTH edits (model.current_fp): 0 pixels, weight 0.000  -> EMPTY FOOTPRINT ACCEPTED
+   side panel: 'candidate #1    1 of 3\nmark: undecided   [split, trimmed]'
+   end-of-pass card: End the footprint pass? | warns about an empty cell: False
+   reply 1: split_ids [1.0], trim_ids [1.0], del_ids []  (the cell is KEPT)
+
+C. the following passes hold a neuron with an all-zero footprint
+   pass 4 (video): K 4, neurons with an all-zero footprint: [1]
+   shown on that neuron -- candidate #1    1 of 4 | mark: undecided
+   statistics panel lines for it: count             10            p 88 / per 1000 fr     8.33            p 88 / median peak     26.0 noise sd   p 88
+   passes shown after the edit: 1; window errors: 0; engine result: done

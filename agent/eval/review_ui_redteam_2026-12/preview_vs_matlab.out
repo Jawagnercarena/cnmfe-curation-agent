@@ -1,0 +1,11 @@
+pass 1: 4 split(s) of ids [1, 1, 4, 5], trims of ids [3, 5], deletes [2, 4, 8]; next exported set: request 4, K 36
+  id 1 (split x2): window's footprint after the pass vs MATLAB's: max |diff| 2.28e-07 (max value 5.94)
+  id 3 (trimmed): window's footprint after the pass vs MATLAB's: max |diff| 2.36e-07 (max value 4.32)
+  id 4: deleted in the same pass (nothing left to compare)
+  id 5 (split, trimmed): window's footprint after the pass vs MATLAB's: max |diff| 2.29e-07 (max value 8.22)
+  new neuron id 36 (split off id 1): window's part vs MATLAB's column: max |diff| 8.42e-08
+  new neuron id 37 (split off id 1): window's part vs MATLAB's column: max |diff| 2.29e-07
+  new neuron id 38 (split off id 4): window's part vs MATLAB's column: max |diff| 1.19e-07
+  new neuron id 39 (split off id 5): window's part vs MATLAB's column: max |diff| 1.87e-07
+  29 untouched neurons: max |diff| 4.63e-07
+RESULT: the previews equal MATLAB's footprints

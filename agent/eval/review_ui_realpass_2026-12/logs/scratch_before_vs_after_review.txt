@@ -1,0 +1,38 @@
+before: c:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\review_ui_realpass_2026-12\logs\copy_manifest_session.tsv  (181 files; columns ['path', 'size_source', 'size_copy', 'sha256_source', 'sha256_copy', 'result'])
+after:  c:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\review_ui_realpass_2026-12\logs\scratch_session_manifest_after_review.tsv  (93 files; columns ['type', 'path', 'size', 'mtime_ns', 'mtime_local', 'sha256'])
+unchanged 13, changed 27, gone 141, new 53
+
+== unchanged: 13
+  AVG5x-TSeries-091526-pnb106-235um-4z-000.mat  3119906099 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000.tif  4067503002 bytes
+  Cnn.txt  2068127 bytes
+  ROIs_candidates.jpg  112437 bytes
+  Ybg_mean.mat  111316 bytes
+  Ybg_weights.mat  106803019 bytes
+  agent_run.log  14305 bytes
+  candidate_features.npz  49242 bytes
+  pnr.mat  491174 bytes
+  review_neuron.mat  49817522 bytes
+  review_report.pdf  11881002 bytes
+  review_summary.txt  653 bytes
+  run_final_review.m  694 bytes
+
+== changed: 27 (18 under ['AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons', '.review_ui'], not listed)
+  A.txt  84067839 -> 9535128 bytes
+  C.txt  22618286 -> 2363141 bytes
+  C_df.txt  23580550 -> 2505653 bytes
+  C_raw.txt  19616891 -> 2181765 bytes
+  Cn.mat  1954045 -> 1954045 bytes
+  Coor.mat  164865 -> 16527 bytes
+  S.txt  5076320 -> 593108 bytes
+  neuron.mat  61330676 -> 8655459 bytes
+  spatial_footprints.mat  2892392 -> 336188 bytes
+
+== gone: 141 (141 under ['AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons', '.review_ui'], not listed)
+
+== new: 53 (48 under ['AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons', '.review_ui'], not listed)
+  ROIs.jpg  77104 bytes
+  labels.mat  283 bytes
+  merge_log_161151.mat  32743031 bytes
+  merge_log_162340.mat  26496686 bytes
+  review_meta.txt  343 bytes

@@ -1,0 +1,1 @@
+{"seq":7,"kind":"ask","key":"manual_merge","title":"Manual Merge","text":"Do you want to run manual merge (for split cells)?","default":"Skip","token":"527c89669be23009","buttons":["Yes","Skip"]}

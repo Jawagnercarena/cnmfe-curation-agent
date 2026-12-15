@@ -1,0 +1,16 @@
+MATLAB front-end run: exit code 1, 51 s
+MATLAB processes left over from this run: []
+log C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r4_front\frontend.log : 95 lines; [rng] 0, [delete] 10, [order] 1
+---- log tail ----
+
+Intermediate update done (3.0 s). Neurons: 32
+  [checkpoint] saved after stage 2 (32 neurons).
+Error using questdlg
+dialog 2 ("Pre-Video Merge") is not in the spec
+
+Error in CNMFe_final_save (line 474)
+    answer_merge1 = questdlg('Do you want to run manual merge before video inspection?', ...
+
+Error in run (line 99)
+evalin('caller', strcat(script, ';'));
+Parallel pool using the 'Processes' profile is shutting down.

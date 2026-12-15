@@ -1,0 +1,79 @@
+session folder: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000
+states: req 1 (104 neurons), req 4 (45 neurons), req 5 (29 neurons), req 8 (21 neurons), req 10 (19 neurons), saved (18 neurons)
+an update ran between: req 1 and req 4 (intermediate), req 4 and req 5 (after the merge), req 8 and req 10 (final), req 10 and saved (after the last delete); none between req 5 and req 8
+
+== pnr: peak of C over the noise of C_raw
+neuron               req 1     req 4     req 5     req 8    req 10     saved
+id 1 (#1)             15.0      17.1      15.8      15.8       8.1       7.7
+id 33 (#37)           12.2      12.8      13.1      13.1      13.5      12.5
+id 18 (#19)           14.8      14.6      22.6      22.6      22.7      22.7
+id 11 (#11)           35.2      34.5      34.3      34.3      34.3      34.3
+id 16 (#17)           13.5      13.8      13.6      13.6      14.7      14.6
+id 52 (#67)           11.9      10.2      14.5      14.5      39.4      39.3
+id 46 (#59)            8.7       9.2       8.5       8.5       9.1      12.4
+id 31 (#34)           10.2      10.8      10.4      10.4       3.2       5.1
+id 77 (#104)          13.6      13.7      25.1      25.1      25.1      25.1
+id 19 (#20)           16.8      17.4      17.1      17.1      17.2      17.2
+id 69 (#89)            7.9       7.8       7.7       7.7       7.7       7.8
+id 104 (#159)         13.0      11.4      19.4      19.4      19.9      18.4
+id 96 (#145)           8.5      10.0      10.6      10.6      24.9      24.5
+id 78 (#106)           9.5      10.8      11.0      11.0      11.0      10.9
+id 29 (#32)           12.1      12.2      12.2      12.2      12.3      12.2
+id 92 (#137)           6.5       7.0       6.2       6.2       5.2       5.8
+id 93 (#139)          32.4      24.9      23.8      23.8      23.5      23.2
+id 109 (#164)            -         -         -      10.8      12.0      12.5
+
+== r_prev: C_raw against the state before
+neuron               req 1     req 4     req 5     req 8    req 10     saved
+id 1 (#1)                -     0.983     0.992     1.000     0.789     1.000
+id 33 (#37)              -     0.986     0.999     1.000     0.992     0.998
+id 18 (#19)              -     0.998     0.814     1.000     1.000     1.000
+id 11 (#11)              -     0.996     1.000     1.000     1.000     1.000
+id 16 (#17)              -     0.985     0.994     1.000     0.989     0.997
+id 52 (#67)              -     0.836     0.820     1.000     0.619     1.000
+id 46 (#59)              -     0.961     0.870     1.000     0.987     0.764
+id 31 (#34)              -     0.965     0.995     1.000     0.532     0.850
+id 77 (#104)             -     0.994     0.556     1.000     1.000     1.000
+id 19 (#20)              -     0.997     0.999     1.000     0.999     1.000
+id 69 (#89)              -     0.994     1.000     1.000     1.000     1.000
+id 104 (#159)            -     0.965     0.847     1.000     0.987     0.916
+id 96 (#145)             -     0.803     0.669     1.000     0.396     1.000
+id 78 (#106)             -     0.956     0.991     1.000     0.998     0.997
+id 29 (#32)              -     0.998     0.999     1.000     0.999     1.000
+id 92 (#137)             -     0.874     0.938     1.000     0.210     0.681
+id 93 (#139)             -     0.947     0.999     1.000     1.000     1.000
+id 109 (#164)            -         -         -         -     0.932     0.974
+
+== r_first: C_raw against the first state
+neuron               req 1     req 4     req 5     req 8    req 10     saved
+id 1 (#1)                -     0.983     0.980     0.980     0.797     0.797
+id 33 (#37)              -     0.986     0.984     0.984     0.973     0.970
+id 18 (#19)              -     0.998     0.811     0.811     0.811     0.810
+id 11 (#11)              -     0.996     0.996     0.996     0.996     0.996
+id 16 (#17)              -     0.985     0.985     0.985     0.973     0.962
+id 52 (#67)              -     0.836     0.665     0.665     0.622     0.622
+id 46 (#59)              -     0.961     0.835     0.835     0.810     0.474
+id 31 (#34)              -     0.965     0.959     0.959     0.496     0.535
+id 77 (#104)             -     0.994     0.556     0.556     0.556     0.556
+id 19 (#20)              -     0.997     0.996     0.996     0.995     0.996
+id 69 (#89)              -     0.994     0.994     0.994     0.994     0.993
+id 104 (#159)            -     0.965     0.844     0.844     0.811     0.706
+id 96 (#145)             -     0.803     0.324     0.324    -0.071    -0.071
+id 78 (#106)             -     0.956     0.929     0.929     0.919     0.910
+id 29 (#32)              -     0.998     0.997     0.997     0.997     0.997
+id 92 (#137)             -     0.874     0.834     0.834     0.086     0.023
+id 93 (#139)             -     0.947     0.943     0.943     0.942     0.940
+id 109 (#164)            -         -         -         -     0.932     0.931
+
+== change of pnr over each update, saved neurons present on both sides
+intermediate update (req 1 -> req 4): n 17, median ratio 1.03, lowest 0.77, highest 1.18; fell by more than 20%: 1; rose by more than 25%: 0
+      fell: id 93 (#139) to 0.77 of its pnr before
+merge + update (req 4 -> req 5): n 17, median ratio 1.00, lowest 0.88, highest 1.83; fell by more than 20%: 0; rose by more than 25%: 4
+final update (req 8 -> req 10): n 18, median ratio 1.00, lowest 0.31, highest 2.72; fell by more than 20%: 2; rose by more than 25%: 2
+      fell: id 31 (#34) to 0.31 of its pnr before
+      fell: id 1 (#1) to 0.51 of its pnr before
+update after the last delete (req 10 -> saved): n 18, median ratio 1.00, lowest 0.92, highest 1.59; fell by more than 20%: 0; rose by more than 25%: 2
+first state -> saved: n 17, median ratio 1.03, lowest 0.50, highest 3.31; fell by more than 20%: 3; rose by more than 25%: 6
+      fell: id 31 (#34) to 0.50 of its pnr before
+      fell: id 1 (#1) to 0.51 of its pnr before
+      fell: id 93 (#139) to 0.72 of its pnr before

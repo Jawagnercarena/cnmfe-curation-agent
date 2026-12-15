@@ -1,0 +1,60 @@
+find_trace_transients (port of the MATLAB function)
+  ok    highest first, the peak 5 frames from a higher one is skipped: [60, 20, 100]
+  ok    onset = first rising frame above 10% of the peak: [57, 17, 97]
+  ok    flat trace -> its maximum as one pseudo peak
+  ok    k limits the number returned
+event detector agrees with features.event_features_b
+  ok    event count matches ev_rate on 6 synthetic traces
+  ok    median peak z matches ev_snr on 6 synthetic traces
+distinct events (what the reviewer is shown)
+  ok    the detector counts 2 crossings, all with the same peak (frame 109)
+  ok    distinct_events keeps one event, at its earliest onset, and remembers the crossing count
+  ok    no events stays no events
+noise and stability
+  ok    noise_sigma of white noise sd 2 = 1.998
+  ok    constant trace -> fallback 1.0, never 0
+  ok    flat baseline: wander 0.17 noise sd
+  ok    12-sd drift injected: wander 11.0 noise sd
+  ok    events confined to one block: occupancy 0.1, busiest block 100%
+  ok    one event per block: occupancy 1.0, busiest block 10%
+  ok    noise tripled in the last fifth: max/min 3.17
+  ok    stationary noise: max/min 1.06
+  ok    no events -> busiest-block share is nan, not 0
+percentiles
+  ok    nan stays nan and is not counted
+review-set rows
+  ok    review set = not auto-rejected, ascending
+session loading
+  ok    pending layout: 4 candidates, 1 auto-rejected, 3 shown
+  ok    numbers shown are the all-candidate numbers
+  ok    footprints of the review set
+  ok    A_all keeps every component for the dF/F baseline
+display dF/F baseline
+  ok    F0 = footprint-weighted background, worst error 0.22%
+  ok    the wide cell is the one extract_DF_F takes for background (row 3)
+  ok    equals extract_DF_F's Df for cells that do not overlap its 'background' cell ([0])
+  ok    zeroed_by_save names the cell MATLAB would zero (row 3)
+  ok    every cell gets a positive baseline, none is zeroed
+dF view is in noise units
+  ok    pure-noise frames have SD 0.99 in the dF view (1.0 expected)
+  ok    raw limits and an 8-bit sample
+neighbours
+  ok    centroid (row, col) of cell 0: [12.0, 16.0]
+  ok    overlap equals features.pairwise_overlap for every pair
+  ok    nearest neighbour of cell 0 is the overlapping cell 1
+  ok    overlapping pair with the same trace is flagged as a merge hint
+  ok    overlapping pair with different traces is not
+contour
+  ok    the contour encloses 80% of the footprint energy (80% rule)
+  ok    empty footprint -> no contour, no exception
+event image and whole-field measure
+  ok    cell 0: footprint match r 1.00, centre shift 0.2 px
+  ok    another cell's footprint does not match it (r -0.86)
+  ok    a jump scores high (107, 107)
+  ok    a slow drift of the whole field does not: the running median removes it
+  ok    one of three events coincides with a whole-field change
+  ok    no events -> nan
+  ok    chance level = share of all possible onsets that would count (10 of 1500)
+  ok    nothing in the session folder was created or modified
+
+RESULT: ALL PASS

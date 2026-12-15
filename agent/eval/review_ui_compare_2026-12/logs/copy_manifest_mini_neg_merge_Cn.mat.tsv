@@ -1,0 +1,6 @@
+# source: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\sessions\mini_pnb106_a\Cn.mat
+# copy:   C:\acorn_scratch\compare_pnb106\mini\runs\mini_neg_merge\mini_pnb106_a\Cn.mat
+# made: 2026-12-14 18:40:31  copy 0.0 s  total 0.0 s
+# files: 1  bytes(source): 275491  differing: 0
+path	size_source	size_copy	sha256_source	sha256_copy	result
+Cn.mat	275491	275491	7A7A8E259326AF8A5C08DC0CC93C2F1E562CFCCD35843A856F0C24C1D0EC78A8	7A7A8E259326AF8A5C08DC0CC93C2F1E562CFCCD35843A856F0C24C1D0EC78A8	OK

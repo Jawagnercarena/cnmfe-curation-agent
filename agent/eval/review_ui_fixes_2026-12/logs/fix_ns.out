@@ -1,0 +1,27 @@
+launched: launcher pid 68052 log engine_20261213_143244.log
+  [scripted] 0001 pass: footprint: K 34, delete ids [9, 32], motion ids [32], split ids [4, 4, 29], trim ids [2, 5]
+  [scripted] 0002 ask: intermediate_update: Yes
+  [scripted] 0003 ask: pre_video_merge: Skip
+  [scripted] 0004 pass: video: K 33, delete ids [1], motion ids []
+  [scripted] 0005 ask: another_video_pass: No, continue
+  [scripted] 0006 ask: manual_merge: Yes
+  [scripted] 0007 merge: groups [[17, 3]]
+  [scripted] 0008 ask: final_check: Save now
+  [scripted] 0009 done: n_final 31
+done request seen: True; launcher exit code: 0; 67 s
+questions answered: 5 of 5 | passes: 2 of 2 | merges: 1
+MATLAB processes left over from this run: []
+log C:\Users\julia\AppData\Local\Temp\claude\s\470017950079\scratchpad\fx\runs\fix_ns\mini_ns\.review_ui\engine_20261213_143244.log : 107 lines; [rng] 0, [delete] 20, [order] 1
+---- log tail ----
+  Labels: 20 kept, 14 deleted (from 34 review candidates)
+  Motion deletes: 1 tagged, 1 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/Users/julia/AppData/Local/Temp/claude/s/470017950079/scratchpad/fx/runs/fix_ns/mini_ns ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 31 final neurons saved to C:/Users/julia/AppData/Local/Temp/claude/s/470017950079/scratchpad/fx/runs/fix_ns/mini_ns ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.

@@ -1,0 +1,34 @@
+% TEST DOUBLE (scratch copy only, never in the repo): stands in for the merge
+% FIGURE of cnmfe_manual_merge.m.  It does what the figure's buttons do, without
+% the clicks:
+%   - the set-up statements of cnmfe_manual_merge.m that the callbacks rely on
+%   - for every scripted group, the REAL cnmfe_manual_merge_merge_neurons.m
+%     (what the 'merge' button runs), with IDs as 'add neurons' leaves them
+%   - the FINISH button's own callback string
+% Groups come from the spec file named by ACORN_TEST_SPEC: merges_m(n).groups(g).pos
+% lists the columns of group g of the n-th merge step, the survivor first.
+neuron_bk = neuron.copy();
+ctr = neuron.estCenter();
+K = size(neuron.A,2);
+ind_del = false(K, 1);
+IDs = [];
+global ACORN_TEST_MERGE_NO %#ok<GVMIS>
+if isempty(ACORN_TEST_MERGE_NO); ACORN_TEST_MERGE_NO = 0; end
+ACORN_TEST_MERGE_NO = ACORN_TEST_MERGE_NO + 1;
+acorn_spec = jsondecode(fileread(getenv('ACORN_TEST_SPEC')));
+acorn_groups = [];
+if isfield(acorn_spec, 'merges_m') && numel(acorn_spec.merges_m) >= ACORN_TEST_MERGE_NO
+    acorn_groups = acorn_spec.merges_m(ACORN_TEST_MERGE_NO).groups;
+end
+fig_merge = figure('visible', 'off');
+ax_selected = axes('position', [0.41, 0.6, 0.15, 0.35]);
+ax_merged = axes('position', [0.41, 0.05, 0.15, 0.35]);
+ax_merged_trace = axes('position', [0.6, 0.05, 0.35, 0.4]);
+fprintf('[double] merge step %d: %d group(s)\n', ACORN_TEST_MERGE_NO, numel(acorn_groups));
+for acorn_g = 1:numel(acorn_groups)
+    IDs = acorn_groups(acorn_g).pos(:);
+    fprintf('[double]   group %d: columns %s\n', acorn_g, mat2str(IDs'));
+    cnmfe_manual_merge_merge_neurons;
+end
+figure(fig_merge);
+neuron.delete(ind_del); close(gcf);

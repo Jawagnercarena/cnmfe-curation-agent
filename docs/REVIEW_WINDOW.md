@@ -1,0 +1,202 @@
+# The Python review window: where it stands (2026-12-15)
+
+Read this first when you pick up work on the review window. It replaces
+reading the four briefs and the four reports of December 2026; those are
+records now (listed at the end). Every path, hash and number below was checked
+on 2026-12-15; re-check before you rely on one. The running log of decisions is
+the memory file `project_review_ui_2026-12-09.md`.
+
+## What it is
+
+Julian reviews CNMF-E candidates with `CNMFe_final_save.m`: keep / delete /
+motion for each candidate, split, trim, merge, with MATLAB's own viewers. The
+review window is a second front end for that same script. A Python window
+(Tk + matplotlib) is the screen and the keyboard; MATLAB still computes
+everything.
+
+The window starts an EDITED COPY of the script under `matlab -batch`. At each
+prompt, viewer or merge figure the script writes its neuron set and a request
+into `<session>/.review_ui/`, waits for the window's reply file, applies it
+with the statements the MATLAB viewers use, and carries on. The step sequence,
+the updates, the checkpoints, the label rule and the save are the script's.
+
+Three things are not done on purpose:
+
+- The live `CNMFe_final_save.m` is NOT edited. The edit exists as a diff, and
+  the window runs from an engine copy in scratch (below). Applying it to the
+  live file waits for Julian's go-ahead.
+- Remote reviewers keep the MATLAB tool. Their path must behave exactly as
+  before.
+- Nothing of this is pushed or merged. It was committed on 2026-12-15 on
+  branch `review-window-2026-12-15`, which starts from commit 5519583 of
+  `valence-pnb99-mincorr060-2026-12-08` (one commit ahead of main).
+
+## How to start it
+
+Python is `PYTHON_EXE` in `agent/local_config.py`, written `<PYTHON_EXE>`.
+
+| Command | What it does |
+|---|---|
+| `<PYTHON_EXE> agent/review_gui.py view <session>` | Read-only viewer on a pending session. No MATLAB, nothing written into the session folder. |
+| `... review <session> --fake` | The review window against a Python stand-in for MATLAB. Nothing is computed or saved. For trying the screen, never for judging traces. |
+| `... review <session folder> --engine-root <engine copy> --area vCA1` | The real review, MATLAB as the engine. Writes the same outputs into the session folder as a MATLAB review. |
+| `... status <session>` / `... stop <session>` | What is known about the session's engine / ask it to stop (it keeps its checkpoint). |
+
+`<session>` is a folder, or a bare name that is looked up under the data root:
+a bare name opens the REAL session. So far every real review ran on a scratch
+copy, given as a full path. `--area` is needed for a folder outside the data
+root. Do not pass `--pool` at full size (it makes the background step run
+serially). The launcher's docstring lists every option.
+
+**The engine copy.** A folder holding `ca_source_extraction`, `cnmfe_scripts`,
+`cvx`, `deconvolveCa` (copied from the repo), `review_engine/AcornReviewUI.m`,
+and the edited script, which
+`review_engine/dev_tools/make_edited_script.py <repo> <out_root> <diff_path>`
+builds from the live script without touching it. With the live script at
+SHA-256 `DB2039FD8BC2816E...` the edited script is `2A028EF6DBEE59E7...`, and the
+diff it writes must equal `review_engine/CNMFe_final_save_review_ui.diff`
+(`D920CB934236C898...`).
+
+The engine class changed on 2026-12-15 (`8DD1A4D002B095E3...`). The engine
+copies that exist in scratch were built before that and show no notice about
+changed footprints: build a new copy for the next review.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Launcher | [agent/review_gui.py](../agent/review_gui.py) |
+| Window code | [agent/review_ui/](../agent/review_ui/): `app.py` (viewer), `review_app.py` (the review), `panels.py`, `merge_panels.py`, `model.py`, `stats.py`, `protocol.py` (the files both sides exchange), `engine.py`, `fake_engine.py`, `scripted.py` |
+| MATLAB side | [review_engine/AcornReviewUI.m](../review_engine/AcornReviewUI.m) and the script edit as [a diff](../review_engine/CNMFe_final_save_review_ui.diff) |
+| Tests | `agent/test_review_ui_{orient,stats,panels,protocol,window,reference,winlog}.py`; on 2026-12-15: 18 / 53 / 97 / 87 / 140 / 48 / 24 checks, all `RESULT: ALL PASS` |
+| Tools for MATLAB checks | [review_engine/dev_tools/](../review_engine/dev_tools/) (mini session builder, test doubles as `.m.txt`, compare scripts); the comparison's newer doubles and replay tools are in `agent/eval/review_ui_compare_2026-12/tools/` |
+| Kept-cell ranges in the statistics panel | `agent/review_stats_reference.py`, result `agent/review_ui/reference/vCA1.json` (vCA1 only) |
+| Approved plan (2026-12-09) | `C:\Users\julia\.claude\plans\i-want-to-update-lexical-allen-of-3b8a7503-3a10-4bb8-8681-9aed8eb917bf.md` |
+
+## What has been checked
+
+| Step | Date | Result | Record |
+|---|---|---|---|
+| Small crops, real MATLAB | 12-10, 12-11 | Original script with its viewers and the window path give identical outputs, with deletes, splits, trims and merges | memory log |
+| Red team | 12-13 | Three blocking faults in the window; nine other findings | `agent/eval/review_ui_redteam_2026-12/redteam_report.md` |
+| Fixes | 12-13 | The three faults and an engine-side guard; all checks pass | `agent/eval/review_ui_fixes_2026-12/fix_report.md` |
+| Real pass | 12-14 | Julian reviewed `AVG5x-TSeries-091526-pnb106-235um-4z-000` at full size on a scratch copy and saved it: 87 min, no error, 104 candidates -> 18 saved | `agent/eval/review_ui_realpass_2026-12/realpass_report.md` |
+| Full-size comparison | 12-14 | His decisions replayed through the window path and twice through the original script and viewers: all three pairs identical, labels included | `agent/eval/review_ui_compare_2026-12/compare_report.md` |
+| Four small changes | 12-15 | Tests above; on a small crop with real MATLAB the outputs equal the reference run | memory log (the logs were in a session scratch folder and may be gone) |
+
+Measured at full size (one session, 512 x 512, 15,506 frames):
+
+| | Window path | Original script and viewers |
+|---|---|---|
+| Highest memory of the MATLAB process tree | 115.6 GB, during the load | 152.1 GB, at the save |
+| Held while the reviewer works in pass 1 | 66 GB | 96.5 GB |
+| Launch to the first pass | about 2.5 min | about 2.2 min |
+
+Not checked: a person at the window as changed on 2026-12-15; a trim at full
+size; a second session; BLA and DG_AL; another MATLAB release than R2023b.
+
+## What a reviewer has to know
+
+**A delete does not remove the signal.** An update re-fits every footprint to
+the movie, and it can move a kept cell onto the signal of a neighbour that was
+deleted. In the real pass the saved neuron #137 was, to 0.99 in footprint and
+1.00 in trace, the cell Julian had deleted as #122; the cell he kept as #137
+was not in the result. The MATLAB path does exactly the same and gives no sign
+of it. The cause is the update code both front ends share, not the window.
+
+Since 2026-12-15 the window says so: when a pass or a merge step opens it
+lists every footprint an update changed strongly (similarity to the footprint
+last gone through, below 0.60) and names the deleted cell it now looks like.
+
+Two gaps remain, both open steps below:
+
+- The script always runs an update after the last pass. What "Save now"
+  writes was never on screen unless the reviewer answers "Yes" to "Video
+  Check", whose default is "Skip".
+- `labels.mat` is still made by footprint matching, the script's own rule. In
+  the real pass 8 of 17 keep labels sat on another candidate than the saved
+  neuron's number, and one deleted candidate was labelled keep. The result of
+  that pass stays in scratch and is not to be ingested.
+
+## Open steps, in the order proposed to Julian on 2026-12-15
+
+1. Commit the work on its own branch. DONE 2026-12-15: branch
+   `review-window-2026-12-15`, local only. Pushing it is a separate ask.
+2. A final look before "Save now": show the set that will be saved, with the
+   changed cells flagged. Needs a small change to the script edit, the engine
+   class and the window, and a MATLAB check on a small crop. Julian asked for
+   it in substance ("I feel like that shouldn't be the case"); the design is
+   not yet approved.
+3. A second real pass by Julian with the window as it is now, on a new engine
+   copy: the notice, `n` through every event and the merge clicks in real use,
+   plus what the first pass did not exercise (a trim; a split around
+   everything a trim keeps must be refused; a number key must not answer
+   "Final Check").
+4. Go live: apply the script edit to the live `CNMFe_final_save.m`. Julian's
+   go-ahead, and only while no MATLAB review runs from this checkout.
+5. The label rule for sessions reviewed in the window. Julian decides; nothing
+   reviewed in the window is ingested before that.
+
+Not built, none urgent: the classifier score reveal (`c`), before / after an
+update (`w`), delete all from here (`D`), a decisions log, a label preview,
+re-attaching a window to a running engine after a crash.
+
+Known and not fixed:
+
+- When the closing message fails to show and the person clicks "Stop MATLAB",
+  the window is left with no card although the review is saved.
+- Red-team findings 4 (wrong numbers when a review started in MATLAB is
+  resumed in the window), 9 (the quit card's wording during the save), 11 (a
+  review that deletes every neuron cannot be saved; both front ends) and 12
+  (small things). Finding 10 (a trace baseline that looked strange in `--fake`)
+  got no new observation in the real pass.
+
+Separate tasks, not part of the window: the original script's 152 GB at its
+save and the movie copy it keeps through the review (the remote reviewers'
+path); the zero row in `C_df.txt`; a lookup of the same cell in earlier
+sessions.
+
+## Rules that have bitten
+
+- Never test on a session with a review in progress, and run full size only on
+  a scratch copy outside `D:\Julian_CNMFe`, given as a full path.
+- One full-size MATLAB at a time. Check free memory first; a watcher may
+  start a headless run meanwhile (about 75 GB by the machine note in memory,
+  not measured for this page).
+- A MATLAB test double never lives in the repo as `.m` (it would shadow
+  `input`, `questdlg`, `imfreehand`); keep it as `.m.txt` and write the `.m`
+  into scratch. The legacy checkout `C:\code\CNMF_E_legacy_Biane` is second on
+  the MATLAB path for several names: check with `which -all`.
+- Both MATLAB viewers catch every error inside their loop and go on. A double
+  that wants to stop a run has to end MATLAB, not raise an error.
+- Bit-for-bit identity between the two front ends held for the one review
+  compared. It is not guaranteed: the real merge figure draws random numbers
+  that the window path does not (red-team finding 7).
+- Three MATLAB processes started in the same second by `Code.exe` are the
+  VS Code MATLAB extension, not a review.
+- `--fake` computes nothing. Nothing seen in it after an edit says anything
+  about traces, updates or labels.
+
+## Records
+
+Finished briefs, in [archive/](archive/), each with a banner:
+`HANDOFF_2026-12-13_REVIEW_UI_REDTEAM.md`,
+`HANDOFF_2026-12-13_REVIEW_UI_FIXES.md`,
+`HANDOFF_2026-12-14_REVIEW_UI_REAL_PASS.md`,
+`HANDOFF_2026-12-14_REVIEW_UI_FULLSIZE_COMPARISON.md`. The reports and tools
+written before 2026-12-15 name them by their old place, `docs/`.
+
+Reports, each with its logs and tools: the four folders
+`agent/eval/review_ui_{redteam,fixes,realpass,compare}_2026-12/`.
+
+Scratch on `C:`, kept on 2026-12-15, Julian decides what goes:
+
+- `C:\acorn_scratch\realpass_pnb106\` (7.2 GB): the session copy of the real
+  pass with its saved result and the full record of Julian's decisions
+  (`.review_ui\`), and the engine copy it ran on (old engine class).
+- `C:\acorn_scratch\compare_pnb106\` (22 GB): the comparison's three run
+  copies, its engine copy of the original script, doubles and snapshots.
+
+The small-crop rigs of the earlier sessions are in temp folders and may be
+gone; `agent/eval/review_ui_redteam_2026-12/redteam_report.md` section 5 says
+how to rebuild one.

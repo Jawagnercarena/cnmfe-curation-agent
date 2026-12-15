@@ -1,0 +1,20 @@
+launched: launcher pid 61412 log engine_20261213_124038.log
+  [scripted] 0001 ask: resume: Resume
+  [scripted] 0002 ask: pre_video_merge: Skip
+  [scripted] 0003 pass: video: K 32, delete ids [], motion ids []
+  [scripted] 0004 ask: another_video_pass: No, continue
+  [scripted] 0005 ask: manual_merge: Skip
+  [scripted] 0006 ask: final_check: Save now
+  [scripted] 0007 done: n_final 29
+done request seen: True; launcher exit code: 0; 59 s
+questions answered: 5 of 5 | passes: 1 of 1 | merges: 0
+MATLAB processes left over from this run: []
+log C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r4_resume\mini_pnb106_a\.review_ui\engine_20261213_124038.log : 80 lines; [rng] 5, [delete] 10, [order] 0
+---- log tail ----
+  Labels: 21 kept, 14 deleted (from 35 review candidates)
+  Motion deletes: 1 tagged, 1 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/Users/julia/AppData/Local/Temp/claude/s/011395758387/scratchpad/rt/runs/r4_resume/mini_pnb106_a ---
+The folder has been crea

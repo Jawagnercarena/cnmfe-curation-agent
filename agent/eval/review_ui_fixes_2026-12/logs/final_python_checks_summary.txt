@@ -1,0 +1,10 @@
+test_review_ui_orient.py: exit 0 | 18 ok, 0 FAIL | RESULT: ALL PASS
+test_review_ui_stats.py: exit 0 | 46 ok, 0 FAIL | RESULT: ALL PASS
+test_review_ui_panels.py: exit 0 | 97 ok, 0 FAIL | RESULT: ALL PASS
+test_review_ui_protocol.py: exit 0 | 79 ok, 0 FAIL | RESULT: ALL PASS
+test_review_ui_window.py: exit 0 | 127 ok, 0 FAIL | RESULT: ALL PASS
+test_review_ui_reference.py: exit 0 | 48 ok, 0 FAIL | RESULT: ALL PASS
+test_review_ui_winlog.py: exit 0 | 24 ok, 0 FAIL | RESULT: ALL PASS
+py_digit_answers_card.py exit 0
+py_lost_request.py exit 0
+mutants.py exit 0

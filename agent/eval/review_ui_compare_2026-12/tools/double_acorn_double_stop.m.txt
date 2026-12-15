@@ -1,0 +1,11 @@
+function acorn_double_stop(msg)
+% Part of the TEST DOUBLES (scratch only, never in the repo as .m).
+% Ends the run at once with a clear message and exit code 2.  An error() is
+% not enough: viewNeurons and viewNeuronsVideo catch every error raised inside
+% their review loop, print "review interrupted" and go on with a partial pass,
+% and from then on the recorded positions would mean other neurons.
+fprintf('\n[double] FATAL: %s\n', msg);
+fprintf('[double] FATAL: the replay parted from the record; MATLAB is ended here with exit code 2.\n');
+exit(2);
+while true; pause(1); end
+end

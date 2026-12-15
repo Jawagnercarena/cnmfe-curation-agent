@@ -1,0 +1,34 @@
+sampler file: c:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\review_ui_realpass_2026-12\logs\sampler_20261214_145617_through_review.csv
+rows 587: 2026-12-14 14:56:17 .. 2026-12-14 16:34:45
+interval between rows: median 10.1 s, longest 10.2 s, rows more than 15 s apart: 0
+rows with the engine alive: 521 (2026-12-14 14:58:28 .. 2026-12-14 16:25:51); with the window alive: 521 (2026-12-14 14:58:28 .. 2026-12-14 16:25:51)
+
+== whole run
+peak engine tree working set: 109.128 at 2026-12-14 14:58:48
+peak engine tree private bytes: 115.594 at 2026-12-14 14:58:48
+peak processes in the engine tree: 26 at 2026-12-14 16:25:40
+peak threads in the engine tree: 3748 at 2026-12-14 16:10:13
+peak engine tree cores busy (CPU s per s): 44.88 at 2026-12-14 15:00:29
+peak window working set: 4.384 GB at 2026-12-14 16:07:31
+peak window private bytes: 0.582 GB at 2026-12-14 16:07:31
+lowest free physical memory: 94.09 GB at 2026-12-14 14:58:48
+highest commit charge: 185.44 GB at 2026-12-14 14:58:48 (limit 431.22 GB)
+engine tree CPU seconds, last row with the engine alive: 5386.1
+window CPU seconds, last row with the window alive: 816.4
+
+== per phase (peaks; free memory is the lowest value)
+from      to        phase                                   rows  tree_ws  tree_priv  free_min  cores_max  procs_max  win_ws
+14:56:17  14:58:18  before the launch                         13     0.00       0.00    207.65        nan          0    0.00
+14:58:22  15:00:39  launch, load, background                  14   109.13     115.59     94.09      44.88          2    4.08
+15:00:48  16:09:32  pass 1 footprint (reviewer)              410    64.89      65.94    138.20       6.73          2    4.38
+16:09:34  16:10:23  intermediate update                        5    89.46      91.71    118.10      16.50         26    4.38
+16:10:25  16:11:43  merge step 4 (reviewer)                    8    89.19      91.43    118.47       1.85         26    4.29
+16:11:50  16:12:04  post-merge update                          2    89.26      91.51    118.42      14.40         26    4.28
+16:12:07  16:22:39  video pass 5 (reviewer)                   63    89.17      91.40    118.48       4.67         26    4.26
+16:22:44  16:23:39  merge step 8 (reviewer)                    6    54.52      91.45    144.72       0.20         26    4.24
+16:23:40  16:23:50  final update                               1    54.49      91.43    146.36      13.44         26    4.22
+16:23:54  16:24:50  final check, delete pass 10                6    54.45      91.39    146.17       6.21         26    4.23
+16:24:59  16:25:10  update after the delete                    2    54.54      91.47    146.17      14.61         26    4.22
+16:25:19  16:25:30  labels and save                            2    85.48      91.66    118.87      12.24         26    4.23
+16:25:38  16:25:51  MATLAB shutting down                       2    25.39      30.18    187.44       2.21         26    4.22
+16:25:53  16:34:45  after the engine                          53     0.00       0.00    212.58        nan          0    0.00

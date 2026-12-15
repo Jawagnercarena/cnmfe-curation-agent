@@ -1,0 +1,24 @@
+﻿pixel order
+  ok    images_to_fcols gives (pixels, N)
+  ok    column-major: MATLAB index 2 is (row 2, col 1), index d1+1 is (row 1, col 2)
+  ok    fcols_to_images(images_to_fcols(x)) == x on a non-square frame
+  ok    mask -> 1-based column-major indices [2, 6, 35]
+  ok    index -> mask round trip
+  ok    index 0 is refused (MATLAB indices start at 1)
+movie readers, non-square frame
+  ok    tif opened as (T, d1, d2)
+  ok    tif frames equal the truth
+  ok    a range past the end is clipped
+  ok    movie .mat (MATLAB layout) opened as (T, d1, d2)
+  ok    movie .mat frames equal the truth (h5py frame transposed once, in orient)
+event image sits on the footprint
+  ok    cell 0: event image vs footprint r = 1.00
+  ok    cell 1: event image vs footprint r = 1.00
+  ok    cell 2: event image vs footprint r = 0.99
+  ok    non-square session passes: non-square frame; median r 1.00 over 3 cells
+the guard on a square frame
+  ok    correct square movie -> ok=True (median r 0.99 on the footprint vs -0.33 on its transpose, 4 cells)
+  ok    transposed square movie -> ok=False (median r -0.33 on the footprint vs 0.99 on its transpose, 4 cells)
+  ok    fewer than 3 cells: not determined, never a silent pass
+
+RESULT: ALL PASS

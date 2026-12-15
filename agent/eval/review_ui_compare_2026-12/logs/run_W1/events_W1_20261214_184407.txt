@@ -1,0 +1,54 @@
+2026-12-14 18:44:07  ROOT pid 69580 name matlab.exe created 18:44:07
+2026-12-14 18:44:09  NEW pid 106948 name MATLAB.exe parent 69580
+2026-12-14 18:44:09  NEW pid 45956 name MathWorksServiceHost.exe parent 106948
+2026-12-14 18:46:40  REQUEST 1 pass view=footprint n=104
+2026-12-14 18:46:40  REPLY 1 written (11792 bytes)
+2026-12-14 18:46:41  REQUEST 2 ask key=intermediate_update
+2026-12-14 18:46:41  REPLY 2 written (328 bytes)
+2026-12-14 18:46:55  NEW pid 4184 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 17412 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 24632 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 27052 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 31624 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 34984 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 44220 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 51896 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 53060 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 57072 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 65708 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 77468 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 79832 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 80892 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 86992 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 87668 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 88204 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 90268 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 95144 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 100632 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 101716 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 104884 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 109492 name MATLAB.exe parent 106948
+2026-12-14 18:46:55  NEW pid 110076 name MATLAB.exe parent 106948
+2026-12-14 18:47:28  REQUEST 3 ask key=pre_video_merge
+2026-12-14 18:47:28  REPLY 3 written (328 bytes)
+2026-12-14 18:47:29  REQUEST 4 merge n=45
+2026-12-14 18:47:29  REPLY 4 written (704 bytes)
+2026-12-14 18:47:47  REQUEST 5 pass view=video n=29
+2026-12-14 18:47:47  REPLY 5 written (3568 bytes)
+2026-12-14 18:47:47  REQUEST 6 ask key=another_video_pass
+2026-12-14 18:47:47  REPLY 6 written (344 bytes)
+2026-12-14 18:47:49  REQUEST 7 ask key=manual_merge
+2026-12-14 18:47:49  REPLY 7 written (328 bytes)
+2026-12-14 18:47:49  REQUEST 8 merge n=21
+2026-12-14 18:47:49  REPLY 8 written (528 bytes)
+2026-12-14 18:48:04  REQUEST 9 ask key=final_check
+2026-12-14 18:48:04  REPLY 9 written (344 bytes)
+2026-12-14 18:48:05  REQUEST 10 pass view=footprint n=19
+2026-12-14 18:48:05  REPLY 10 written (632 bytes)
+2026-12-14 18:48:17  REQUEST 11 ask key=video_after_delete
+2026-12-14 18:48:17  REPLY 11 written (328 bytes)
+2026-12-14 18:48:19  REQUEST 12 ask key=final_check
+2026-12-14 18:48:19  REPLY 12 written (336 bytes)
+2026-12-14 18:48:31  REQUEST 13 done n_final=18
+2026-12-14 18:48:42  EXIT launcher pid 69580 exit code 0
+2026-12-14 18:48:42  PROCESSES of the tree, as seen: pid 69580 matlab.exe first 18:44:07 last 18:48:41; pid 106948 MATLAB.exe first 18:44:09 last 18:48:41; pid 45956 MathWorksServiceHost.exe first 18:44:09 last 18:48:41; pid 4184 MATLAB.exe first 18:46:55 last 18:48:37; pid 17412 MATLAB.exe first 18:46:55 last 18:48:37; pid 24632 MATLAB.exe first 18:46:55 last 18:48:37; pid 27052 MATLAB.exe first 18:46:55 last 18:48:37; pid 31624 MATLAB.exe first 18:46:55 last 18:48:37; pid 34984 MATLAB.exe first 18:46:55 last 18:48:37; pid 44220 MATLAB.exe first 18:46:55 last 18:48:37; pid 51896 MATLAB.exe first 18:46:55 last 18:48:37; pid 53060 MATLAB.exe first 18:46:55 last 18:48:37; pid 57072 MATLAB.exe first 18:46:55 last 18:48:37; pid 65708 MATLAB.exe first 18:46:55 last 18:48:37; pid 77468 MATLAB.exe first 18:46:55 last 18:48:37; pid 79832 MATLAB.exe first 18:46:55 last 18:48:37; pid 80892 MATLAB.exe first 18:46:55 last 18:48:37; pid 86992 MATLAB.exe first 18:46:55 last 18:48:37; pid 87668 MATLAB.exe first 18:46:55 last 18:48:37; pid 88204 MATLAB.exe first 18:46:55 last 18:48:37; pid 90268 MATLAB.exe first 18:46:55 last 18:48:37; pid 95144 MATLAB.exe first 18:46:55 last 18:48:37; pid 100632 MATLAB.exe first 18:46:55 last 18:48:37; pid 101716 MATLAB.exe first 18:46:55 last 18:48:37; pid 104884 MATLAB.exe first 18:46:55 last 18:48:37; pid 109492 MATLAB.exe first 18:46:55 last 18:48:37; pid 110076 MATLAB.exe first 18:46:55 last 18:48:37

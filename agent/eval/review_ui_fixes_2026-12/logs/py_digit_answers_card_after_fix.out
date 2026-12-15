@@ -1,0 +1,5 @@
+window mode after 'Manual Merge: Skip': 'waiting'; the last set is still shown (4 neurons), keys go to the viewer
+  typed '1' -> 'jump to candidate: 1  (Enter to go, Esc to cancel)'
+  card up: 'Final Check' with buttons ['Delete neurons', 'Merge neurons', 'Save now']
+  typed '3' 0.7 s after the card appeared -> the engine got: []; engine result: None
+  (with MATLAB as the engine, 'Save now' writes labels.mat and every output and clears the checkpoint)

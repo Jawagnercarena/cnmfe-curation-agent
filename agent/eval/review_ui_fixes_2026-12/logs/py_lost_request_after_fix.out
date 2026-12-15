@@ -1,0 +1,7 @@
+after every neuron was deleted and both questions were answered 'Skip':
+  the engine's pending request: ask 5 with n = None
+  window mode: 'ask'; banner: 'REVIEW - MATLAB asks a question'; a card is up: True
+  WINDOW ERROR lines in the text output: 0; the last: None
+  the window has marked request 5 as seen: it will not look at it again
+  stand-in engine still waiting for the reply: True
+  5 s later: mode 'ask', engine waiting True, reply written: False

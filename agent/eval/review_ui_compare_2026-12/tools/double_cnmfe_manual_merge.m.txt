@@ -1,0 +1,84 @@
+% TEST DOUBLE (scratch copy only, never in the repo as .m): stands in for the
+% merge FIGURE of cnmfe_manual_merge.m when a recorded review is replayed.
+% It does what the figure and its buttons do, without the clicks:
+%   - the set-up statements of cnmfe_manual_merge.m, among them the two that
+%     the earlier double left out (lines 6-7 of the real script):
+%         Coor = neuron.get_contours();
+%         [img, col0, AA] = neuron.overlapA([], 0.1);
+%     overlapA draws random numbers (randi), so with them in this run consumes
+%     the random stream a person's session consumes
+%   - for every recorded group, the REAL cnmfe_manual_merge_merge_neurons.m
+%     (what the 'merge' button runs), with IDs as 'add neurons' leaves them
+%   - the FINISH button's own callback string
+% Groups come from the spec file named by ACORN_TEST_SPEC (record_to_spec.py):
+% merges_m(n).groups(g).pos lists the columns of group g of the n-th merge
+% step, the survivor first; merges_m(n).n is the set size the step must be
+% handed.  A merge step that is not in the spec, or a set of another size,
+% ends MATLAB (acorn_double_stop).
+% The set handed to the step is saved into the folder named by
+% ACORN_TEST_SNAPDIR before anything else runs, and the set the step leaves
+% after FINISH; saving changes nothing of the neuron object and draws no
+% random number.
+global ACORN_TEST_MERGE_NO %#ok<GVMIS>
+if isempty(ACORN_TEST_MERGE_NO); ACORN_TEST_MERGE_NO = 0; end
+ACORN_TEST_MERGE_NO = ACORN_TEST_MERGE_NO + 1;
+acorn_spec = jsondecode(fileread(getenv('ACORN_TEST_SPEC')));
+if ~isfield(acorn_spec, 'merges_m') || numel(acorn_spec.merges_m) < ACORN_TEST_MERGE_NO
+    acorn_double_stop(sprintf('merge step %d is not in the spec', ACORN_TEST_MERGE_NO));
+end
+acorn_step = acorn_spec.merges_m(ACORN_TEST_MERGE_NO);
+if size(neuron.A, 2) ~= acorn_step.n
+    acorn_double_stop(sprintf('merge step %d (request %d) was handed %d neurons, the record has %d', ...
+        ACORN_TEST_MERGE_NO, acorn_step.seq, size(neuron.A, 2), acorn_step.n));
+end
+acorn_snapdir = getenv('ACORN_TEST_SNAPDIR');
+acorn_file = '';
+if ~isempty(acorn_snapdir)
+    acorn_file = fullfile(acorn_snapdir, sprintf('merge_seq%04d.mat', acorn_step.seq));
+    if exist(acorn_file, 'file'); acorn_double_stop(sprintf('snapshot %s exists already', acorn_file)); end
+    acorn_snap = struct('A', sparse(double(neuron.A)), 'C', full(double(neuron.C)), ...
+        'C_raw', full(double(neuron.C_raw)), 'S', full(double(neuron.S)), ...
+        'd1', neuron.options.d1, 'd2', neuron.options.d2, 'K', size(neuron.A, 2), ...
+        'seq', acorn_step.seq);
+    save(acorn_file, '-struct', 'acorn_snap', '-v7');
+    clear acorn_snap;
+end
+fprintf('[double] merge step %d (request %d): handed %d neurons as recorded; %d group(s); snapshot %s\n', ...
+    ACORN_TEST_MERGE_NO, acorn_step.seq, size(neuron.A, 2), numel(acorn_step.groups), acorn_file);
+
+neuron_bk = neuron.copy();
+ctr = neuron.estCenter();
+K = size(neuron.A,2);
+ind_del = false(K, 1);
+Coor = neuron.get_contours();
+[img, col0, AA] = neuron.overlapA([], 0.1);
+fprintf('[double] real set-up statements run: overlapA drew %d random colours\n', numel(col0));
+IDs = [];
+fig_merge = figure('visible', 'off');
+ax_selected = axes('position', [0.41, 0.6, 0.15, 0.35]);
+ax_merged = axes('position', [0.41, 0.05, 0.15, 0.35]);
+ax_merged_trace = axes('position', [0.6, 0.05, 0.35, 0.4]);
+for acorn_g = 1:numel(acorn_step.groups)
+    IDs = acorn_step.groups(acorn_g).pos(:);
+    if numel(IDs) < 2 || any(IDs < 1) || any(IDs > K) || numel(unique(IDs)) ~= numel(IDs) || any(ind_del(IDs))
+        acorn_double_stop(sprintf('merge step %d, group %d does not fit the set (columns %s)', ...
+            ACORN_TEST_MERGE_NO, acorn_g, mat2str(IDs')));
+    end
+    fprintf('[double]   group %d: columns %s\n', acorn_g, mat2str(IDs'));
+    cnmfe_manual_merge_merge_neurons;
+end
+figure(fig_merge);
+neuron.delete(ind_del); close(gcf);
+if ~isempty(acorn_snapdir)
+    acorn_file = fullfile(acorn_snapdir, sprintf('merge_seq%04d_after.mat', acorn_step.seq));
+    if exist(acorn_file, 'file'); acorn_double_stop(sprintf('snapshot %s exists already', acorn_file)); end
+    acorn_snap = struct('A', sparse(double(neuron.A)), 'C', full(double(neuron.C)), ...
+        'C_raw', full(double(neuron.C_raw)), 'S', full(double(neuron.S)), ...
+        'd1', neuron.options.d1, 'd2', neuron.options.d2, 'K', size(neuron.A, 2), ...
+        'seq', acorn_step.seq);
+    save(acorn_file, '-struct', 'acorn_snap', '-v7');
+    clear acorn_snap;
+end
+fprintf('[double] merge step %d done: %d neuron(s) merged away, %d left\n', ...
+    ACORN_TEST_MERGE_NO, sum(ind_del), size(neuron.A, 2));
+clear acorn_spec acorn_step acorn_snapdir acorn_file acorn_g;

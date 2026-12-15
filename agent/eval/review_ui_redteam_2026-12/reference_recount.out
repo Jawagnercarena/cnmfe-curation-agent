@@ -1,0 +1,4 @@
+43 sessions recounted from labels.mat: 7174 review candidates, 1611 keep, 5563 label 0 (118 of them motion-tagged)
+vCA1.json says: n_candidates 7174; groups keep/delete/motion/duplicate = [1611, 4742, 118, 703]
+sessions whose counts do not agree with the json: none
+session names that exist under two task folders of vCA1: 8 [('AVG5x-TSeries-082626-pnb104-404um-3z-000', ['.sweep', '6odorDualDiffRew']), ('AVG5x-TSeries-082626-pnb109-398um-26z-000', ['.sweep', '6odorDualDiffRew']), ('AVG5x-TSeries-082726-pnb102-497um-3z-000', ['.sweep', '6odorDualDiffRew'])]

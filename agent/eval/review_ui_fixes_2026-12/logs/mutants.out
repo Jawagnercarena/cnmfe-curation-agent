@@ -1,0 +1,34 @@
+
+== mutant 1a_split_judged_without_trim: test_review_ui_window.py -> exit 1; no RESULT line; 99 ok, 2 FAIL
+   FAIL  trim, then a split whose outline holds everything the trim keeps: REFUSED -- nothing is added to the edits or to the journal, Enter has nothing to accept
+   FAIL  the message says why and what to do: split #1: the 117 px inside the outline (71% of the footprint's weight) would become a NEW neuron with the same trace (dashed outline); #1 keeps the rest. Enter accepts, Esc cancels, or d
+
+== mutant 1b_end_of_pass_does_not_look: test_review_ui_window.py -> exit 1; no RESULT line; 93 ok, 3 FAIL
+   FAIL  e does not offer 'End the pass' while that cell is kept: the card names it (#1)
+   FAIL  'End the pass' cannot be chosen and nothing goes to the engine
+   FAIL  marking the emptied cell delete unblocks the end of the pass
+
+== mutant 2_fake_engine_keeps_empty_column: test_review_ui_protocol.py -> exit 1; RESULT: 3 FAILURE(S); 76 ok, 3 FAIL
+   FAIL  the engine removed the emptied cell (id 1) after pass 1 and, after pass 2, the new neuron of a split around nothing (id 7), and says so: []
+   FAIL  the set sent with the next pass holds no empty footprint: id 1 is gone, the part split off it (id 6) is there ([1, 6, 4, 2, 5, 3])
+   FAIL  at the end: every other candidate and the split-off part are kept ([1, 2, 3, 4, 5, 6, 7]); the emptied candidate is not
+
+== mutant 3_no_mouse_only_cards: test_review_ui_window.py -> exit 1; no RESULT line; 113 ok, 4 FAIL
+   FAIL  the Final Check card has no numbers on its buttons, and the typed digit is dropped
+   FAIL  a digit on the Final Check card answers nothing at any card age (new, just past the guard, an hour old); one line says it is answered with the mouse
+   FAIL  a click answers it
+   FAIL  the review ends; the engine had no empty footprint to remove
+
+== mutant 3_digits_not_cleared: test_review_ui_window.py -> exit 1; no RESULT line; 111 ok, 2 FAIL
+   FAIL  a jump number being typed is gone once a card appears, and the text output says so
+   FAIL  (set-up) the Final Check card arrives while a candidate number is being typed
+
+== mutant 4_seen_before_the_handler: test_review_ui_window.py -> exit 1; no RESULT line; 85 ok, 2 FAIL
+   FAIL  a handler that raises puts a card up instead of a window that waits for ever
+   FAIL  the request is not marked as seen, nothing was sent to the engine, the error is in the text output
+
+== mutant 4_zero_neuron_pass_not_answered: test_review_ui_window.py -> exit 1; RESULT: 4 FAILURE(S); 123 ok, 4 FAIL
+   FAIL  a pass with zero neurons (request 3) is answered at once with an empty reply; the engine's next question comes up
+   FAIL  the text output says so, and there is no window error
+   FAIL  a merge step with zero neurons (request 3) is answered at once with no group
+   FAIL  a question that fails to show gets the same card; it is not marked as seen

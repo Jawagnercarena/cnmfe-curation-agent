@@ -1,0 +1,1 @@
+{"seq":3,"kind":"ask","key":"pre_video_merge","title":"Pre-Video Merge","text":"Do you want to run manual merge before video inspection?","default":"Skip","token":"527c89669be23009","buttons":["Yes","Skip"]}

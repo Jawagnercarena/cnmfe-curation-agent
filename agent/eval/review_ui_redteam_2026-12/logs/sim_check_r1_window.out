@@ -1,0 +1,4 @@
+request 0001 pass  K  35: sim min 1.000000, max 1.000000, values below 1-1e-9: 0
+request 0004 merge K  32: sim min 1.000000, max 1.000000, values below 1-1e-9: 0 | true cosine to the same id in the previous exported set: min 0.000, below 0.999: 31, below 0.60: 8
+request 0005 pass  K  30: sim min 1.000000, max 1.000000, values below 1-1e-9: 0 | true cosine to the same id in the previous exported set: min 0.000, below 0.999: 30, below 0.60: 4
+request 0009 pass  K  29: sim min 1.000000, max 1.000000, values below 1-1e-9: 0 | true cosine to the same id in the previous exported set: min 0.419, below 0.999: 26, below 0.60: 2

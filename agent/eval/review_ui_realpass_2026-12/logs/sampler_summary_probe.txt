@@ -1,0 +1,22 @@
+sampler file: c:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\review_ui_realpass_2026-12\logs\sampler_20261214_145617.csv
+rows 794: 2026-12-14 14:56:17 .. 2026-12-14 17:09:32
+interval between rows: median 10.1 s, longest 10.2 s, rows more than 15 s apart: 0
+rows with the engine alive: 523 (2026-12-14 14:58:28 .. 2026-12-14 17:06:41); with the window alive: 525 (2026-12-14 14:58:28 .. 2026-12-14 17:06:51)
+
+== whole run
+peak engine tree working set: 109.128 at 2026-12-14 14:58:48
+peak engine tree private bytes: 115.594 at 2026-12-14 14:58:48
+peak processes in the engine tree: 26 at 2026-12-14 16:25:40
+peak threads in the engine tree: 3748 at 2026-12-14 16:10:13
+peak engine tree cores busy (CPU s per s): 44.88 at 2026-12-14 15:00:29
+peak window working set: 4.384 GB at 2026-12-14 16:07:31
+peak window private bytes: 0.582 GB at 2026-12-14 16:07:31
+lowest free physical memory: 94.09 GB at 2026-12-14 14:58:48
+highest commit charge: 185.44 GB at 2026-12-14 14:58:48 (limit 431.22 GB)
+engine tree CPU seconds, last row with the engine alive: 13.5
+window CPU seconds, last row with the window alive: 14
+
+== per phase (peaks; free memory is the lowest value)
+from      to        phase                                   rows  tree_ws  tree_priv  free_min  cores_max  procs_max  win_ws
+17:06:00  17:06:51  probe: Existing review found               6     1.02       1.03    207.49       0.02          2    4.07
+17:07:00  17:09:32  after the probe                           16     0.00       0.00    212.25        nan          0    0.00

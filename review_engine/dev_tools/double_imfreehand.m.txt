@@ -1,0 +1,17 @@
+function h = imfreehand(varargin)
+% TEST DOUBLE (scratch only, never in the repo): the outline a reviewer would
+% draw by hand, as the rectangle the input double left in ACORN_TEST_NEXT_MASK
+% ([r0 r1 c0 c1], 1-based, inclusive).  Returns something with a createMask()
+% that gives the d1 x d2 logical mask, which is all the viewers use.
+global ACORN_TEST_NEXT_MASK
+box = ACORN_TEST_NEXT_MASK;
+if numel(box) ~= 4
+    error('TESTDOUBLE:unexpected', 'imfreehand called without a scripted outline');
+end
+ACORN_TEST_NEXT_MASK = [];
+d1 = evalin('caller', 'obj.options.d1');
+d2 = evalin('caller', 'obj.options.d2');
+mask = false(d1, d2);
+mask(box(1):box(2), box(3):box(4)) = true;
+h = struct('createMask', @() mask);
+end

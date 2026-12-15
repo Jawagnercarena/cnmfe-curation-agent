@@ -1,0 +1,124 @@
+{
+ "answers": [
+  [
+   "Intermediate Update",
+   "Skip"
+  ],
+  [
+   "Pre-Video Merge",
+   "Yes"
+  ],
+  [
+   "Video Review",
+   "No, continue"
+  ],
+  [
+   "Manual Merge",
+   "Skip"
+  ],
+  [
+   "Final Check",
+   "Merge neurons"
+  ],
+  [
+   "Video Check",
+   "Skip"
+  ],
+  [
+   "Final Check",
+   "Save now"
+  ]
+ ],
+ "passes": [
+  {
+   "del": [
+    3,
+    10
+   ],
+   "motion": [
+    6
+   ],
+   "split": [
+    [
+     2,
+     [
+      89,
+      102,
+      90,
+      95
+     ]
+    ],
+    [
+     2,
+     [
+      89,
+      102,
+      102,
+      107
+     ]
+    ],
+    [
+     6,
+     [
+      63,
+      86,
+      6,
+      51
+     ]
+    ],
+    [
+     7,
+     [
+      38,
+      73,
+      131,
+      148
+     ]
+    ]
+   ],
+   "trim": [
+    [
+     5,
+     [
+      106,
+      145,
+      108,
+      147
+     ]
+    ],
+    [
+     7,
+     [
+      47,
+      64,
+      131,
+      165
+     ]
+    ]
+   ]
+  },
+  {
+   "del": [
+    2
+   ],
+   "motion": [],
+   "split": [],
+   "trim": []
+  }
+ ],
+ "merges": [
+  [
+   [
+    1,
+    4
+   ]
+  ],
+  [
+   [
+    2,
+    3,
+    5
+   ]
+  ]
+ ]
+}

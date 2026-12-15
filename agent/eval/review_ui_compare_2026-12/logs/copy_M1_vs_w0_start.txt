@@ -1,0 +1,33 @@
+before: agent/eval/review_ui_realpass_2026-12/logs/copy_manifest_session.tsv  (181 files; columns ['path', 'size_source', 'size_copy', 'sha256_source', 'sha256_copy', 'result'])
+after:  agent/eval/review_ui_compare_2026-12/logs/copy_manifest_session_M1.tsv  (181 files; columns ['path', 'size_source', 'size_copy', 'sha256_source', 'sha256_copy', 'result'])
+unchanged 181, changed 0, gone 0, new 0
+
+== unchanged: 181 (159 under ['AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons'], not listed)
+  A.txt  84067839 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000.mat  3119906099 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000.tif  4067503002 bytes
+  C.txt  22618286 bytes
+  C_df.txt  23580550 bytes
+  C_raw.txt  19616891 bytes
+  Cn.mat  1954045 bytes
+  Cnn.txt  2068127 bytes
+  Coor.mat  164865 bytes
+  ROIs_candidates.jpg  112437 bytes
+  S.txt  5076320 bytes
+  Ybg_mean.mat  111316 bytes
+  Ybg_weights.mat  106803019 bytes
+  agent_run.log  14305 bytes
+  candidate_features.npz  49242 bytes
+  neuron.mat  61330676 bytes
+  pnr.mat  491174 bytes
+  review_neuron.mat  49817522 bytes
+  review_report.pdf  11881002 bytes
+  review_summary.txt  653 bytes
+  run_final_review.m  694 bytes
+  spatial_footprints.mat  2892392 bytes
+
+== changed: 0
+
+== gone: 0
+
+== new: 0

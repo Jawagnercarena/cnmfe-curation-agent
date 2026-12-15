@@ -1,0 +1,10 @@
+{
+ "answers": [["Intermediate Update", "Yes"], ["Pre-Video Merge", "Skip"],
+             ["Video Review", "Yes, go again"], ["Video Review", "No, continue"],
+             ["Manual Merge", "Skip"], ["Final Check", "Delete neurons"],
+             ["Video Check", "Yes"], ["Video Review", "No, continue"],
+             ["Final Check", "Save now"]],
+ "passes": [{"del": [3, 10], "motion": [6]}, {"del": [2], "motion": []},
+            {"del": [], "motion": [1]}, {"del": [4], "motion": []},
+            {"del": [], "motion": []}]
+}

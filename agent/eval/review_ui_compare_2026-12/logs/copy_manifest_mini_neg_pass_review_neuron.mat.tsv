@@ -1,0 +1,6 @@
+# source: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\sessions\mini_pnb106_a\review_neuron.mat
+# copy:   C:\acorn_scratch\compare_pnb106\mini\runs\mini_neg_pass\mini_pnb106_a\review_neuron.mat
+# made: 2026-12-14 18:40:32  copy 0.0 s  total 0.0 s
+# files: 1  bytes(source): 1952632  differing: 0
+path	size_source	size_copy	sha256_source	sha256_copy	result
+review_neuron.mat	1952632	1952632	E76C9392DAEC5F94719D0AE1A32A3FD76272E4D73B91D1DAF50150FB07A1A00A	E76C9392DAEC5F94719D0AE1A32A3FD76272E4D73B91D1DAF50150FB07A1A00A	OK

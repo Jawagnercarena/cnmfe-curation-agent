@@ -1,0 +1,57 @@
+function out = input(varargin)
+% TEST DOUBLE (scratch only, never in the repo): scripted answers for the review
+% viewers' input('', 's').  The spec file named by ACORN_TEST_SPEC lists, per
+% pass, the positions to delete and to motion-delete, and the outlines to split
+% or trim with ([position r0 r1 c0 c1], rows and columns 1-based, inclusive);
+% everything else is kept.  For a split or a trim it answers 's' / 't' and
+% leaves the outline for the imfreehand double; the neuron's own decision
+% (k / d / m) comes after its edits.
+persistent spec pass_no last_m queue
+global ACORN_TEST_NEXT_MASK
+if isempty(spec)
+    spec = jsondecode(fileread(getenv('ACORN_TEST_SPEC')));
+    pass_no = 0;
+    last_m = 0;
+    queue = {};
+end
+m = evalin('caller', 'm');
+new_pass = pass_no == 0 || m < last_m || (m == last_m && isempty(queue));
+if new_pass
+    pass_no = pass_no + 1;
+    fprintf('\n[double] viewer pass %d starts\n', pass_no);
+end
+if pass_no > numel(spec.passes)
+    error('TESTDOUBLE:unexpected', 'viewer pass %d is not in the spec', pass_no);
+end
+if new_pass || m ~= last_m
+    p = spec.passes(pass_no);
+    queue = {};
+    sp = zeros(0, 5);
+    tr = zeros(0, 5);
+    if isfield(p, 'split'); sp = reshape(p.split', 5, [])'; end
+    if isfield(p, 'trim'); tr = reshape(p.trim', 5, [])'; end
+    for i = 1:size(sp, 1)
+        if sp(i, 1) == m; queue{end+1} = {'s', sp(i, 2:5)}; end %#ok<AGROW>
+    end
+    for i = 1:size(tr, 1)
+        if tr(i, 1) == m; queue{end+1} = {'t', tr(i, 2:5)}; end %#ok<AGROW>
+    end
+    if ismember(m, p.motion)
+        queue{end+1} = {'m', []};
+    elseif ismember(m, p.del)
+        queue{end+1} = {'d', []};
+    else
+        queue{end+1} = {'k', []};
+    end
+end
+last_m = m;
+cmd = queue{1};
+queue(1) = [];
+out = cmd{1};
+if ~isempty(cmd{2})
+    ACORN_TEST_NEXT_MASK = cmd{2};
+    fprintf('%s  [double] neuron %d, outline rows %d-%d, columns %d-%d\n', out, m, cmd{2});
+else
+    fprintf('%s\n', out);
+end
+end

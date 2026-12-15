@@ -1,0 +1,5 @@
+request 0001 (pass): K 35 (replay 35); ids equal the true lineage: True
+request 0004 (merge step): K 32 (replay 32); ids equal the true lineage: True
+request 0005 (pass): K 30 (replay 30); ids equal the true lineage: True
+request 0009 (pass): K 29 (replay 29); ids equal the true lineage: True
+RESULT: 4 request(s) with a neuron set; 0 with at least one wrong id

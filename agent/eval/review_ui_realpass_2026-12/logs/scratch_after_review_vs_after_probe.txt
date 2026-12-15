@@ -1,0 +1,108 @@
+before: c:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\review_ui_realpass_2026-12\logs\scratch_session_manifest_after_review.tsv  (93 files; columns ['type', 'path', 'size', 'mtime_ns', 'mtime_local', 'sha256'])
+after:  c:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\eval\review_ui_realpass_2026-12\logs\scratch_session_manifest_after_probe.tsv  (97 files; columns ['type', 'path', 'size', 'mtime_ns', 'mtime_local', 'sha256'])
+unchanged 89, changed 4, gone 0, new 4
+
+== unchanged: 89
+  .review_ui\engine_20261214_145822.log  5712 bytes
+  .review_ui\ids_stage_1.mat  658 bytes
+  .review_ui\ids_stage_2.mat  901 bytes
+  .review_ui\ids_stage_3.mat  752 bytes
+  .review_ui\ids_stage_4.mat  561 bytes
+  .review_ui\ids_stage_5.mat  553 bytes
+  .review_ui\ids_stage_6.mat  652 bytes
+  .review_ui\ids_stage_7.mat  641 bytes
+  .review_ui\journal_0001.jsonl  15380 bytes
+  .review_ui\journal_0004.jsonl  682 bytes
+  .review_ui\journal_0005.jsonl  4045 bytes
+  .review_ui\journal_0008.jsonl  199 bytes
+  .review_ui\journal_0010.jsonl  76 bytes
+  .review_ui\rep_0001.mat  11792 bytes
+  .review_ui\rep_0002.mat  328 bytes
+  .review_ui\rep_0003.mat  328 bytes
+  .review_ui\rep_0004.mat  704 bytes
+  .review_ui\rep_0005.mat  3568 bytes
+  .review_ui\rep_0006.mat  344 bytes
+  .review_ui\rep_0007.mat  328 bytes
+  .review_ui\rep_0008.mat  528 bytes
+  .review_ui\rep_0009.mat  344 bytes
+  .review_ui\rep_0010.mat  632 bytes
+  .review_ui\rep_0011.mat  328 bytes
+  .review_ui\rep_0012.mat  336 bytes
+  .review_ui\req_0001.json  92 bytes
+  .review_ui\req_0002.json  287 bytes
+  .review_ui\req_0003.json  207 bytes
+  .review_ui\req_0004.json  73 bytes
+  .review_ui\req_0005.json  87 bytes
+  .review_ui\req_0006.json  226 bytes
+  .review_ui\req_0007.json  195 bytes
+  .review_ui\req_0008.json  73 bytes
+  .review_ui\req_0009.json  238 bytes
+  .review_ui\req_0010.json  92 bytes
+  .review_ui\req_0011.json  187 bytes
+  .review_ui\req_0012.json  239 bytes
+  .review_ui\req_0013.json  90 bytes
+  .review_ui\state_0001.mat  12908140 bytes
+  .review_ui\state_0004.mat  5719737 bytes
+  .review_ui\state_0005.mat  3663510 bytes
+  .review_ui\state_0008.mat  2681195 bytes
+  .review_ui\state_0010.mat  2388892 bytes
+  .review_ui\window_20261214_145826.log  52435 bytes
+  A.txt  9535128 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000.mat  3119906099 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000.tif  4067503002 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_1.png  37460 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_10.png  42138 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_11.png  44566 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_12.png  51648 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_13.png  61737 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_14.png  50812 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_15.png  45286 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_16.png  43198 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_17.png  41860 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_18.png  54270 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_2.png  55788 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_3.png  59026 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_4.png  51030 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_5.png  54495 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_6.png  57856 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_7.png  56723 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_8.png  46458 bytes
+  AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons\neuron_9.png  58350 bytes
+  C.txt  2363141 bytes
+  C_df.txt  2505653 bytes
+  C_raw.txt  2181765 bytes
+  Cn.mat  1954045 bytes
+  Cnn.txt  2068127 bytes
+  Coor.mat  16527 bytes
+  ROIs.jpg  77104 bytes
+  ROIs_candidates.jpg  112437 bytes
+  S.txt  593108 bytes
+  Ybg_mean.mat  111316 bytes
+  Ybg_weights.mat  106803019 bytes
+  agent_run.log  14305 bytes
+  candidate_features.npz  49242 bytes
+  labels.mat  283 bytes
+  merge_log_161151.mat  32743031 bytes
+  merge_log_162340.mat  26496686 bytes
+  neuron.mat  8655459 bytes
+  pnr.mat  491174 bytes
+  review_meta.txt  343 bytes
+  review_neuron.mat  49817522 bytes
+  review_report.pdf  11881002 bytes
+  review_summary.txt  653 bytes
+  run_final_review.m  694 bytes
+  spatial_footprints.mat  336188 bytes
+
+== changed: 4
+  .review_ui\engine.json  102 -> 101 bytes
+  .review_ui\engine_alive.txt  27 -> 27 bytes
+  .review_ui\lock.json  317 -> 317 bytes
+  .review_ui\window_alive.txt  14 -> 14 bytes
+
+== gone: 0
+
+== new: 4
+  .review_ui\engine_20261214_170615.log  408 bytes
+  .review_ui\rep_0014.mat  336 bytes
+  .review_ui\req_0014.json  383 bytes
+  .review_ui\window_20261214_170618.log  2859 bytes

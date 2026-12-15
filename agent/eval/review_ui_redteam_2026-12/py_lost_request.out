@@ -1,0 +1,7 @@
+after every neuron was deleted and both questions were answered 'Skip':
+  the engine's pending request: pass 4 with n = 0
+  window mode: 'waiting'; banner: 'REVIEW - waiting for MATLAB'; a card is up: False
+  WINDOW ERROR lines in the text output: 1; the last: WINDOW ERROR: ValueError: cannot reshape array of size 0 into shape (0,newaxis)
+  the window has marked request 4 as seen: it will not look at it again
+  stand-in engine still waiting for the reply: True
+  5 s later: mode 'waiting', engine waiting True, reply written: False
