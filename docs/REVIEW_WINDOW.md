@@ -26,14 +26,21 @@ Three things are not done on purpose:
   the window runs from an engine copy in scratch (below). Applying it to the
   live file waits for Julian's go-ahead.
 - Remote reviewers keep the MATLAB tool. Their path must behave exactly as
-  before.
+  before. Since 2026-12-15 `docs/REVIEW_SETUP.md` section 3c also tells a
+  reviewer how to use the window instead (Python from `environment.yml`, an
+  engine copy built by hand). No reviewer machine has run it, and the section
+  tells reviewers to ask the operator first.
 - Nothing of this is pushed or merged. It was committed on 2026-12-15 on
   branch `review-window-2026-12-15`, which starts from commit 5519583 of
   `valence-pnb99-mincorr060-2026-12-08` (one commit ahead of main).
 
 ## How to start it
 
-Python is `PYTHON_EXE` in `agent/local_config.py`, written `<PYTHON_EXE>`.
+Python is `PYTHON_EXE` in `agent/local_config.py`, written `<PYTHON_EXE>`. That
+is the `valence` environment on the central machine. Reviewer machines get the
+environment `ACORN` from `environment.yml`; on 2026-12-15 the seven test files
+also passed with the central machine's own `ACORN` environment, after
+scikit-image 0.25.2 and tifffile 2025.2.18 were added to it.
 
 | Command | What it does |
 |---|---|
@@ -93,7 +100,11 @@ Measured at full size (one session, 512 x 512, 15,506 frames):
 | Launch to the first pass | about 2.5 min | about 2.2 min |
 
 Not checked: a person at the window as changed on 2026-12-15; a trim at full
-size; a second session; BLA and DG_AL; another MATLAB release than R2023b.
+size; a second session; BLA and DG_AL; another MATLAB release than R2023b; a
+reviewer machine; a pulled review bundle in place of a copy of the central
+session folder (by the code, `review` needs only what a bundle carries, while
+`view` and `--fake` need the central trace files); an environment built from
+`environment.yml` (conda solves it on Windows, dry run only).
 
 ## What a reviewer has to know
 
@@ -136,6 +147,12 @@ Two gaps remain, both open steps below:
    go-ahead, and only while no MATLAB review runs from this checkout.
 5. The label rule for sessions reviewed in the window. Julian decides; nothing
    reviewed in the window is ingested before that.
+6. A first window review on a reviewer machine (added 2026-12-15, after the
+   reviewer instructions were written): an environment built from
+   `environment.yml`, an engine copy built with the recipe of
+   `docs/REVIEW_SETUP.md` section 3c, a pulled bundle. Of this only the recipe
+   was run, on the central machine: it gives the edited script
+   `2A028EF6DBEE59E7...` and a diff equal to the repo's.
 
 Not built, none urgent: the classifier score reveal (`c`), before / after an
 update (`w`), delete all from here (`D`), a decisions log, a label preview,

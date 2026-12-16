@@ -1,12 +1,14 @@
-# Conda environment for the CNMFe curation agent (central / Python side).
-# Reviewer machines do NOT need this — the final-review step is pure MATLAB.
+# Conda environment for the Python side of ACORN: the curation agent on the
+# central machine, and the Python review window (agent/review_gui.py).
+# A reviewer who reviews in MATLAB does NOT need this; a reviewer who wants the
+# review window does (docs/REVIEW_SETUP.md, section 3c).
 #
 #   conda env create -f environment.yml
-#   conda activate cnmfe
+#   conda activate ACORN
 #
-# (The lab's existing central env is named "valence"; this generic spec is for
-#  setting the Python side up on a fresh machine.)
-name: cnmfe
+# (The central machine's working env is named "valence"; this generic spec is
+#  for setting the Python side up on a fresh machine.)
+name: ACORN
 channels:
   - conda-forge
 dependencies:
@@ -19,3 +21,8 @@ dependencies:
   - xgboost>=3.2
   - lightgbm>=4.6
   - pandas>=2.3
+  # needed by the review window (agent/review_ui/) and by agent/features.py;
+  # floors are the versions the window's tests passed with on 2026-12-15
+  - scikit-image>=0.25
+  - h5py>=3.14
+  - tifffile>=2025.2

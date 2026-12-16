@@ -42,7 +42,7 @@ git clone https://github.com/Jawagnercarena/cnmfe-curation-agent.git
 
 ```
 conda env create -f environment.yml
-conda activate cnmfe
+conda activate ACORN
 ```
 (or `pip install -r requirements.txt` into an existing Python 3.10 env.)
 
