@@ -29,6 +29,10 @@ folder (a restarted engine carries on after the highest number present).
 Request kinds
     ask    a question with buttons: one questdlg of CNMFe_final_save.m, same
            text, same buttons, same default.  Reply: choice (one of the buttons).
+           The 'Final Check' question also carries look = true, n and n_review,
+           and has a state_<seq>.mat: the neuron set as 'Save now' would save
+           it, for the window to show with the question (the final look).
+           Nothing of that set comes back in the reply.
     pass   go through the neurons in state_<seq>.mat and mark deletes: one
            viewNeurons / viewNeuronsVideo call.  Reply: del_ids, motion_ids
            (motion_ids is a subset of del_ids, as in the viewers), and when the

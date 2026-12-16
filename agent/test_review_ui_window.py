@@ -82,6 +82,12 @@ with tempfile.TemporaryDirectory() as td:
     check(got == expect, f"the keys pressed in the window reached the engine as the right ids: {got}")
     check(any("done: n_final 2" in ln for ln in lines) and lines[-1] == "engine exit code 0",
           "the engine reports 2 final neurons and ends cleanly")
+    looks = [ln for ln in lines if ln[:4].isdigit() and ln[5:].startswith("look: K ")]
+    asks = [ln for ln in lines if " ask final_check: " in ln]
+    check(len(looks) == 2 and [ln[:4] for ln in looks] == [ln[:4] for ln in asks]
+          and looks[-1][5:].startswith("look: K 2,"),
+          f"each of the two Final Check questions was shown with the set that would be saved; "
+          f"the last one has the 2 neurons that are saved: {looks}")
     after = {p.name: (p.stat().st_size, p.stat().st_mtime_ns) for p in sd.iterdir()}
     check(before == after, "nothing in the session folder was created or modified")
 
@@ -841,6 +847,9 @@ with tempfile.TemporaryDirectory() as td:
           and float(np.asarray(rep0["n_groups"]).ravel()[0]) == 0
           and any("nothing to merge" in ln for ln in app._log_lines),
           f"a merge step with zero neurons (request {seq0}) is answered at once with no group")
+    check(ok and not app.req.get("look") and app.look is None and app.card["aside"] is None
+          and not protocol.state_path(folder, app.req["seq"]).exists(),
+          "the Final Check question over an empty set comes without a final look")
 
     def ask_fails(req):
         raise ValueError("test: this question cannot be drawn")
@@ -945,6 +954,170 @@ with tempfile.TemporaryDirectory() as td:
     app.quit()
     app._card_choose("Stop MATLAB and close")
     fake.join(timeout=10)
+
+    print("the final look: the set 'Save now' saves is shown with the Final Check question")
+    # 'Save now' writes the set as it is when the question comes up, and that set comes out
+    # of an update.  Here the update before the question moves y onto the deleted x.
+    from review_ui.review_app import LOOK_BUTTON, LOOK_READ_ONLY
+    folder, fake, app = open_review("ui_look")
+    hook = {"on": False}
+
+    def reshape_once(eng):
+        if not hook["on"]:
+            return
+        hook["on"] = False
+        ids = [int(i) for i in eng.ids]
+        eng.A[:, ids.index(hook["y"])] = hook["col_x"]
+        eng.sim[ids.index(hook["y"])] = 0.05
+
+    fake.on_update = reshape_once
+    loads = []
+    real_load = app._load_request_set
+
+    def counting_load(req):
+        loads.append(req["seq"])
+        return real_load(req)
+
+    def to_final_check():
+        """From the first pass (open) to the first Final Check question, with
+        no delete in the video pass and 'Skip' at every other question."""
+        akey("e")
+        app._card_choose("End the pass")
+        for key in ("intermediate_update", "pre_video_merge"):
+            at_ask(key)
+            app._card_choose("Skip")
+        pump(lambda: app.mode == "pass" and app.req.get("view") == "video")
+        akey("e")
+        app._card_choose("End the pass")
+        at_ask("another_video_pass")
+        app._card_choose("No, continue")
+        at_ask("manual_merge")
+        hook["on"] = True                       # the update before the Final Check reshapes y
+        app._card_choose("Skip")
+        return at_ask("final_check")
+
+    app._load_request_set = counting_load
+    fake.start()
+    pump(lambda: app.mode == "pass")
+    ids1 = [int(i) for i in app.sess.ids]
+    hook["x"], hook["y"] = ids1[0], ids1[2]     # y is the LAST cell, so not where a set opens anyway
+    hook["col_x"] = app.state["A"][:, 0].toarray().ravel().copy()
+    nx, ny = app._number_of(hook["x"]), app._number_of(hook["y"])
+    app.goto(0)
+    akey("d")
+    ok = to_final_check()
+    req, seq = app.req, app.req["seq"]
+    st = protocol.load_state(folder, seq) if protocol.state_path(folder, seq).is_file() else None
+    ky = [int(i) for i in app.sess.ids].index(hook["y"])
+    check(ok and ky == 1 and req.get("look") is True and req.get("n") == 2 and st is not None
+          and [int(i) for i in st["ids"]] == [int(i) for i in fake.ids]
+          and np.array_equal(st["A"].toarray(), fake.A),
+          "the Final Check question comes with the engine's set as it is now: 2 neurons, its "
+          "ids, its footprints")
+    c = app.card
+    check(app.mode == "ask" and c["mouse_only"]
+          and card_buttons() == ["Delete neurons", "Merge neurons", "Save now"]
+          and c["aside"][0] == LOOK_BUTTON and app.look == {"seq": seq, "K": 2, "first": ky}
+          and app.sess.K == 2 and app.pos == ky and loads[-1] == seq,
+          "the card keeps the script's three buttons; the set is loaded behind it and stands "
+          "on the cell the update changed")
+    check("CHANGED 1 of these 2" in c["note"] and f"#{ny}" in c["note"]
+          and "FINAL CHECK" in app.var_banner.get()
+          and any("CHANGED 1 footprint(s)" in ln for ln in app._log_lines)
+          and f"it now looks like #{nx}" in app._log_lines[-1],
+          "the card and the text name the changed cell, the text also the deleted cell it now "
+          "looks like")
+    marks0 = app.m.marks.copy()
+    for ch in "dkmstu":
+        akey(ch)
+    check(app.card is c and np.array_equal(app.m.marks, marks0) and app.draw is None
+          and not protocol.rep_path(folder, seq).exists(),
+          "with the card up, no key marks anything or answers it")
+    check(app._card_aside() and app.mode == "look" and app.card is None
+          and app.var_banner.get().startswith("FINAL LOOK")
+          and app.last_msg.startswith("CHANGED BY AN UPDATE -- ")
+          and app.var_pos.get().startswith("final look") and "read-only" in app.var_counts.get(),
+          f"'{LOOK_BUTTON}' puts the card aside: banner and side panel say it is the final "
+          f"look, the text says the cell shown was changed")
+    said = []
+    for ch in "dkmstTu":
+        akey(ch)
+        said.append(app.last_msg == LOOK_READ_ONLY)
+    app.mark(D.DELETE)                          # the side panel's delete button
+    check(all(said) and np.array_equal(app.m.marks, marks0) and not app.m.edits
+          and app.draw is None and app.mode == "look"
+          and not protocol.rep_path(folder, seq).exists(),
+          "in the look nothing can be marked, split or trimmed, by key or by button, and "
+          "nothing goes to the engine")
+    pos0 = app.pos
+    akey("Return" if pos0 == 0 else "b")
+    moved = app.pos != pos0
+    akey("b" if pos0 == 0 else "Return")
+    check(moved and app.pos == pos0 and app.mode == "look",
+          "the keys that only look still work: next and back")
+    akey("e")
+    check(app.mode == "ask" and app.card is not None
+          and card_buttons() == ["Delete neurons", "Merge neurons", "Save now"]
+          and loads.count(seq) == 1 and app.look["seq"] == seq,
+          "e brings the Final Check question back; the set is not loaded a second time")
+    app.quit()                                  # the close button, with the question up
+    app._card_choose("Back")
+    check(app.mode == "ask" and app.card is not None and app.card["aside"] is not None
+          and app.card["title"] == "Final Check" and loads.count(seq) == 1,
+          "Back on the 'MATLAB is still running' card puts the question back, with its look")
+    app._card_choose("Delete neurons")
+    check(pump(lambda: app.mode == "pass") and app.look is None
+          and [int(i) for i in app.sess.ids] == [int(i) for i in st["ids"]]
+          and sorted(app.reshaped) == [ky],
+          "'Delete neurons' opens a pass on that same set, and the pass still has the notice: "
+          "a look does not count as going through the set")
+    akey("e")
+    app._card_choose("End the pass")
+    at_ask("video_after_delete")
+    app._card_choose("Skip")
+    ok = at_ask("final_check")
+    seq2 = app.req["seq"]
+    check(ok and seq2 > seq and app.look == {"seq": seq2, "K": 2, "first": 0}
+          and app.reshaped == {} and "exactly as 'Save now' would save" in app.card["note"]
+          and "CHANGED" not in app.card["note"],
+          "after that pass the next Final Check has a look with nothing to flag")
+    ids_look = [int(i) for i in app.sess.ids]
+    check(app._card_choose("Save now") and pump(lambda: app.mode == "done"),
+          "(set-up) Save now ends the review")
+    fake.join(timeout=10)
+    check(fake.result is not None and fake.result["status"] == "done"
+          and fake.result["kept_ids"] == ids_look
+          and f"{seq:04d} look: K 2, changed by an update [{ny}]" in app.report
+          and f"{seq2:04d} look: K 2, changed by an update []" in app.report,
+          "what the engine saves is the set the last look showed, in its order; the report "
+          "lists both looks")
+    ViewerApp.quit(app)
+
+    print("a final look that cannot be shown does not keep the review from being saved")
+    folder, fake, app = open_review("ui_look_fail")
+    real_load = app._load_request_set
+
+    def look_fails(req):
+        if req.get("kind") == "ask":
+            raise RuntimeError("test: the look's state file could not be read")
+        return real_load(req)
+
+    app._load_request_set = look_fails
+    fake.on_update = None
+    fake.start()
+    pump(lambda: app.mode == "pass")
+    ok = to_final_check()
+    check(ok and app.mode == "ask" and app.failed is None and app.look is None
+          and app.card["aside"] is None and "could not show the set" in app.card["note"]
+          and card_buttons() == ["Delete neurons", "Merge neurons", "Save now"]
+          and any("WINDOW ERROR: the set for the final look" in ln for ln in app._log_lines)
+          and any(ln.startswith("ERROR (final look)") for ln in app.report),
+          "the question is asked without the look; the card and the text say why, and it is "
+          "not the error card")
+    check(app._card_choose("Save now") and pump(lambda: app.mode == "done"),
+          "and Save now still saves")
+    fake.join(timeout=10)
+    ViewerApp.quit(app)
 
     print("'Cancel' on 'Existing review found' ends without an error card")
     # MATLAB stops with an error there on purpose (the script's own way out); the window

@@ -97,6 +97,7 @@ class FakeEngine(threading.Thread):
         self.merges: list = []
         self.emptied: list = []                   # ids removed because nothing was left of them
         self.poll, self.grace = poll, grace
+        self.look_seq = 0                         # as AcornReviewUI.look_seq (final_look)
         self.seq = max(protocol.list_requests(self.d) or [0])
         self.log: list = []
         self.result = None
@@ -155,12 +156,25 @@ class FakeEngine(threading.Thread):
         return self.seq
 
     # ------------------------------------------------------------- requests
+    def final_look(self):
+        """AcornReviewUI.final_look: export the set as 'Save now' would save it
+        under the number the next question gets, so that the window can show
+        it with the 'Final Check' question.  An empty set is not exported."""
+        self.look_seq = 0
+        if len(self.ids) == 0:
+            return
+        self._export_state(self.seq + 1)
+        self.look_seq = self.seq + 1
+
     def ask(self, key):
         title, text, buttons, default = QUESTIONS[key]
         seq = self._next()
-        self._write_request({"seq": seq, "kind": "ask", "key": key, "title": title,
-                             "text": text.format(n=len(self.ids)), "buttons": buttons,
-                             "default": default})
+        req = {"seq": seq, "kind": "ask", "key": key, "title": title,
+               "text": text.format(n=len(self.ids)), "buttons": buttons, "default": default}
+        if self.look_seq == seq:
+            req.update(look=True, n=len(self.ids), n_review=self.n_review)
+        self.look_seq = 0
+        self._write_request(req)
         m = self._wait(seq)
         choice = str(np.asarray(m["choice"]).ravel()[0])
         if choice not in buttons:
@@ -295,6 +309,7 @@ class FakeEngine(threading.Thread):
             self.merge()
         self.update()                               # STEP 4
         while True:                                 # STEP 4b
+            self.final_look()
             choice = self.ask("final_check")
             if choice == "Delete neurons":
                 self.do_pass("footprint")

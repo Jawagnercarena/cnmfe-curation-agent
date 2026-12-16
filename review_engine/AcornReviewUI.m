@@ -21,6 +21,8 @@ classdef AcornReviewUI < handle
         next_id = 1;    % next id for a neuron that cannot be traced back
         n_review = 0;   % size of the review set (ids 1..n_review are candidates)
         A_ref = [];     % neuron.A at the last sync
+        look_seq = 0;   % number of the question the set of the final look was exported for (0: none)
+        look_n = 0;     % neurons in that set
         t_start         % datenum when the engine attached
         grace = 600;    % seconds without a window heartbeat before giving up
         poll = 0.25;    % seconds between looks for the reply file
@@ -180,6 +182,14 @@ classdef AcornReviewUI < handle
                 'title', ttl, 'text', question, 'default', varargin{end}, ...
                 'token', obj.token);
             req.buttons = btns(:)';
+            if obj.look_seq == req.seq
+                % final_look exported the neuron set under this number: the
+                % window shows it with the question.
+                req.look = true;
+                req.n = obj.look_n;
+                req.n_review = obj.n_review;
+            end
+            obj.look_seq = 0;
             obj.write_request(req);
             fprintf('  [review window] question %d (%s): waiting for the answer...\n', req.seq, key);
             rep = obj.wait_reply(req.seq);
@@ -188,6 +198,39 @@ classdef AcornReviewUI < handle
             end
             answer = char(rep.choice);
             fprintf('  [review window] answer: %s\n', answer);
+        end
+
+        function final_look(obj, neuron)
+            % Called right before the 'Final Check' question.  The neuron set
+            % at that point is what 'Save now' writes: nothing changes A, C,
+            % C_raw or S between that answer and the save.  It comes out of an
+            % update and, until now, was never shown.  Export it under the
+            % number the question is about to get, so that the window can show
+            % it with the question (read-only: the only thing that comes back
+            % is the button that was clicked).
+            % The reviewer has not gone through this set in a pass, so obj.sim
+            % is left as it is: the pass that 'Delete neurons' opens shows the
+            % same notice.  The sync below finds every footprint unchanged
+            % (the script calls checkpoint, which syncs, after every update)
+            % and so changes neither the ids nor the similarities.
+            % An empty set is not exported, and an export that fails is a
+            % warning: the question is then asked as before, without the set.
+            obj.look_seq = 0;
+            obj.look_n = 0;
+            obj.sync(neuron);
+            K = size(neuron.A, 2);
+            if K == 0; return; end
+            seq = obj.seq + 1;
+            try
+                obj.export_state(neuron, seq);
+                obj.look_seq = seq;
+                obj.look_n = K;
+                fprintf('  [review window] final look: the %d neuron(s) that would be saved go with question %d.\n', ...
+                    K, seq);
+            catch err_look
+                fprintf(2, ['  [review window] WARNING: the set for the final look was not ' ...
+                    'exported (%s); the question is asked without it.\n'], err_look.message);
+            end
         end
 
         function pass(obj, neuron, view)

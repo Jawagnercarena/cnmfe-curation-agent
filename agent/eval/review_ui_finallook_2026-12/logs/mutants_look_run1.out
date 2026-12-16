@@ -1,0 +1,40 @@
+
+== mutant 1_engine_sends_no_look_protocol: test_review_ui_protocol.py -> exit 1; no RESULT line; 37 ok, 1 FAIL
+   FAIL  each of the three Final Check questions carries the neuron set for the final look; no other question does
+
+== mutant 1_engine_sends_no_look_window: test_review_ui_window.py -> exit 1; no RESULT line; 136 ok, 2 FAIL
+   FAIL  each of the two Final Check questions was shown with the set that would be saved; the last one has the 2 neurons that are saved: []
+   FAIL  the Final Check question comes with the engine's set as it is now: 2 neurons, its ids, its footprints
+
+== mutant 2_look_can_be_marked: test_review_ui_window.py -> exit 1; no RESULT line; 142 ok, 0 FAIL
+   (no FAIL line; the run broke: Traceback (most recent call last): | NotADirectoryError: [WinError 267] The directory name is invalid: 'C:\\Users\\julia\\AppData\\Local\\Temp\\tmpdvqht42g\\AVG5x-TSeries-010126-syn1-100um-3z-000\\)
+
+== mutant 3_keys_not_stopped_in_the_look: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 156 ok, 1 FAIL
+   FAIL  in the look nothing can be marked, split or trimmed, by key or by button, and nothing goes to the engine
+
+== mutant 4_set_loaded_again_on_e: test_review_ui_window.py -> exit 1; RESULT: 2 FAILURE(S); 155 ok, 2 FAIL
+   FAIL  e brings the Final Check question back; the set is not loaded a second time
+   FAIL  Back on the 'MATLAB is still running' card puts the question back, with its look
+
+== mutant 5_look_counts_as_a_pass: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 156 ok, 1 FAIL
+   FAIL  'Delete neurons' opens a pass on that same set, and the pass still has the notice: a look does not count as going through the set
+
+== mutant 6_failed_look_blocks_the_question: test_review_ui_window.py -> exit 1; RESULT: 2 FAILURE(S); 155 ok, 2 FAIL
+   FAIL  the question is asked without the look; the card and the text say why, and it is not the error card
+   FAIL  and Save now still saves
+
+== mutant 7_opens_on_the_first_cell_always: test_review_ui_window.py -> exit 0; RESULT: ALL PASS; 157 ok, 0 FAIL
+
+== mutant 8_changed_cell_not_said_in_the_look: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 156 ok, 1 FAIL
+   FAIL  'Look at them first' puts the card aside: banner and side panel say it is the final look, the text says the cell shown was changed
+
+== mutant 9_e_does_not_bring_the_card_back: test_review_ui_window.py -> exit 1; RESULT: 6 FAILURE(S); 151 ok, 6 FAIL
+   FAIL  e brings the Final Check question back; the set is not loaded a second time
+   FAIL  Back on the 'MATLAB is still running' card puts the question back, with its look
+   FAIL  'Delete neurons' opens a pass on that same set, and the pass still has the notice: a look does not count as going through the set
+   FAIL  after that pass the next Final Check has a look with nothing to flag
+   FAIL  (set-up) Save now ends the review
+   FAIL  what the engine saves is the set the last look showed, in its order; the report lists both looks
+
+== mutant 10_look_over_an_empty_set: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 156 ok, 1 FAIL
+   FAIL  the Final Check question over an empty set comes without a final look

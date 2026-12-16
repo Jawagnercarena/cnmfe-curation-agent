@@ -1,0 +1,106 @@
+C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\test_review_ui_protocol.py:101: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  check(str(rep["choice"][0]) == "Yes" and float(rep["seq"]) == 1 and float(rep["abort"]) == 0,
+C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\test_review_ui_protocol.py:108: DeprecationWarning: Conversion of an array with ndim > 0 to a scalar is deprecated, and will error in future. Ensure you extract a single element from your array before performing this operation. (Deprecated NumPy 1.25.)
+  check(float(sio.loadmat(str(protocol.rep_path(d, 2)))["abort"]) == 1, "an abort reply carries abort = 1")
+files
+  ok    atomic write leaves the file and no .tmp
+  ok    a missing file reads as None
+  ok    a half-written file reads as None, no exception
+  ok    an empty folder has no pending request
+  ok    lock carries the token
+  ok    no engine heartbeat yet: age is infinite
+  ok    window heartbeat is fresh after a touch
+requests and replies
+  ok    a question is read back
+  ok    an answer that is not a button is refused
+  ok    answered: no longer pending
+  ok    the same request cannot be answered twice
+  ok    the reply file holds choice, seq and abort = 0
+  ok    a single button written as a string becomes a list
+  ok    an abort reply carries abort = 1
+  ok    a request whose seq does not match its file name is refused
+  ok    a request left by an earlier engine (another token) is not pending for the current one
+  ok    status does not report the stale request either
+journal
+  ok    replay gives the last action per id and ignores a truncated last line
+  ok    another request's journal is empty
+engine helpers
+  ok    the -batch statement has no percent sign and is one line
+  ok    it sets the flag, the token, the session (quote doubled, forward slashes) and runs the script
+  ok    abort and success have their own exit codes
+  ok    a script without the window hooks is told apart from one with them
+  ok    launch refuses a script without the hooks (nothing is started)
+  ok    launch refuses a session without review_neuron.mat (nothing is started)
+  ok    status: no engine for this session
+  ok    a nonsense pid is not MATLAB
+  ok    log tail returns complete lines once, across a line split between two reads
+a whole review against the stand-in engine
+  ok    the review runs to 'done' (done)
+  ok    every scripted question (11) and pass (5) was used, none left over
+  ok    sequence: starts with a pass, two merge steps answered with no groups, ends with done
+  ok    request numbers count up without a gap (1..19)
+  ok    every request has exactly one reply; 'done' has none
+  ok    no .tmp file is left behind
+  ok    kept ids [2, 5] are the ones the scripted decisions leave
+  ok    motion ids [1] are the scripted motion deletes
+  ok    labels cover the 5 review candidates, 2 kept
+  ok    each of the three Final Check questions carries the neuron set for the final look; no other question does
+  ok    the set that came with the last Final Check is the set the engine ends with, in its order
+state as the window sees it
+  ok    ids map to the all-candidate numbers [1, 3, 4, 5, 6] (candidate 2 was auto-rejected)
+  ok    footprints come back as images in the package orientation (non-square frame), in the engine's order
+  ok    traces follow the same order
+  ok    each neuron shows its all-candidate number; none is new
+  ok    an untraceable neuron gets a number above the candidates (8) and a note
+  ok    a delete for an id that is not in the pass is refused
+  ok    a motion delete that is not a delete is refused
+  ok    a review set that does not match candidate_features.npz falls back to 1..N and says so
+stopping and going off script
+  ok    an abort reply stops the engine; it reports no labels
+  ok    engine.stop (the abort flag) stops an engine that is waiting
+  ok    a question the script does not expect next is an error, not a silent wrong answer
+split, trim and merge through the protocol
+  ok    the scripted review with a split, a trim and a merge runs to the end (done; ['ask final_check: Save now'])
+  ok    request kinds in order: ['pass', 'ask', 'ask', 'merge', 'pass', 'ask', 'ask', 'ask', 'done']
+  ok    the engine split id 1 (new neuron id 6) and trimmed id 4
+  ok    an ordinary split and trim leave no empty footprint: the engine removes nothing on its own
+  ok    after the pass: the deleted id is gone and the new neuron is last ([1, 4, 5, 3, 6])
+  ok    split: the new neuron is the footprint inside the outline, the cell keeps the rest, and nothing is lost or changed
+  ok    trim: the footprint is kept inside the outline only
+  ok    the new neuron carries a copy of the split cell's trace
+  ok    merge: the part is merged back into id 1; the merged footprint has the original shape (r 1.0000) and the merged-away neuron is gone
+  ok    the review ends with every candidate kept except the deleted one
+replies and journal for edits
+  ok    a split of an id that is not in the pass is refused
+  ok    an empty outline is refused
+  ok    an outline of the wrong frame size is refused
+  ok    a merge group of one neuron is refused
+  ok    a neuron in two merge groups is refused
+  ok    a merge group with an unknown id is refused
+  ok    none of the refused replies left a file
+  ok    outlines come back from the reply file pixel for pixel, the splits in their order
+  ok    an outline is stored as one column in MATLAB pixel order (column-major)
+  ok    merge groups come back from the reply file with their survivor first
+  ok    the journal's marks are not disturbed by edit records
+  ok    the journal gives the standing splits and trims back in order; an undone one is gone
+  ok    and the standing merge groups
+an empty footprint never reaches the stand-in engine's update
+  ok    (set-up) the split outline does not hold the whole footprint, and the far corner holds none
+  ok    the reply splits and trims id 1 and does not delete it: the cell is kept with nothing left
+  ok    the review still runs to the end (done; ['ask final_check: Save now'])
+  ok    the engine removed the emptied cell (id 1) after pass 1 and, after pass 2, the new neuron of a split around nothing (id 7), and says so: [1, 7]
+  ok    the set sent with the next pass holds no empty footprint: id 1 is gone, the part split off it (id 6) is there ([6, 4, 2, 5, 3])
+  ok    the part split off is what was inside the split outline, unchanged
+  ok    no other footprint was touched
+  ok    at the end: every other candidate and the split-off part are kept ([2, 3, 4, 5, 6]); the emptied candidate is not
+deleted_before: the cells deleted earlier in THIS review, as they were shown
+  ok    an empty folder: nothing was deleted
+  ok    two passes of one review, a resume in between: every deleted id, with its pass and whether it was a motion delete ([(2, 1), (3, 1), (4, 3)])
+  ok    each with its footprint as that pass showed it, one pixel column
+  ok    only the passes before the request asked about are read
+  ok    'Start over' begins a new review: what was deleted before it is left out
+  ok    an aborted pass and a pass whose state file is gone are skipped, without an error
+  ok    'Existing review found' begins a new review as well
+  ok    an id deleted in two passes is listed once, as it was deleted last
+
+RESULT: ALL PASS

@@ -5,7 +5,11 @@ The engine (CNMFe_final_save.m under matlab -batch, or fake_engine.FakeEngine)
 keeps the step sequence.  This window polls <session>/.review_ui/ for its
 requests (protocol.py) and shows each one:
 
-    ask    a card with the script's own question and buttons
+    ask    a card with the script's own question and buttons.  The 'Final
+           Check' question comes with the neuron set that 'Save now' would
+           save: the window loads it behind the card, and 'Look at them first'
+           puts the card aside so that the set can be paged through, read-only
+           (the final look); e brings the card back
     pass   the neurons of that pass in the viewer panels; k / d / m mark them,
            s / t split or trim a footprint with an outline drawn on the clip
            panel, e ends the pass, and only then does anything go to MATLAB
@@ -93,6 +97,9 @@ CARD_GUARD = 0.6      # seconds a new card ignores number keys (a stray keypress
 MOUSE_ONLY_ASKS = ("final_check", "existing_review")
 WEAK_SIM = 0.60       # below this a footprint counts as reshaped by an update
 LIKE_MIN = 0.60       # footprint cosine from which a reshaped cell is said to look like a deleted one
+LOOK_BUTTON = "Look at them first"     # on the Final Check card: puts the card aside (the final look)
+LOOK_READ_ONLY = ("final look: nothing can be marked or changed here. e brings the Final Check "
+                  "question back; 'Delete neurons' there opens a pass on this set")
 
 
 class ReviewApp(ViewerApp):
@@ -124,7 +131,8 @@ class ReviewApp(ViewerApp):
         self.sugg: list = []           # merge step: suggested pairs (a, b, overlap, r)
         self.sugg_i = -1
         self.dots: list = []           # merge step: where the clicks landed, (x, y)
-        self.mode = "waiting"          # waiting | ask | pass | merge | failed | done | dead
+        self.mode = "waiting"          # waiting | ask | look | pass | merge | failed | done | dead
+        self.look = None               # the set shown with a 'Final Check' question: {seq, K, first}
         self.failed = None             # mode 'failed': {req, text} of the request that did not open
         self.req = None
         self.state = None
@@ -289,11 +297,14 @@ class ReviewApp(ViewerApp):
 
     # ------------------------------------------------------------------- cards
     def show_card(self, title, text, buttons, callback, disabled=(), note="", default=None,
-                  mouse_only=False):
+                  mouse_only=False, aside=None):
         """A question on top of the figure.  Answered by a click or by the
         number shown on the button; never by Enter, and never by closing it.
         mouse_only: answered by a click only -- its buttons show no number and
-        no number key answers it, however long the card has been up."""
+        no number key answers it, however long the card has been up.
+        aside: (label, callback) of one more button, under the note and apart
+        from the answers.  It is not an answer: a click on it takes the card
+        down and calls the callback, and nothing goes to MATLAB."""
         tk = self.tk
         self.hide_card()
         if self.digits:                # a jump number being typed is not carried into a card
@@ -318,15 +329,29 @@ class ReviewApp(ViewerApp):
         if note:
             tk.Label(frame, text=note, bg="#262626", fg="#E69F00", font=("Segoe UI", 10),
                      wraplength=780, justify="left", anchor="w").pack(fill="x", pady=(12, 0))
+        if aside:
+            tk.Button(frame, text=aside[0], command=self._card_aside,
+                      bg="#2a2a2a", fg=D.COL_CURRENT, relief="flat",
+                      activebackground="#3a3a3a", activeforeground=D.COL_CURRENT, takefocus=0,
+                      font=("Segoe UI", 11), padx=12, pady=5).pack(anchor="w", pady=(12, 0))
         frame.place(relx=0.5, rely=0.40, anchor="center")
         self.card = {"frame": frame, "title": title, "buttons": list(buttons),
                      "disabled": set(disabled), "callback": callback, "t": time.time(),
-                     "note": note, "mouse_only": bool(mouse_only)}
+                     "note": note, "mouse_only": bool(mouse_only), "aside": aside}
 
     def hide_card(self):
         if self.card is not None:
             self.card["frame"].destroy()
             self.card = None
+
+    def _card_aside(self) -> bool:
+        """The card's extra button: the card goes down, nothing is answered."""
+        card = self.card
+        if card is None or not card.get("aside"):
+            return False
+        self.hide_card()
+        card["aside"][1]()
+        return True
 
     def _card_choose(self, button: str) -> bool:
         """Answer the card.  False when there is no such button or it is off."""
@@ -343,10 +368,109 @@ class ReviewApp(ViewerApp):
     # -------------------------------------------------------------------- ask
     def _show_ask(self, req):
         self.mode = "ask"
-        self.var_banner.set("REVIEW - MATLAB asks a question")
+        note, aside = "", None
+        if req.get("look") and not self._no_neurons(req):
+            note, aside = self._prepare_look(req)
+        else:
+            self.look = None
+        if self.look is None:
+            self.var_banner.set("REVIEW - MATLAB asks a question")
+        else:
+            self.var_banner.set(f"FINAL CHECK - the {self.look['K']} neurons behind the question "
+                                f"are what 'Save now' saves")
         self.show_card(req.get("title", "Question"), req.get("text", ""), req["buttons"],
                        self._answer_ask, default=req.get("default"),
-                       mouse_only=req.get("key") in MOUSE_ONLY_ASKS)
+                       mouse_only=req.get("key") in MOUSE_ONLY_ASKS, note=note, aside=aside)
+
+    # ------------------------------------------------------------- final look
+    # 'Save now' writes the neuron set as it is when the 'Final Check' question
+    # comes up: nothing changes the footprints or the traces after that answer.
+    # That set comes out of an update, and it used to be shown nowhere (in the
+    # real pass of 2026-12-14 five of the eighteen saved neurons were not what
+    # the reviewer had last seen).  The engine now exports it with the question
+    # (AcornReviewUI.final_look; request field 'look').  The window loads it
+    # behind the card.  'Look at them first' puts the card aside (mode 'look')
+    # and the set can be paged through with every key that only looks; e brings
+    # the card back.  Nothing can be marked: the one thing that goes to MATLAB
+    # is the button clicked on the card.
+    def _look_on(self) -> bool:
+        """True while the panels show the set of a 'Final Check' question."""
+        return self.look is not None and self.mode in ("ask", "look")
+
+    def _prepare_look(self, req):
+        """Load the set that came with this question (once per request) and
+        return (note, aside) for its card.  A set that cannot be shown must not
+        keep a review from being saved: the question is then asked without it,
+        as before the final look existed, and the card says so."""
+        seq = req["seq"]
+        if self.look is None or self.look["seq"] != seq:
+            try:
+                self._load_look(req)
+            except Exception as exc:
+                if self.auto is not None:
+                    raise
+                import traceback
+                detail = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
+                self.look = None
+                self.report.append("ERROR (final look)\n" + detail)
+                if self.winlog is not None:
+                    self.winlog.block(f"ERROR while loading the final look of request {seq}",
+                                      detail)
+                self.say(f"WINDOW ERROR: the set for the final look could not be shown "
+                         f"({type(exc).__name__}: {exc})")
+                return (f"The window could not show the set that 'Save now' would save "
+                        f"({type(exc).__name__}: {exc}). The question is asked without it. "
+                        f"What is on the panels is NOT that set; 'Delete neurons' opens a pass "
+                        f"on it."), None
+        K, n = self.look["K"], len(self.reshaped)
+        if n:
+            order = sorted(self.reshaped, key=lambda k: self.reshaped[k]["sim"])
+            names = ", ".join(f"#{int(self.sess.cand_no[k])}" for k in order[:8])
+            more = f" and {n - 8} more" if n > 8 else ""
+            note = (f"MATLAB's updates CHANGED {n} of these {K} footprint(s) strongly since you "
+                    f"last went through them: {names}{more}. 'Save now' saves them as they are "
+                    f"now. '{LOOK_BUTTON}' puts this question aside and shows them; e brings it "
+                    f"back.")
+        else:
+            note = (f"Behind this question are the {K} neurons exactly as 'Save now' would save "
+                    f"them. '{LOOK_BUTTON}' puts this question aside; e brings it back.")
+        return note, (LOOK_BUTTON, self._look_open)
+
+    def _load_look(self, req):
+        seq = req["seq"]
+        self.say(f"MATLAB is at '{req.get('title')}' (request {seq}): preparing the "
+                 f"{req.get('n')} neurons as they would be saved ...")
+        self.root.update_idletasks()
+        state, sess, model = self._load_request_set(req)
+        self.state = state
+        self.journal = None            # a look marks nothing
+        self.reshaped = self._find_reshaped(state, sess, seq)
+        self.draw = None
+        self._merge_ui(False)
+        first = min(self.reshaped) if self.reshaped else 0
+        self.look = {"seq": seq, "K": sess.K, "first": first}
+        self.load_set(sess, model, start=first, announce=False)
+        for note in sess.notes:
+            self.say("NOTE: " + note)
+        changed = sorted(int(sess.cand_no[k]) for k in self.reshaped)
+        self.report.append(f"{seq:04d} look: K {sess.K}, changed by an update {changed}")
+        self.say(f"final look: these {sess.K} neurons are the set 'Save now' saves, as MATLAB "
+                 f"has it now. Nothing can be marked here; 'Delete neurons' opens a pass on it.")
+        self._say_reshaped()           # last, so it is what the text shows under the card
+
+    def _look_open(self):
+        """'Look at them first' on the card: the card is put aside and the
+        set can be paged through.  Read-only."""
+        self.mode = "look"
+        n = len(self.reshaped)
+        self.var_banner.set(f"FINAL LOOK - {self.sess.K} neurons as 'Save now' would save them "
+                            f"(read-only): e brings the Final Check question back"
+                            + (f"   --   {n} footprint(s) CHANGED by an update, see the text"
+                               if n else ""))
+        self._side()
+        self.say("final look: go through the set with Enter / b, a number then Enter, or a click "
+                 "on the field. e brings the Final Check question back.")
+        self.on_show(self.pos)         # the cell it opens on, if an update changed it
 
     def _answer_ask(self, choice: str):
         req = self.req
@@ -420,6 +544,7 @@ class ReviewApp(ViewerApp):
         self.root.update_idletasks()
         state, sess, model = self._load_request_set(req)
         self.state = state
+        self.look = None
         self.journal = protocol.Journal(self.d, seq)
         self.reshaped = self._find_reshaped(state, sess, seq)     # before load_set: it shows a cell
         self.mode = "pass"
@@ -541,7 +666,7 @@ class ReviewApp(ViewerApp):
             self.say(f"    ... and {len(order) - 8} more")
 
     def on_show(self, k: int) -> None:
-        if self.mode == "pass" and k in self.reshaped:
+        if (self.mode == "pass" or self._look_on()) and k in self.reshaped:
             self.say("CHANGED BY AN UPDATE -- " + self._reshaped_text(k))
 
     def can_mark(self) -> bool:
@@ -868,6 +993,7 @@ class ReviewApp(ViewerApp):
         self.root.update_idletasks()
         state, sess, model = self._load_request_set(req)
         self.state = state
+        self.look = None
         self.journal = protocol.Journal(self.d, seq)
         self.reshaped = self._find_reshaped(state, sess, seq)
         self.mode = "merge"
@@ -1159,6 +1285,12 @@ class ReviewApp(ViewerApp):
     def _side(self):
         if not isinstance(self.panels, MergePanels):
             super()._side()
+            if self._look_on() and self.has_set():     # no marks in a look: say what it is
+                k = self.pos
+                self.var_pos.set(f"final look  #{int(self.sess.cand_no[k])}    {k + 1} of "
+                                 f"{self.sess.K}\nas 'Save now' would save it")
+                self.lbl_pos.configure(fg=D.COL_CURRENT)
+                self.var_counts.set("read-only: nothing can be marked here")
             return
         sess, no = self.sess, self.sess.cand_no
         self.var_pos.set(f"merge step    {sess.K} neurons\n"
@@ -1284,6 +1416,8 @@ class ReviewApp(ViewerApp):
                 self._ask_end_pass()
             elif self.mode == "merge":
                 self._ask_end_merge()
+            elif self.mode == "look":
+                self._show_ask(self.req)       # the Final Check question again; nothing is reloaded
             else:
                 self.say("no pass is open: waiting for MATLAB")
             return True
@@ -1293,7 +1427,9 @@ class ReviewApp(ViewerApp):
         if self.mode == "merge":
             return self._merge_key(ks, ch)
         if ch and ch in "stT":
-            if self.mode != "pass" or not self.has_set():
+            if self.mode == "look":
+                self.say(LOOK_READ_ONLY, kind="lookro")
+            elif self.mode != "pass" or not self.has_set():
                 self.say("no pass is open: waiting for MATLAB")
             elif ch == "T":
                 self.trim_cancel()
@@ -1305,7 +1441,10 @@ class ReviewApp(ViewerApp):
                      "(Manual Merge) and under Final Check; there, cells are picked by clicking")
             return True
         if self.mode != "pass" and ch in ("k", "d", "m", "u"):
-            self.say("no pass is open: waiting for MATLAB")
+            if self.mode == "look":
+                self.say(LOOK_READ_ONLY, kind="lookro")
+            else:
+                self.say("no pass is open: waiting for MATLAB")
             return True
         return False
 

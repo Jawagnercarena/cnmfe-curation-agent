@@ -204,6 +204,18 @@ with tempfile.TemporaryDirectory() as td:
           f"motion ids {res['motion_ids']} are the scripted motion deletes")
     check(int(res["labels"].sum()) == len(alive_ids) and len(res["labels"]) == len(rows),
           f"labels cover the {len(rows)} review candidates, {int(res['labels'].sum())} kept")
+    # the final look: the set 'Save now' would save goes with every Final Check question
+    reqs = {s: protocol.read_request(d, s) for s in seqs}
+    finals = [s for s in seqs if reqs[s].get("key") == "final_check"]
+    other_asks = [s for s in seqs if reqs[s]["kind"] == "ask" and s not in finals]
+    check(len(finals) == 3
+          and all(reqs[s].get("look") is True and protocol.state_path(d, s).is_file()
+                  and reqs[s].get("n") == protocol.load_state(d, s)["K"] for s in finals)
+          and not any(reqs[s].get("look") or protocol.state_path(d, s).exists() for s in other_asks),
+          "each of the three Final Check questions carries the neuron set for the final look; "
+          "no other question does")
+    check([int(i) for i in protocol.load_state(d, finals[-1])["ids"]] == res["kept_ids"],
+          "the set that came with the last Final Check is the set the engine ends with, in its order")
 
     print("state as the window sees it")
     first_pass = next(s for s, k, _ in rev.handled if k == "pass")

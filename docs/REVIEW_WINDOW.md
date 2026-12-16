@@ -60,13 +60,17 @@ serially). The launcher's docstring lists every option.
 and the edited script, which
 `review_engine/dev_tools/make_edited_script.py <repo> <out_root> <diff_path>`
 builds from the live script without touching it. With the live script at
-SHA-256 `DB2039FD8BC2816E...` the edited script is `2A028EF6DBEE59E7...`, and the
+SHA-256 `DB2039FD8BC2816E...` the edited script is `B1D4A1C7CAB91C34...`, and the
 diff it writes must equal `review_engine/CNMFe_final_save_review_ui.diff`
-(`D920CB934236C898...`).
+(`BD0D9CECB715A611...`).
 
-The engine class changed on 2026-12-15 (`8DD1A4D002B095E3...`). The engine
-copies that exist in scratch were built before that and show no notice about
-changed footprints: build a new copy for the next review.
+The engine class and the script edit changed twice on 2026-12-15: for the
+notice about changed footprints, and for the final look (class now
+`AF24613C58FD31F0...`). Before the final look they were class
+`8DD1A4D002B095E3...`, edited script `2A028EF6DBEE59E7...`, diff
+`D920CB934236C898...`; the real pass and the full-size comparison ran on older
+copies still. The engine copies under `C:\acorn_scratch` have neither the
+notice nor the final look: build a new copy for the next review.
 
 ## Where things are
 
@@ -75,8 +79,8 @@ changed footprints: build a new copy for the next review.
 | Launcher | [agent/review_gui.py](../agent/review_gui.py) |
 | Window code | [agent/review_ui/](../agent/review_ui/): `app.py` (viewer), `review_app.py` (the review), `panels.py`, `merge_panels.py`, `model.py`, `stats.py`, `protocol.py` (the files both sides exchange), `engine.py`, `fake_engine.py`, `scripted.py` |
 | MATLAB side | [review_engine/AcornReviewUI.m](../review_engine/AcornReviewUI.m) and the script edit as [a diff](../review_engine/CNMFe_final_save_review_ui.diff) |
-| Tests | `agent/test_review_ui_{orient,stats,panels,protocol,window,reference,winlog}.py`; on 2026-12-15: 18 / 53 / 97 / 87 / 140 / 48 / 24 checks, all `RESULT: ALL PASS` |
-| Tools for MATLAB checks | [review_engine/dev_tools/](../review_engine/dev_tools/) (mini session builder, test doubles as `.m.txt`, compare scripts); the comparison's newer doubles and replay tools are in `agent/eval/review_ui_compare_2026-12/tools/` |
+| Tests | `agent/test_review_ui_{orient,stats,panels,protocol,window,reference,winlog}.py`; on 2026-12-15, with the final look: 18 / 53 / 97 / 89 / 157 / 48 / 24 checks, all `RESULT: ALL PASS` (before it: 87 and 140 in the fourth and fifth) |
+| Tools for MATLAB checks | [review_engine/dev_tools/](../review_engine/dev_tools/) (mini session builder, test doubles as `.m.txt`, compare scripts, `look_vs_saved.m` for the final look); the comparison's newer doubles and replay tools are in `agent/eval/review_ui_compare_2026-12/tools/` |
 | Kept-cell ranges in the statistics panel | `agent/review_stats_reference.py`, result `agent/review_ui/reference/vCA1.json` (vCA1 only) |
 | Approved plan (2026-12-09) | `C:\Users\julia\.claude\plans\i-want-to-update-lexical-allen-of-3b8a7503-3a10-4bb8-8681-9aed8eb917bf.md` |
 
@@ -90,6 +94,7 @@ changed footprints: build a new copy for the next review.
 | Real pass | 12-14 | Julian reviewed `AVG5x-TSeries-091526-pnb106-235um-4z-000` at full size on a scratch copy and saved it: 87 min, no error, 104 candidates -> 18 saved | `agent/eval/review_ui_realpass_2026-12/realpass_report.md` |
 | Full-size comparison | 12-14 | His decisions replayed through the window path and twice through the original script and viewers: all three pairs identical, labels included | `agent/eval/review_ui_compare_2026-12/compare_report.md` |
 | Four small changes | 12-15 | Tests above; on a small crop with real MATLAB the outputs equal the reference run | memory log (the logs were in a session scratch folder and may be gone) |
+| Final look | 12-15 | Tests above. Real MATLAB on the non-square small crop (160 x 224, 2,000 frames, 34 candidates), four reviews. New engine against the reference run of 12-13, once with the scripted reviewer and once through the real window on autopilot: outputs identical. A review with three "Final Check" questions, old engine against new engine: outputs identical; its three looks had 6, 1 and 1 changed cells. In every run with a look, the set sent with the last "Final Check" is the saved set (A, C, C_raw, S equal). Eleven mutants of the window code, each caught by the tests | `agent/eval/review_ui_finallook_2026-12/README.md` |
 
 Measured at full size (one session, 512 x 512, 15,506 frames):
 
@@ -99,7 +104,9 @@ Measured at full size (one session, 512 x 512, 15,506 frames):
 | Held while the reviewer works in pass 1 | 66 GB | 96.5 GB |
 | Launch to the first pass | about 2.5 min | about 2.2 min |
 
-Not checked: a person at the window as changed on 2026-12-15; a trim at full
+Not checked: a person at the window as changed on 2026-12-15 (the notice, the
+final look: no one has seen the card with its note or the look on screen; the
+checks drove a hidden window); the final look at full size; a trim at full
 size; a second session; BLA and DG_AL; another MATLAB release than R2023b; a
 reviewer machine; a pulled review bundle in place of a copy of the central
 session folder (by the code, `review` needs only what a bundle carries, while
@@ -119,11 +126,21 @@ Since 2026-12-15 the window says so: when a pass or a merge step opens it
 lists every footprint an update changed strongly (similarity to the footprint
 last gone through, below 0.60) and names the deleted cell it now looks like.
 
-Two gaps remain, both open steps below:
+**The final look (since 2026-12-15).** The script always runs an update after
+the last pass, so what "Save now" writes used to be on screen only if the
+reviewer answered "Yes" to "Video Check", whose default is "Skip". Now the
+engine sends the neuron set with every "Final Check" question (nothing changes
+the footprints or the traces between that answer and the save), and the window
+loads it behind the card. The card keeps the script's three buttons; its note
+names the cells an update changed, and "Look at them first" puts the card
+aside so that the set can be gone through, read-only, opening on the first
+changed cell. `e` brings the card back. A look is not a pass: the notice stays
+for the pass that "Delete neurons" opens. If the set cannot be shown, the
+question is asked without it and the card says so. The MATLAB front end has no
+such look.
 
-- The script always runs an update after the last pass. What "Save now"
-  writes was never on screen unless the reviewer answers "Yes" to "Video
-  Check", whose default is "Skip".
+One gap remains, an open step below:
+
 - `labels.mat` is still made by footprint matching, the script's own rule. In
   the real pass 8 of 17 keep labels sat on another candidate than the saved
   neuron's number, and one deleted candidate was labelled keep. The result of
@@ -133,16 +150,16 @@ Two gaps remain, both open steps below:
 
 1. Commit the work on its own branch. DONE 2026-12-15: branch
    `review-window-2026-12-15`, local only. Pushing it is a separate ask.
-2. A final look before "Save now": show the set that will be saved, with the
-   changed cells flagged. Needs a small change to the script edit, the engine
-   class and the window, and a MATLAB check on a small crop. Julian asked for
-   it in substance ("I feel like that shouldn't be the case"); the design is
-   not yet approved.
+2. A final look before "Save now". BUILT 2026-12-15 on the design Julian
+   approved that day ("Save now" left unlocked), and checked with real MATLAB
+   on a small crop (table above). Not committed, and nobody has seen the card
+   or the look on screen yet: that is part of step 3.
 3. A second real pass by Julian with the window as it is now, on a new engine
-   copy: the notice, `n` through every event and the merge clicks in real use,
-   plus what the first pass did not exercise (a trim; a split around
-   everything a trim keeps must be refused; a number key must not answer
-   "Final Check").
+   copy: the notice, the final look (the card with its note and "Look at them
+   first", the look itself, `e` back to the card), `n` through every event and
+   the merge clicks in real use, plus what the first pass did not exercise (a
+   trim; a split around everything a trim keeps must be refused; a number key
+   must not answer "Final Check").
 4. Go live: apply the script edit to the live `CNMFe_final_save.m`. Julian's
    go-ahead, and only while no MATLAB review runs from this checkout.
 5. The label rule for sessions reviewed in the window. Julian decides; nothing

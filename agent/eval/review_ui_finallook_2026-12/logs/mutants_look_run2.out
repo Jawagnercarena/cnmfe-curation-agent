@@ -1,0 +1,7 @@
+
+== mutant 7_opens_on_the_first_cell_always: test_review_ui_window.py -> exit 1; RESULT: 2 FAILURE(S); 155 ok, 2 FAIL
+   FAIL  the card keeps the script's three buttons; the set is loaded behind it and stands on the cell the update changed
+   FAIL  'Look at them first' puts the card aside: banner and side panel say it is the final look, the text says the cell shown was changed
+
+== mutant 10_look_over_an_empty_set: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 156 ok, 1 FAIL
+   FAIL  the Final Check question over an empty set comes without a final look

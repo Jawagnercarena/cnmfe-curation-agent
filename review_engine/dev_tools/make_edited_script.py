@@ -46,7 +46,11 @@ rep("        answer_video = questdlg('Do you want to do another pass through the
     "        answer_video = review_ask(ui, 'another_video_pass', 'Do you want to do another pass through the video?', ...")
 rep("    answer = questdlg('Do you want to run manual merge (for split cells)?', ...",
     "    answer = review_ask(ui, 'manual_merge', 'Do you want to run manual merge (for split cells)?', ...")
-rep("    answer_final = questdlg( ...", "    answer_final = review_ask(ui, 'final_check', ...")
+# (the set the 'Final Check' question is about goes to the window with it: what
+#  'Save now' writes comes out of an update and was never shown before)
+rep("    answer_final = questdlg( ...",
+    "    if ~isempty(ui); ui.final_look(neuron); end   % the window shows the set 'Save now' would save\n"
+    "    answer_final = review_ask(ui, 'final_check', ...")
 # the two "video on the updated set?" questions and their "another pass?" follow-ups
 old_vid = "        answer_vid = questdlg('Run video inspection on updated set?', ..."
 # the deeper-indented one (after a merge) first: the other is a substring of it

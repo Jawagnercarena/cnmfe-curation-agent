@@ -190,11 +190,12 @@
  end
  
  %% ========================================================
-@@ -579,12 +615,12 @@
+@@ -579,12 +615,13 @@
  %% ========================================================
  review_done = false;
  while ~review_done
 -    answer_final = questdlg( ...
++    if ~isempty(ui); ui.final_look(neuron); end   % the window shows the set 'Save now' would save
 +    answer_final = review_ask(ui, 'final_check', ...
          sprintf('Neurons remaining: %d.  Make any more changes before saving?', size(neuron.C, 1)), ...
          'Final Check', 'Delete neurons', 'Merge neurons', 'Save now', 'Save now');
@@ -205,7 +206,7 @@
          fprintf('Neurons remaining after deletion: %d\n', size(neuron.C, 1));
          fprintf('Updating components...\n'); tic;
          for m = 1:2
-@@ -602,23 +638,27 @@
+@@ -602,23 +639,27 @@
          fprintf('Update done (%.1f s). Neurons: %d\n', toc, size(neuron.C, 1));
          % Offer video re-check after deletion so the user can catch any
          % motion artifacts introduced by the updated traces.
@@ -238,7 +239,7 @@
          if exist('ind_del', 'var') && any(ind_del)
              merge_log_file = fullfile(session_dir, sprintf('merge_log_%s.mat', datestr(now, 'HHMMSS')));
              save(merge_log_file, 'neuron_bk', 'ind_del'); n_merge_logs = n_merge_logs + 1;
-@@ -638,15 +678,15 @@
+@@ -638,15 +679,15 @@
              end
              fprintf('Update done (%.1f s). Neurons: %d\n', toc, size(neuron.C, 1));
              % Offer video re-check after merge.
@@ -257,7 +258,7 @@
                          'Yes, go again', 'No, continue', 'No, continue');
                      vid_done = ~strcmp(ans_vid2, 'Yes, go again');
                  end
-@@ -661,6 +701,7 @@
+@@ -661,6 +702,7 @@
          % deletes/merges, so snapshot after each completed pass. 'Save now' skips
          % this (we are about to finalize and clear the checkpoint below).
          save_review_checkpoint(session_dir, review_fingerprint, 7);
@@ -265,7 +266,7 @@
      end
  end
  
-@@ -746,12 +787,15 @@
+@@ -746,12 +788,15 @@
  review_meta.merges_logged      = n_merge_logs;
  review_meta.resumed_from_stage = resume_stage;
  review_meta.rereview           = double(isfile(fullfile(session_dir, 'REREVIEW_SESSION.txt')));
@@ -283,7 +284,7 @@
  
  %% ========================================================
  %% STEP 5: Extract dF/F and save all outputs
-@@ -829,11 +873,35 @@
+@@ -829,11 +874,35 @@
  
  fprintf('\n=== Done. %d final neurons saved to %s ===\n', number_of_cells, session_dir);
  fprintf('You can now close MATLAB or process the next session.\n');
