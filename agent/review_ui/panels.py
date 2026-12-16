@@ -25,6 +25,19 @@ from .movie import to_noise_units
 from .stats import FIELD_Z
 
 STRIP_COLS = 600
+# The whole-session trace.  With hi - lo = R of the trace shown: S sits in a
+# band of TRACE_BAND * R under the trace, the panel ends TRACE_FOOT bands below
+# lo, and TRACE_HEAD * R above hi (room for the event and transient marks).
+# With the whole-field line the head is TRACE_HEAD_FIELD * R, and the line's
+# zero sits FIELD_BASE * R above hi, clear of the marks.  The line has an axis
+# of its own; FIELD_BAND_YLIM is the y range that puts its zero there and
+# FIELD_BAND_TOP x FIELD_Z at the top edge, whatever cell is shown.
+TRACE_BAND, TRACE_FOOT = 0.12, 1.15
+TRACE_HEAD, TRACE_HEAD_FIELD, FIELD_BASE = 0.20, 0.46, 0.22
+FIELD_BAND_TOP = 3.0
+TRACE_FIELD_BINS = 1200
+_f0 = (1 + TRACE_BAND * TRACE_FOOT + FIELD_BASE) / (1 + TRACE_BAND * TRACE_FOOT + TRACE_HEAD_FIELD)
+FIELD_BAND_YLIM = (-_f0 * FIELD_BAND_TOP * FIELD_Z / (1 - _f0), FIELD_BAND_TOP * FIELD_Z)
 STRIP_ROWS = ("baseline", "noise", "events", "field")
 
 
@@ -59,13 +72,27 @@ def outline_xy(model, k: int):
     return _xy(con)
 
 
+def field_modes(sess, ms) -> list:
+    """The field-of-view backgrounds key i steps through, in order."""
+    order = (["cn"] if sess.Cn is not None else []) + ["mean", "max"]
+    if getattr(ms, "std_img", None) is not None:
+        order.append("std")
+    return order
+
+
 def field_image(sess, ms, mode: str, preset: int):
     """(image, lo, hi, name) of the field-of-view background: the correlation
     image on its own fixed limits, or the mean / max of the sampled frames on
-    the raw limits of the brightness step."""
+    the raw limits of the brightness step, or their standard deviation (where
+    the movie changes: active cells stand out, a steady bright structure does
+    not) on limits of its own that the brightness step scales as well."""
     if mode == "cn" and sess.Cn is not None:
         lo, hi = (float(v) for v in np.nanpercentile(sess.Cn, (1, 99.8)))
         return sess.Cn, lo, hi, "correlation image (Cn)"
+    if mode == "std" and getattr(ms, "std_img", None) is not None:
+        img = ms.std_img
+        lo, hi = D.raw_limits(*(float(v) for v in np.percentile(img, (1.0, 99.9))), preset)
+        return img, lo, hi, "standard deviation of sampled frames"
     if mode == "max":
         img = ms.max_img
         lo, hi = D.raw_limits(ms.lo, float(np.percentile(img, 99.9)), preset)
@@ -289,6 +316,22 @@ class Panels(FieldZoom):
         ax.axhline(0, color=D.GRID, lw=0.6)
         ax.set_xlim(0, sess.T)
         ax.tick_params(labelbottom=False)
+        # whole-field change score along the whole session, in a band of its own
+        # above the trace and its marks (right-hand axis, the scale of the zoomed
+        # trace's line): the trace, S and the marks keep the rest of the panel
+        axf = self.ax_trace_f = ax.twinx()
+        axf.patch.set_visible(False)
+        for sp in axf.spines.values():
+            sp.set_visible(False)
+        (self.ln_field,) = axf.plot([], [], color=D.COL_DELETE, lw=0.8, alpha=0.95)
+        axf.axhline(FIELD_Z, color=D.COL_DELETE, lw=0.5, ls=":", alpha=0.7)
+        axf.axhline(0, color=D.COL_DELETE, lw=0.4, alpha=0.35)
+        axf.set_ylim(*FIELD_BAND_YLIM)
+        axf.set_yticks([])               # the panel ends at the figure's edge: no room for numbers
+        axf.tick_params(labelbottom=False, bottom=False)
+        self._field_fill = None
+        axf.set_visible(False)
+        self._trace_span = None          # (lo, hi) of the trace shown, for the y limits
 
         # strip under the trace
         ax = self.ax_strip
@@ -364,7 +407,7 @@ class Panels(FieldZoom):
         _title(self.ax_fov, f"field of view - {name}")
 
     def cycle_background(self):
-        order = ["cn", "mean", "max"] if self.sess.Cn is not None else ["mean", "max"]
+        order = field_modes(self.sess, self.ms)
         self.bg_mode = order[(order.index(self.bg_mode) + 1) % len(order)]
         self._set_fov_image()
 
@@ -378,7 +421,7 @@ class Panels(FieldZoom):
         """Take over the display choices of the Panels of the neuron set shown
         before, so view, colour map, zoom, units ... survive a new pass."""
         self.view, self.preset, self.zoom, self.units = old.view, old.preset, old.zoom, old.units
-        if not (old.bg_mode == "cn" and self.sess.Cn is None):
+        if old.bg_mode in field_modes(self.sess, self.ms):
             self.bg_mode = old.bg_mode
         while self.cmap != old.cmap:
             self.cycle_cmap(+1)
@@ -514,10 +557,12 @@ class Panels(FieldZoom):
         self.mk_ev.set_data(ev["peaks"], np.full(len(ev["peaks"]), hi + 0.04 * (hi - lo)))
         peaks, _ = m.transients[k]
         self.mk_tr.set_data(peaks, np.full(len(peaks), hi + 0.13 * (hi - lo)))
-        self.ax_trace.set_ylim(lo - band * 1.15, hi + 0.2 * (hi - lo))
-        _title(self.ax_trace,
-               f"whole session, {sess.T} frames - {unit}    grey C_raw, blue C, "
-               f"orange S, | qualified events ({len(ev['peaks'])}), v clip transients")
+        self._trace_span = (lo, hi)
+        self._trace_ylim()
+        self._trace_title_text = (
+            f"whole session, {sess.T} frames - {unit}    grey C_raw, blue C, "
+            f"orange S, | qualified events ({len(ev['peaks'])}), v clip transients")
+        self._trace_title()
         self.zm_raw.set_data(t, raw)
         self.zm_c.set_data(t, den)
         self._update_strip(k)
@@ -586,10 +631,28 @@ class Panels(FieldZoom):
                          wide(ev), field]).astype(np.float32)
         self.im_strip.set_data(img)
 
+    def _trace_ylim(self):
+        """y limits of the whole-session trace: S in a band under the trace,
+        the marks above it, and -- once the whole-field score is there -- a
+        band for its line above the marks (FIELD_BAND_YLIM puts the line's zero
+        at the bottom of that band)."""
+        if self._trace_span is None:
+            return
+        lo, hi = self._trace_span
+        band = TRACE_BAND * (hi - lo)
+        head = TRACE_HEAD_FIELD if self.ax_trace_f.get_visible() else TRACE_HEAD
+        self.ax_trace.set_ylim(lo - band * TRACE_FOOT, hi + head * (hi - lo))
+
+    def _trace_title(self):
+        extra = ("    top: whole-field change (dotted = its threshold)"
+                 if self.ax_trace_f.get_visible() else "")
+        _title(self.ax_trace, getattr(self, "_trace_title_text", "") + extra)
+
     def set_field_z(self, z):
         """Whole-field change score per frame (stats.field_change_z): the 'field'
-        row of the strip (white at 2 x FIELD_Z and above) and the orange line in
-        the zoomed trace.  Same for every cell."""
+        row of the strip (white at 2 x FIELD_Z and above), the line in the
+        zoomed trace, and the line in the band at the top of the whole-session
+        trace.  Same for every cell."""
         z = np.clip(np.asarray(z, np.float32), 0, None)
         T = len(z)
         edges = np.linspace(0, T, STRIP_COLS + 1).astype(np.int64)
@@ -597,6 +660,20 @@ class Panels(FieldZoom):
         self._strip_field = np.clip(binned / (2 * FIELD_Z), 0, 1).astype(np.float32)
         self.zm_field.set_data(np.arange(T), z)
         self.ax_zoom_f.set_visible(True)
+        # the whole session has more frames than the panel has pixels: the
+        # largest value of each stretch is drawn, so a jump of one frame stays
+        n = int(min(T, TRACE_FIELD_BINS))
+        e2 = np.linspace(0, T, n + 1).astype(np.int64)
+        top = np.array([z[a:max(e, a + 1)].max() for a, e in zip(e2[:-1], e2[1:])])
+        xs = (e2[:-1] + e2[1:]) / 2.0
+        self.ln_field.set_data(xs, top)
+        if self._field_fill is not None:
+            self._field_fill.remove()
+        self._field_fill = self.ax_trace_f.fill_between(xs, 0, top, color=D.COL_DELETE,
+                                                        alpha=0.30, lw=0)
+        self.ax_trace_f.set_visible(True)
+        self._trace_ylim()
+        self._trace_title()
         self._zoom_title()
         self._update_strip(self.k)
 

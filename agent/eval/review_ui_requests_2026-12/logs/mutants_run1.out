@@ -1,0 +1,45 @@
+
+== mutant 1_no_std_step: test_review_ui_panels.py -> exit 1; RESULT: 2 FAILURE(S); 102 ok, 2 FAIL
+   FAIL  key i steps through ['cn', 'mean', 'max'] and comes back to where it started
+   FAIL  the field then shows that image on limits of its own (60.0..142.0)
+
+== mutant 1_std_is_the_mean_image: test_review_ui_panels.py -> exit 1; RESULT: 1 FAILURE(S); 103 ok, 1 FAIL
+   FAIL  the field then shows that image on limits of its own (62.7..100.5)
+
+== mutant 2_field_line_averaged_not_max: test_review_ui_panels.py -> exit 0; RESULT: ALL PASS; 104 ok, 0 FAIL
+
+== mutant 2_field_line_on_the_trace_itself: test_review_ui_panels.py -> exit 1; RESULT: 2 FAILURE(S); 102 ok, 2 FAIL
+   FAIL  its zero line lies above the transient marks, which lie above the trace's peak (171 > 182 > 172 px); its full scale ends at the top of the panel
+   FAIL  the panel gained room at the top for it, nothing moved at the bottom; the title names it
+
+== mutant 3_no_light_under_the_mouse: test_review_ui_window.py -> exit 1; RESULT: 2 FAILURE(S); 166 ok, 2 FAIL
+   FAIL  moving the mouse onto a cell lights its outline up and writes its number; nothing is picked by that
+   FAIL  where two outlines lie on each other both light up, with both numbers
+
+== mutant 3_no_dark_edge: test_review_ui_window.py -> exit 1; no RESULT line; 59 ok, 0 FAIL
+   (no FAIL line; the run broke: Traceback (most recent call last): | NotADirectoryError: [WinError 267] The directory name is invalid: 'C:\\Users\\julia\\AppData\\Local\\Temp\\tmpognhtfep\\AVG5x-TSeries-010126-syn1-100um-3z-000\\)
+
+== mutant 4_stacked_without_clearance: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 167 ok, 1 FAIL
+   FAIL  t stacks them: the second trace on a zero line of its own, 8.0 noise SD lower, so that none of its peaks reaches the zero line of the first
+
+== mutant 4_overlaid_opaque: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 167 ok, 1 FAIL
+   FAIL  two picked traces lie on one zero line, see-through so that the one on top does not hide the other; the title says overlaid
+
+== mutant 5_no_taken_over_rule_window: test_review_ui_window.py -> exit 1; RESULT: 2 FAILURE(S); 166 ok, 2 FAIL
+   FAIL  the cell that took over the deleted one is named although its similarity (0.81) is above the notice's 0.6; the other cell at 0.81, which looks like no deleted cell, is not ([])
+   FAIL  the notice says which deleted cell it now looks more like than itself: video pass: 2 neurons. Mark with k / d / m, split or trim with s / t; e ends the pass and sends everything to MATLAB (unmar
+
+== mutant 5_no_taken_over_rule_protocol: test_review_ui_protocol.py -> exit 1; RESULT: 2 FAILURE(S); 98 ok, 2 FAIL
+   FAIL  named: the cell taken over and the weak one, not the one that drifted ([2])
+   FAIL  taken over: matches the deleted cell 0.94, itself as last gone through 0.35; its similarity 0.81 alone would not have named it
+
+== mutant 5_taken_over_never_forgotten: test_review_ui_window.py -> exit 1; RESULT: 4 FAILURE(S); 164 ok, 4 FAIL
+   FAIL  once the reviewer has gone through the set in a pass, the next pass has no notice
+   FAIL  once the reviewer has gone through the set in a pass, it is not named again
+   FAIL  after that pass the next Final Check has a look with nothing to flag
+   FAIL  what the engine saves is the set the last look showed, in its order; the report lists both looks
+
+== mutant 5_margin_ignored: test_review_ui_protocol.py -> exit 1; RESULT: 2 FAILURE(S); 98 ok, 2 FAIL
+   FAIL  the margin decides: a little above the difference and it is not named
+   FAIL  after a pass over the set as it is now, the same footprints name nothing
+MUTANTS DONE exit 0

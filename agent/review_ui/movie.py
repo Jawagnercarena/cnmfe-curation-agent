@@ -118,6 +118,7 @@ class MovieStats:
     max_img: np.ndarray         # (d1, d2) float32, over the sampled frames
     sample_idx: np.ndarray      # (n,) frame numbers of the sample
     sample: np.ndarray          # (n, d1, d2) native dtype
+    std_img: np.ndarray = None  # (d1, d2) float32: standard deviation over the sampled frames
 
 
 def compute_movie_stats(movie: Movie, n_pairs: int = 300, progress=None) -> MovieStats:
@@ -140,10 +141,15 @@ def compute_movie_stats(movie: Movie, n_pairs: int = 300, progress=None) -> Movi
     sample = np.empty((2 * n, movie.d1, movie.d2), movie.dtype)
     idx = np.empty(2 * n, np.int64)
     acc = np.zeros((movie.d1, movie.d2), np.float64)
+    s1 = np.zeros((movie.d1, movie.d2), np.float64)     # sum and sum of squares of the sample,
+    s2 = np.zeros((movie.d1, movie.d2), np.float64)     # for the standard-deviation image
     for i, s in enumerate(starts):
         fr = movie.frames(int(s), int(s) + 2)
         sample[2 * i] = fr[0]
         sample[2 * i + 1] = fr[1]
+        f64 = fr[:2].astype(np.float64)
+        s1 += f64[0] + f64[1]
+        s2 += f64[0] ** 2 + f64[1] ** 2
         idx[2 * i] = s
         idx[2 * i + 1] = s + 1
         d = ndi.gaussian_filter(fr[1].astype(np.float32) - fr[0].astype(np.float32),
@@ -160,10 +166,12 @@ def compute_movie_stats(movie: Movie, n_pairs: int = 300, progress=None) -> Movi
     lo, hi = (float(v) for v in np.percentile(sub, RAW_PCT))
     if hi <= lo:
         hi = lo + 1.0
+    mean = s1 / (2 * n)
+    std_img = np.sqrt(np.clip(s2 / (2 * n) - mean ** 2, 0.0, None)).astype(np.float32)
     return MovieStats(lo=lo, hi=hi, baseline=baseline, noise=noise,
                       mean_img=sample.mean(axis=0, dtype=np.float64).astype(np.float32),
                       max_img=sample.max(axis=0).astype(np.float32),
-                      sample_idx=idx, sample=sample)
+                      sample_idx=idx, sample=sample, std_img=std_img)
 
 
 def to_noise_units(frames: np.ndarray, baseline: np.ndarray, noise: np.ndarray) -> np.ndarray:

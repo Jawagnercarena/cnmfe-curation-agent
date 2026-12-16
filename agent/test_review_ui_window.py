@@ -387,6 +387,58 @@ with tempfile.TemporaryDirectory() as td:
     side = app.txt.get("1.0", "end")
     check("survivor" in side and "overlap" in side and "r " in side,
           "the side list names the survivor and gives each other pick's overlap and trace r with it")
+    # the picked traces: overlaid (one zero line, see-through) or stacked (key t)
+    from review_ui.merge_panels import ALPHA_OVERLAID, STACK_CLEAR
+    y0, y1 = (np.asarray(P.ln_tr[i].get_ydata(), float) for i in (0, 1))
+    check(not app.merge_stacked and not P.stacked
+          and P.ln_tr[0].get_alpha() == ALPHA_OVERLAID and P.ln_tr[1].get_alpha() == ALPHA_OVERLAID
+          and ALPHA_OVERLAID < 0.9 and not P.base_tr[1].get_visible()
+          and not P.lbl_tr[0].get_visible() and "overlaid" in P.ax_tr.get_title(loc="left"),
+          "two picked traces lie on one zero line, see-through so that the one on top does "
+          "not hide the other; the title says overlaid")
+    akey("t")
+    s0, s1 = (np.asarray(P.ln_tr[i].get_ydata(), float) for i in (0, 1))
+    step = float(np.median(y1 - s1))
+    check(app.merge_stacked and P.stacked and np.allclose(s0, y0) and np.allclose(s1, y1 - step)
+          and step >= max(float(y0.max()), float(y1.max())) + STACK_CLEAR - 1e-6
+          and float(s1.max()) <= -STACK_CLEAR + 1e-6,
+          f"t stacks them: the second trace on a zero line of its own, {step:.1f} noise SD "
+          f"lower, so that none of its peaks reaches the zero line of the first")
+    check(P.base_tr[0].get_visible() and P.base_tr[1].get_visible()
+          and float(P.base_tr[1].get_ydata()[0]) == -step
+          and [P.lbl_tr[i].get_text() for i in (0, 1)]
+          == [f"#{int(app.sess.cand_no[k])}" for k in app.sel]
+          and P.lbl_tr[1].get_visible() and not P.lbl_tr[2].get_visible()
+          and "stacked" in P.ax_tr.get_title(loc="left") and "stacked" in app.last_msg,
+          "each stacked trace has its zero line and its cell number; title and text say stacked")
+    akey("t")
+    check(not app.merge_stacked and np.allclose(np.asarray(P.ln_tr[1].get_ydata(), float), y1)
+          and not P.lbl_tr[1].get_visible(), "t again puts them back on one zero line")
+    # the outline under the mouse lights up, with its number, before any click
+    from matplotlib import patheffects
+    check(any(isinstance(e, patheffects.Stroke) for e in (P.lc_pick.get_path_effects() or []))
+          and any(isinstance(e, patheffects.Stroke) for e in (P.lc_all.get_path_effects() or []))
+          and float(P.lc_pick.get_linewidths()[0]) > 2.0,
+          "picked outlines are wide and every outline has a dark edge under it")
+    other = next(k for k in range(app.sess.K) if k not in (a, b)
+                 and not any(e["j"] in (a, b) for e in m.stacked[k]))
+    app._hover_t = 0.0
+    app._on_motion(Ev(inaxes=P.ax_fov, xdata=cen[other][0], ydata=cen[other][1], button=None))
+    check(P._hover == (other,) and len(P.lc_hover.get_segments()) == 1
+          and P.txt_hover.get_text() == f"#{int(app.sess.cand_no[other])}"
+          and P.lc_hover in P.animated and P.txt_hover in P.animated
+          and sorted(app.sel) == [a, b],
+          "moving the mouse onto a cell lights its outline up and writes its number; "
+          "nothing is picked by that")
+    app._hover_t = 0.0
+    app._on_motion(Ev(inaxes=P.ax_fov, xdata=float(col), ydata=float(row), button=None))
+    check(set(P._hover) == {a, b} and len(P.lc_hover.get_segments()) == 2
+          and all(f"#{int(app.sess.cand_no[k])}" in P.txt_hover.get_text() for k in (a, b)),
+          "where two outlines lie on each other both light up, with both numbers")
+    app._hover_t = 0.0
+    app._on_motion(Ev(inaxes=None, xdata=None, ydata=None, button=None))
+    check(P._hover == () and P.txt_hover.get_text() == "" and len(P.lc_hover.get_segments()) == 0,
+          "and the light goes out when the mouse leaves the field")
     fclick(col, row)
     check(sorted(app.sel) == [a, b] and "nothing new to pick" in app.last_msg
           and "never unpicks" in app.last_msg and len(app.dots) == 3,
@@ -951,6 +1003,67 @@ with tempfile.TemporaryDirectory() as td:
           and not gone[0]["motion"]
           and np.array_equal(gone[0]["A"].toarray().ravel(), hook["col_x"]),
           "the deleted cell is read back from the pass that deleted it, as it was shown there")
+    app.quit()
+    app._card_choose("Stop MATLAB and close")
+    fake.join(timeout=10)
+
+    print("a kept cell that takes over a deleted one is named even when its own similarity stays high")
+    # Second real pass, 2026-12-16: #135 took over the motion-deleted #205 while its
+    # similarity to itself stayed at 0.81, above the notice's 0.60, and nothing was said.
+    # Here the update gives y the footprint of the deleted x with similarity 0.81, and z
+    # the same similarity with its footprint untouched.
+    from review_ui.review_app import TAKEN_MARGIN, WEAK_SIM
+    folder, fake, app = open_review("ui_taken")
+    hook = {"on": False}
+
+    def take_over(eng):
+        if not hook["on"]:
+            return
+        hook["on"] = False
+        ids = [int(i) for i in eng.ids]
+        eng.A[:, ids.index(hook["y"])] = hook["col_x"]
+        eng.sim[ids.index(hook["y"])] = 0.81
+        eng.sim[ids.index(hook["z"])] = 0.81
+
+    fake.on_update = take_over
+    fake.start()
+    pump(lambda: app.mode == "pass")
+    ids1 = [int(i) for i in app.sess.ids]
+    hook["x"], hook["y"], hook["z"] = ids1
+    hook["col_x"] = app.state["A"][:, 0].toarray().ravel().copy()
+    nx, ny, nz = (app._number_of(i) for i in ids1)
+    app.goto(0)
+    akey("m")
+    akey("e")
+    app._card_choose("End the pass")
+    at_ask("intermediate_update")
+    hook["on"] = True
+    app._card_choose("Yes")
+    at_ask("pre_video_merge")
+    app._card_choose("Skip")
+    ok = pump(lambda: app.mode == "pass" and app.req.get("view") == "video")
+    ky = [int(i) for i in app.sess.ids].index(hook["y"])
+    e = app.reshaped.get(ky, {})
+    check(ok and 0.81 >= WEAK_SIM and sorted(app.reshaped) == [ky] and e.get("taken")
+          and e["like"]["number"] == nx and e["like"]["cos"] > 0.999
+          and e["own"] is not None and e["like"]["cos"] - e["own"] >= TAKEN_MARGIN,
+          f"the cell that took over the deleted one is named although its similarity (0.81) is "
+          f"above the notice's {WEAK_SIM}; the other cell at 0.81, which looks like no deleted "
+          f"cell, is not ({sorted(app.reshaped)})")
+    want = (f"#{ny}: similarity 0.81 -- it now looks MORE like #{nx}, which you motion-deleted in "
+            f"the footprint pass (footprint match 1.00), than like itself as you last saw it "
+            f"({e.get('own', 0) or 0:.2f})")
+    tail = app._log_lines[-2:]
+    check(len(tail) == 2 and "CHANGED 1 footprint(s)" in tail[0]
+          and "or now more like a cell you deleted than like itself" in tail[0]
+          and tail[1].strip() == want and "1 footprint(s) CHANGED" in app.var_banner.get(),
+          f"the notice says which deleted cell it now looks more like than itself: {tail[1].strip()}")
+    akey("e")
+    app._card_choose("End the pass")
+    at_ask("another_video_pass")
+    app._card_choose("Yes, go again")
+    check(pump(lambda: app.mode == "pass" and app.seen_seq > 4) and app.reshaped == {},
+          "once the reviewer has gone through the set in a pass, it is not named again")
     app.quit()
     app._card_choose("Stop MATLAB and close")
     fake.join(timeout=10)

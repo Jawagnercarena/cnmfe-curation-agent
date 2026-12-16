@@ -1,0 +1,3 @@
+52 saved neurons; 110 cells deleted during the review
+saved neurons that match a deleted cell better than themselves (footprint and trace): 1
+  saved #135: footprint 0.98 to #205 (motion-deleted in request 10) against 0.76 to itself; trace r 0.95 against 0.78; sim at the next Final Check 0.81

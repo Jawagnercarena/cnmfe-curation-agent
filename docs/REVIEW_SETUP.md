@@ -230,12 +230,16 @@ If your MATLAB is not at `C:\Program Files\MATLAB\R2023b\bin\matlab.exe`, copy
    order as in MATLAB; each question appears in the window as a card with
    buttons. The keys are listed in the window. `k`, `d` and `m` keep, delete
    and motion-delete as in MATLAB; `n` steps through the transients, `p` plays,
-   `s` and `t` split and trim, `e` ends a pass.
+   `s` and `t` split and trim, `e` ends a pass. `i` steps the field image
+   through Cn, mean, max and standard deviation. On the merge screen the
+   outline under the mouse lights up with its number, and `t` switches the
+   picked traces between overlaid and stacked.
 4. **Read the notice when a pass or the merge step opens.** After an update, a
    kept cell can end up on the signal of a neighbour you deleted. The MATLAB
    review does the same and shows nothing. The window lists every cell whose
-   footprint an update changed strongly and names the deleted cell it now looks
-   like. Look at those cells again before you go on.
+   footprint an update changed strongly, and every cell that now looks more
+   like a cell you deleted than like itself, and names that deleted cell. Look
+   at those cells again before you go on.
 5. **Look before you save.** "Save now" writes the neuron set as it is when the
    "Final Check" question comes up, and that set comes out of an update. The
    window loads it behind the question, and the note on the card names the

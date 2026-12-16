@@ -338,6 +338,7 @@ with tempfile.TemporaryDirectory() as td:
     dist = (0.01 + 0.001 * np.random.default_rng(3).normal(size=sess.T)).astype(np.float32)
     dist[300:303] += 0.2
     check(not P.ax_zoom_f.get_visible(), "the whole-field axis stays hidden until the scan has run")
+    field_axis_before, ylim_before = P.ax_trace_f.get_visible(), P.ax_trace.get_ylim()
     model.set_disturbance(dist)
     P.set_field_z(model.field_z)
     row = np.asarray(P.im_strip.get_array())[3]
@@ -346,6 +347,72 @@ with tempfile.TemporaryDirectory() as td:
           "strip has 4 rows; the whole-field row is white at the injected change and dark elsewhere")
     check(P.ax_zoom_f.get_visible() and len(P.zm_field.get_xdata()) == sess.T,
           "the whole-field score is drawn under the zoomed trace")
+    # ... and along the whole session, in a band of its own above the trace and its marks
+    from review_ui.panels import FIELD_BAND_TOP, TRACE_FIELD_BINS, field_modes
+    from review_ui.stats import FIELD_Z
+    fig.canvas.draw()
+    zf = np.clip(np.asarray(model.field_z, float), 0, None)
+    yb = np.asarray(P.ln_field.get_ydata(), float)
+    lo_t, hi_t = P._trace_span
+    span = hi_t - lo_t
+
+    def ypx(ax, y):
+        return float(ax.transData.transform((0.0, y))[1])
+
+    zero_px, full_px = ypx(P.ax_trace_f, 0.0), ypx(P.ax_trace_f, FIELD_BAND_TOP * FIELD_Z)
+    marks_px, peak_px = ypx(P.ax_trace, hi_t + 0.13 * span), ypx(P.ax_trace, hi_t)
+    check(not field_axis_before and P.ax_trace_f.get_visible()
+          and len(yb) == min(sess.T, TRACE_FIELD_BINS) and abs(float(yb.max()) - float(zf.max())) < 1e-4,
+          "the whole-field score is drawn on the whole-session trace too, hidden until the scan "
+          "has run; the injected change of three frames keeps its full height")
+    check(zero_px > marks_px > peak_px and abs(full_px - P.ax_trace.get_window_extent().y1) < 1.0,
+          f"its zero line lies above the transient marks, which lie above the trace's peak "
+          f"({zero_px:.0f} > {marks_px:.0f} > {peak_px:.0f} px); its full scale ends at the top of the panel")
+    check(P.ax_trace.get_ylim()[1] > ylim_before[1] and P.ax_trace.get_ylim()[0] == ylim_before[0]
+          and "whole-field change" in P.ax_trace.get_title(loc="left"),
+          "the panel gained room at the top for it, nothing moved at the bottom; the title names it")
+    # a session with more frames than the line has points: one frame must not get lost
+    z_long = np.ones(5 * TRACE_FIELD_BINS + 7, np.float32)
+    z_long[2 * TRACE_FIELD_BINS + 3] = 30.0
+    P.set_field_z(z_long)
+    yl = np.asarray(P.ln_field.get_ydata(), float)
+    check(len(yl) == TRACE_FIELD_BINS and float(yl.max()) == 30.0 and int((yl > 1.5).sum()) == 1
+          and float(np.median(yl)) == 1.0,
+          f"with {len(z_long)} frames on {TRACE_FIELD_BINS} points a jump of ONE frame keeps its full "
+          f"height: each point is the largest value of its stretch, not the mean")
+    P.set_field_z(model.field_z)
+    # the standard-deviation image of the field (key i)
+    import dataclasses
+    chk = ms.sample.astype(np.float64).std(axis=0)
+    check(ms.std_img.shape == (sess.d1, sess.d2) and ms.std_img.dtype == np.float32
+          and float(np.abs(chk - ms.std_img).max()) < 1e-3,
+          "the movie statistics hold the standard deviation of the sampled frames, pixel by pixel")
+    modes = field_modes(sess, ms)
+    start = P.bg_mode
+
+    def cycle_to(mode):
+        """Step the field image until it shows `mode`; False when it never does."""
+        for _ in range(len(modes) + 2):
+            if P.bg_mode == mode:
+                return True
+            P.cycle_background()
+        return P.bg_mode == mode
+
+    seen = []
+    for _ in range(len(modes)):
+        P.cycle_background()
+        seen.append(P.bg_mode)
+    check(modes == ["cn", "mean", "max", "std"] and seen[-1] == start and sorted(seen) == sorted(modes),
+          f"key i steps through {modes} and comes back to where it started")
+    at_std = cycle_to("std")
+    lim_std = P.im_fov.get_clim()
+    check(at_std and np.array_equal(np.asarray(P.im_fov.get_array()), ms.std_img)
+          and "standard deviation" in P.ax_fov.get_title(loc="left")
+          and lim_std[0] >= 0 and lim_std[1] <= float(ms.std_img.max()) + 1e-6 and lim_std[1] > lim_std[0],
+          f"the field then shows that image on limits of its own ({lim_std[0]:.1f}..{lim_std[1]:.1f})")
+    check(field_modes(sess, dataclasses.replace(ms, std_img=None)) == ["cn", "mean", "max"],
+          "movie statistics without that image leave the step out")
+    cycle_to(start)
     P.update_marks()
     P.cycle_background()
     P.toggle_contours()

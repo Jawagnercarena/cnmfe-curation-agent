@@ -502,6 +502,58 @@ def deleted_before(d: Path, before_seq: int) -> list:
     return [out[i] for i in sorted(out)]
 
 
+def last_pass_state(d: Path, before_seq: int):
+    """The neuron set of the last pass of this review that was answered before
+    request before_seq, as it was shown in that pass: {"seq", "ids", "A"} (A:
+    pixels x K csc, MATLAB pixel order), or None.  It is the set the reviewer
+    last went through; a merge step and a final look do not count.
+
+    As deleted_before: a pass that belongs to an earlier review of the folder
+    (before 'Existing review found', or before 'Start over') is left out, and
+    a file that cannot be read gives None.  Read-only."""
+    d = Path(d)
+    last = None
+    for seq in list_requests(d):
+        if seq >= int(before_seq):
+            break
+        try:
+            req = read_request(d, seq)
+        except ValueError:
+            continue
+        if req is None:
+            continue
+        kind, key = req.get("kind"), req.get("key")
+        if kind == "ask" and key == "existing_review":
+            last = None
+            continue
+        if kind not in ("ask", "pass") or not rep_path(d, seq).is_file():
+            continue
+        try:
+            rep = sio.loadmat(str(rep_path(d, seq)))
+        except Exception:
+            continue
+        if float(np.asarray(rep.get("abort", 0)).ravel()[0]) != 0:
+            continue
+        if kind == "ask":
+            if key == "resume" and "choice" in rep \
+                    and str(np.asarray(rep["choice"]).ravel()[0]).strip() == "Start over":
+                last = None
+            continue
+        if "del_ids" in rep and state_path(d, seq).is_file():
+            last = seq
+    if last is None:
+        return None
+    try:
+        st = sio.loadmat(str(state_path(d, last)), variable_names=["A", "ids"])
+        A = sp.csc_matrix(st["A"])
+        ids = [int(i) for i in np.asarray(st["ids"], np.int64).ravel()]
+    except Exception:
+        return None
+    if A.shape[1] != len(ids):
+        return None
+    return {"seq": int(last), "ids": ids, "A": A}
+
+
 # ------------------------------------------------------------------ journal
 
 class Journal:

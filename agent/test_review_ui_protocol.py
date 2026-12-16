@@ -496,9 +496,15 @@ with tempfile.TemporaryDirectory() as td:
         return A[:, j].toarray().ravel()
 
     check(protocol.deleted_before(d, 99) == [], "an empty folder: nothing was deleted")
+    check(protocol.last_pass_state(d, 99) is None, "... and there is no pass the reviewer went through")
     A1 = put_pass(1, [1, 2, 3, 4], [2, 3], motion=[3])
     put_ask(2, "resume", "Resume", ["Resume", "Start over"])
     A3 = put_pass(3, [1, 4], [4], view="video")
+    ref3, ref2 = protocol.last_pass_state(d, 4), protocol.last_pass_state(d, 3)
+    check(ref3 is not None and ref3["seq"] == 3 and ref3["ids"] == [1, 4]
+          and np.array_equal(ref3["A"].toarray(), A3.toarray())
+          and ref2 is not None and ref2["seq"] == 1 and ref2["ids"] == [1, 2, 3, 4],
+          "last_pass_state: the set of the last answered pass before a request, as it was shown")
     got = protocol.deleted_before(d, 4)
     check([g["id"] for g in got] == [2, 3, 4] and [g["seq"] for g in got] == [1, 1, 3]
           and [g["view"] for g in got] == ["footprint", "footprint", "video"]
@@ -512,6 +518,8 @@ with tempfile.TemporaryDirectory() as td:
     check([g["id"] for g in protocol.deleted_before(d, 3)] == [2, 3],
           "only the passes before the request asked about are read")
     put_ask(4, "resume", "Start over", ["Resume", "Start over"])
+    check(protocol.last_pass_state(d, 5) is None,
+          "last_pass_state: 'Start over' begins a new review, the earlier passes do not count")
     A5 = put_pass(5, [1, 2, 3, 4], [1])
     got = protocol.deleted_before(d, 6)
     check([g["id"] for g in got] == [1] and np.array_equal(got[0]["A"].toarray().ravel(), col(A5, 0)),
@@ -520,7 +528,11 @@ with tempfile.TemporaryDirectory() as td:
     put_pass(7, [2, 3, 4], [3], state=False)
     check([g["id"] for g in protocol.deleted_before(d, 8)] == [1],
           "an aborted pass and a pass whose state file is gone are skipped, without an error")
+    check(protocol.last_pass_state(d, 8)["seq"] == 5,
+          "last_pass_state skips them as well")
     put_ask(8, "existing_review", "Overwrite", ["Overwrite", "Cancel"])
+    check(protocol.last_pass_state(d, 9) is None,
+          "last_pass_state: 'Existing review found' begins a new review too")
     check(protocol.deleted_before(d, 9) == [],
           "'Existing review found' begins a new review as well")
     put_pass(9, [1, 2], [2])
@@ -529,6 +541,66 @@ with tempfile.TemporaryDirectory() as td:
     check([g["id"] for g in got] == [2] and got[0]["seq"] == 10
           and np.array_equal(got[0]["A"].toarray().ravel(), col(A10, 0)),
           "an id deleted in two passes is listed once, as it was deleted last")
+
+print("the notice rule (review_app.find_reshaped): weak, or taken over by a deleted cell")
+with tempfile.TemporaryDirectory() as td:
+    from review_ui.review_app import LIKE_MIN, TAKEN_MARGIN, WEAK_SIM, find_reshaped
+
+    d = Path(td) / ".review_ui"
+    d.mkdir()
+    PX, TT = 60, 4
+    rng = np.random.default_rng(5)
+    base = np.zeros((PX, 4))
+    for j in range(4):                       # four cells on pixels of their own
+        base[j * 12:j * 12 + 10, j] = 1.0 + rng.random(10)
+
+    def put_state(seq, ids, A, sim):
+        zeros = np.zeros((len(ids), TT), np.float32)
+        sio.savemat(str(protocol.state_path(d, seq)), {
+            "A": sp.csc_matrix(A), "ids": np.asarray(ids, float).reshape(-1, 1),
+            "sim": np.asarray(sim, float).reshape(-1, 1), "C": zeros, "C_raw": zeros,
+            "S": zeros, "d1": 6.0, "d2": 10.0, "seq": float(seq)})
+
+    def unit(v):
+        return v / np.linalg.norm(v)
+
+    # pass 1 shows cells 1..4; cell 2 is deleted
+    put_state(1, [1, 2, 3, 4], base, [1, 1, 1, 1])
+    protocol.atomic_write_text(protocol.req_path(d, 1), json.dumps(
+        {"seq": 1, "kind": "pass", "view": "video", "n": 4, "n_review": 4, "token": "t"}))
+    protocol.write_reply(d, 1, del_ids=np.asarray([2.0]).reshape(-1, 1),
+                         motion_ids=np.asarray([2.0]).reshape(-1, 1))
+    # after an update: cell 1 is now mostly the deleted cell 2 (similarity 0.81 as the engine
+    # sees it), cell 3 drifted a little towards it, cell 4 lost its shape but looks like none
+    took = 0.35 * unit(base[:, 0]) + 0.94 * unit(base[:, 1])
+    drift = 0.99 * unit(base[:, 2]) + 0.10 * unit(base[:, 1])
+    other = rng.random(PX) * (base.sum(axis=1) == 0)
+    now = np.column_stack([took, drift, other])
+    put_state(2, [1, 3, 4], now, [0.81, 0.97, 0.30])
+    found = find_reshaped(d, protocol.load_state(d, 2), 2)
+    c_del, c_own = float(unit(took) @ unit(base[:, 1])), float(unit(took) @ unit(base[:, 0]))
+    check(sorted(found) == [0, 2], f"named: the cell taken over and the weak one, not the one that drifted ({sorted(found)})")
+    e = found.get(0, {})
+    check(e.get("taken") and e["sim"] == 0.81 and e["sim"] >= WEAK_SIM
+          and e["like"]["id"] == 2 and e["like"]["motion"] and e["like"]["view"] == "video"
+          and abs(e["like"]["cos"] - c_del) < 1e-6 and abs(e["own"] - c_own) < 1e-6
+          and c_del >= LIKE_MIN and c_del - c_own >= TAKEN_MARGIN,
+          f"taken over: matches the deleted cell {c_del:.2f}, itself as last gone through "
+          f"{c_own:.2f}; its similarity 0.81 alone would not have named it")
+    w = found.get(2, {})
+    check(w.get("sim") == 0.30 and not w.get("taken") and w.get("like") is None,
+          "weak: similarity below the limit, like no deleted cell")
+    check(1 not in found and float(unit(drift) @ unit(base[:, 1])) < LIKE_MIN,
+          "a cell that drifted a little towards the deleted one is left alone")
+    edge = find_reshaped(d, protocol.load_state(d, 2), 2, margin=c_del - c_own + 0.01)
+    check(0 not in edge and 2 in edge, "the margin decides: a little above the difference and it is not named")
+    # the reviewer goes through the set again (pass 2 answered): nothing is named after it
+    protocol.atomic_write_text(protocol.req_path(d, 2), json.dumps(
+        {"seq": 2, "kind": "pass", "view": "footprint", "n": 3, "n_review": 4, "token": "t"}))
+    protocol.write_reply(d, 2, del_ids=np.zeros((0, 1)), motion_ids=np.zeros((0, 1)))
+    put_state(3, [1, 3, 4], now, [1, 1, 1])
+    check(find_reshaped(d, protocol.load_state(d, 3), 3) == {},
+          "after a pass over the set as it is now, the same footprints name nothing")
 
 print(f"\nRESULT: {'ALL PASS' if not fails else str(len(fails)) + ' FAILURE(S)'}")
 sys.exit(1 if fails else 0)

@@ -37,6 +37,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
+import scipy.sparse as sp
 
 from . import contours as _contours
 from . import display as D
@@ -72,7 +73,7 @@ z  Z       zoom the clip (or mouse wheel)
 r          under footprint: Cn <-> PNR
 =  -       brighter / darker (raw view)
 h  H       explain numbers / kept ranges
-i  a       field: Cn/mean/max; all (wheel zooms)
+i  a       field: Cn/mean/max/SD; all (wheel zooms)
 o          outlines on / off
 click      image: cells there;  trace: clip
 q          quit"""
@@ -87,7 +88,9 @@ x  X       next / previous suggested pair
 Enter      merge the picked cells (first survives)
 Esc        clear the picks
 u          undo the last pick, or the last group
+t          traces: overlaid <-> stacked
 i  o       field image / other outlines on, off
+mouse      over the field: lights up the outline there
 e          finish the merge step
 q          quit"""
 CARD_GUARD = 0.6      # seconds a new card ignores number keys (a stray keypress)
@@ -97,9 +100,71 @@ CARD_GUARD = 0.6      # seconds a new card ignores number keys (a stray keypress
 MOUSE_ONLY_ASKS = ("final_check", "existing_review")
 WEAK_SIM = 0.60       # below this a footprint counts as reshaped by an update
 LIKE_MIN = 0.60       # footprint cosine from which a reshaped cell is said to look like a deleted one
+# A cell counts as TAKEN OVER when it matches a cell deleted in this review by
+# this much more than it matches its own footprint as last gone through.  It is
+# the case the similarity alone misses: two candidates that overlapped from the
+# start, one deleted, and the kept one moved onto its signal while its own
+# similarity stayed high (second real pass, 2026-12-16: #135 took over the
+# motion-deleted #205 at similarity 0.81; match 0.95 to #205 against 0.81 to
+# itself).  0.10 on both recorded real passes (18 requests that came with a
+# neuron set): it names that case the first time it could and the first
+# pass's #137, and two further cells (#134 and #145, own match 0.53 and 0.17);
+# 0.15 misses #135 at first, 0.05 adds near-duplicates that drifted.
+TAKEN_MARGIN = 0.10
 LOOK_BUTTON = "Look at them first"     # on the Final Check card: puts the card aside (the final look)
 LOOK_READ_ONLY = ("final look: nothing can be marked or changed here. e brings the Final Check "
                   "question back; 'Delete neurons' there opens a pass on this set")
+
+
+def find_reshaped(d, state, seq, weak_sim=WEAK_SIM, like_min=LIKE_MIN, margin=TAKEN_MARGIN) -> dict:
+    """The cells of the neuron set `state` (request `seq` in the protocol
+    folder `d`) that the notice names: column index -> {"sim", "like", "own",
+    "taken"} (ReviewApp._find_reshaped says what these are; like carries the
+    deleted neuron's "id").  No window needed: the rule can be replayed on a
+    recorded review."""
+    A = sp.csc_matrix(state["A"])
+    K = A.shape[1]
+    ids = [int(i) for i in state["ids"]]
+    sim = np.asarray(state["sim"], np.float64)
+    here = set(ids)
+    gone = [g for g in protocol.deleted_before(d, seq)
+            if g["id"] not in here and g["A"].shape[0] == A.shape[0]]
+    na = np.sqrt(np.asarray(A.multiply(A).sum(axis=0)).ravel())
+    best_cos = np.full(K, -1.0)
+    best_j = np.full(K, -1)
+    if gone and K:
+        G = sp.hstack([g["A"] for g in gone]).tocsc()
+        ng = np.sqrt(np.asarray(G.multiply(G).sum(axis=0)).ravel())
+        ok = (na[:, None] > 0) & (ng[None, :] > 0)
+        cos = np.where(ok, np.asarray((A.T @ G).todense())
+                       / np.where(ok, na[:, None] * ng[None, :], 1.0), -1.0)
+        best_j = cos.argmax(axis=1)
+        best_cos = cos[np.arange(K), best_j]
+    own = np.full(K, np.nan)
+    ref = protocol.last_pass_state(d, seq) if gone else None
+    if ref is not None and ref["A"].shape[0] == A.shape[0]:
+        col = {ident: j for j, ident in enumerate(ref["ids"])}
+        R = ref["A"]
+        nr = np.sqrt(np.asarray(R.multiply(R).sum(axis=0)).ravel())
+        for k, ident in enumerate(ids):
+            j = col.get(ident)
+            if j is not None and na[k] > 0 and nr[j] > 0:
+                own[k] = float(A[:, k].multiply(R[:, j]).sum()) / (na[k] * nr[j])
+    out = {}
+    for k in range(K):
+        weak = bool(sim[k] < weak_sim)
+        taken = bool(best_cos[k] >= like_min and np.isfinite(own[k])
+                     and best_cos[k] - own[k] >= margin)
+        if not (weak or taken):
+            continue
+        like = None
+        if best_cos[k] >= like_min:
+            g = gone[int(best_j[k])]
+            like = {"id": int(g["id"]), "cos": float(best_cos[k]), "view": g["view"],
+                    "motion": g["motion"]}
+        out[k] = {"sim": float(sim[k]), "like": like,
+                  "own": float(own[k]) if np.isfinite(own[k]) else None, "taken": taken}
+    return out
 
 
 class ReviewApp(ViewerApp):
@@ -131,6 +196,8 @@ class ReviewApp(ViewerApp):
         self.sugg: list = []           # merge step: suggested pairs (a, b, overlap, r)
         self.sugg_i = -1
         self.dots: list = []           # merge step: where the clicks landed, (x, y)
+        self.merge_stacked = False     # merge step: picked traces stacked (key t), kept across steps
+        self._hover_t = 0.0            # merge step: when the outline under the mouse was last looked up
         self.mode = "waiting"          # waiting | ask | look | pass | merge | failed | done | dead
         self.look = None               # the set shown with a 'Final Check' question: {seq, K, first}
         self.failed = None             # mode 'failed': {req, text} of the request that did not open
@@ -605,40 +672,29 @@ class ReviewApp(ViewerApp):
         return int(np.asarray(self.number_of_id)[max(ident, 1) - 1])
 
     def _find_reshaped(self, state, sess, seq) -> dict:
-        """cell -> {"sim", "like"} for the cells of this set whose footprint an
-        update changed strongly since the reviewer last went through it (sim
-        below WEAK_SIM).  like: the neuron deleted in an earlier pass that the
-        footprint now resembles most, when the cosine reaches LIKE_MIN."""
-        weak = [k for k in range(sess.K) if sess.sim[k] < WEAK_SIM]
-        if not weak:
-            return {}
+        """cell -> {"sim", "like", "own", "taken"} for the cells of this set
+        that the notice names.  Two ways in:
+          weak   the engine's similarity of the footprint to itself across the
+                 updates since the reviewer last went through the set is
+                 below WEAK_SIM;
+          taken  the footprint matches a cell deleted earlier in this review
+                 (as shown in the pass that deleted it) at LIKE_MIN or more,
+                 and by TAKEN_MARGIN more than it matches its OWN footprint as
+                 shown in the last pass the reviewer went through.
+        like: the deleted neuron the footprint resembles most, when the cosine
+        reaches LIKE_MIN.  own: the match to itself as last gone through (None
+        when the cell was not in that pass)."""
         try:
-            gone = protocol.deleted_before(self.d, seq)
+            found = find_reshaped(self.d, state, seq)
         except Exception as exc:       # the notice itself must not be lost to this
-            gone = []
+            found = {k: {"sim": float(sess.sim[k]), "like": None, "own": None, "taken": False}
+                     for k in range(sess.K) if sess.sim[k] < WEAK_SIM}
             self.say(f"NOTE: the earlier passes could not be read ({type(exc).__name__}: {exc}); "
                      f"changed footprints are listed without the deleted cells they resemble")
-        A = state["A"]
-        here = set(int(i) for i in sess.ids)
-        gone = [g for g in gone if g["id"] not in here and g["A"].shape[0] == A.shape[0]]
-        out = {}
-        for k in weak:
-            a = A[:, k]
-            na = float(np.sqrt(a.multiply(a).sum()))
-            best = None
-            for g in gone:
-                nb = float(np.sqrt(g["A"].multiply(g["A"]).sum()))
-                if na <= 0 or nb <= 0:
-                    continue
-                cos = float(a.multiply(g["A"]).sum()) / (na * nb)
-                if best is None or cos > best[0]:
-                    best = (cos, g)
-            like = None
-            if best is not None and best[0] >= LIKE_MIN:
-                like = {"number": self._number_of(best[1]["id"]), "cos": best[0],
-                        "view": best[1]["view"], "motion": best[1]["motion"]}
-            out[k] = {"sim": float(sess.sim[k]), "like": like}
-        return out
+        for e in found.values():
+            if e["like"]:
+                e["like"]["number"] = self._number_of(e["like"]["id"])
+        return found
 
     def _reshaped_text(self, k: int) -> str:
         e = self.reshaped[k]
@@ -647,9 +703,13 @@ class ReviewApp(ViewerApp):
         if like:
             how = "motion-deleted" if like["motion"] else "deleted"
             where = VIEW_NAMES.get(like["view"])
-            text += (f" -- it now looks like #{like['number']}, which you {how} in "
+            only_taken = e.get("taken") and e["sim"] >= WEAK_SIM
+            text += (f" -- it now looks {'MORE ' if only_taken else ''}like #{like['number']}, "
+                     f"which you {how} in "
                      f"{'the ' + where + ' pass' if where else 'an earlier pass'} "
                      f"(footprint match {like['cos']:.2f})")
+            if only_taken:
+                text += f", than like itself as you last saw it ({e['own']:.2f})"
         return text
 
     def _say_reshaped(self):
@@ -657,9 +717,12 @@ class ReviewApp(ViewerApp):
         if not self.reshaped:
             return
         order = sorted(self.reshaped, key=lambda k: self.reshaped[k]["sim"])
+        only_weak = all(self.reshaped[k]["sim"] < WEAK_SIM for k in order)
+        how = (f"similarity to the footprint you saw, below {WEAK_SIM}; 1 = unchanged" if only_weak
+               else f"similarity to the footprint you saw below {WEAK_SIM}, or now more like a "
+                    f"cell you deleted than like itself; 1 = unchanged")
         self.say(f"MATLAB's updates CHANGED {len(order)} footprint(s) strongly since you last "
-                 f"went through them (similarity to the footprint you saw, below {WEAK_SIM}; "
-                 f"1 = unchanged):")
+                 f"went through them ({how}):")
         for k in order[:8]:
             self.say("    " + self._reshaped_text(k))
         if len(order) > 8:
@@ -873,6 +936,9 @@ class ReviewApp(ViewerApp):
         return False
 
     def handle_motion(self, event) -> None:
+        if isinstance(self.panels, MergePanels):
+            self._merge_hover(event)
+            return
         d = self.draw
         if (d is None or not d["dragging"] or event.inaxes is not self.panels.ax_clip
                 or event.xdata is None):
@@ -1002,6 +1068,7 @@ class ReviewApp(ViewerApp):
         self.sugg = model.merge_suggestions()
         self._merge_ui(True)
         self.load_set(sess, model, announce=False, panels_cls=MergePanels)
+        self.panels.stacked = self.merge_stacked
         restored = 0
         for g in self.journal.replay_groups():
             ks = [int(np.flatnonzero(sess.ids == i)[0]) for i in g if (sess.ids == i).any()]
@@ -1188,6 +1255,36 @@ class ReviewApp(ViewerApp):
         self._merge_refresh()
         self.say(msg)
 
+    def _merge_hover(self, event):
+        """The outline(s) under the mouse light up, with their numbers, before
+        any click: on a field where most outlines lie on another one this is
+        what tells them apart.  Looked up at most 25 times a second, and drawn
+        on top of the finished picture, so it costs no full redraw."""
+        p = self.panels
+        if self.mode != "merge" or self.card is not None:
+            cells = ()
+        elif event is None or event.inaxes is not p.ax_fov or event.xdata is None:
+            cells = ()
+        else:
+            now = time.time()
+            if now - self._hover_t < 0.04:
+                return
+            self._hover_t = now
+            cells = self.m.cells_at(float(event.ydata), float(event.xdata))
+        if p.set_hover(cells):
+            self._blit()
+
+    def _merge_traces(self):
+        """t: the picked traces on one zero line, or each on its own."""
+        self.merge_stacked = not self.merge_stacked
+        self.panels.stacked = self.merge_stacked
+        self._merge_refresh()
+        self.say("picked traces: " + ("stacked, each on its own zero line, the first pick on top "
+                                      "(events that happen together stand one above the other)"
+                                      if self.merge_stacked else "overlaid on one zero line")
+                 + ("" if len(self.sel) > 1 else " -- shows with two or more picked cells"),
+                 kind="mergetraces")
+
     def _merge_zoom_out(self):
         p = self.panels
         changed = p.fov_reset()
@@ -1225,6 +1322,8 @@ class ReviewApp(ViewerApp):
             self._merge_undo()
         elif ch == "a":
             self._merge_zoom_out()
+        elif ch == "t":
+            self._merge_traces()
         elif ch == "z":
             self.fov_zoom(+1)
         elif ch == "Z":

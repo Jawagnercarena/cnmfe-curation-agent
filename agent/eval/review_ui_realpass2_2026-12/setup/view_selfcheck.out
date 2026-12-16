@@ -1,0 +1,29 @@
+  window log: C:\acorn_scratch\realpass2_pnb102\setup\view_selfcheck\view_AVG5x-TSeries-091526-pnb102-486um-3z-000_20261215_171806.log
+Session: C:\acorn_scratch\realpass2_pnb102\session\AVG5x-TSeries-091526-pnb102-486um-3z-000
+  layout pending: 228 cells in the files, 51 auto-rejected, 177 shown; frame 512 x 512, 15486 frames (2.0 s)
+  movie: AVG5x-TSeries-091526-pnb102-486um-3z-000.tif (tif), 15486 frames, uint8
+  sampling frames for the display limits: 1/300 pairs
+  sampling frames for the display limits: 300/300 pairs
+  display limits 28..210, median pixel noise 5.19 grey levels (3.8 s)
+  computing contours ...
+  computing events ...
+  computing footprints and neighbours ...
+  display dF/F baseline for 177 of 177 cells (2.5 s)
+  orientation check: OK -- median r 0.93 on the footprint vs -0.46 on its transpose, 8 cells
+  ready in 8.5 s
+  statistics reference: vCA1, 43 labelled sessions (measured 2026-12-10)
+canvas 1350 x 990 px
+outlines lying on another one (>= 10% of the smaller outline shared): 130 of 177 candidates
+text output under the figure: 3 lines, needs 68 px of the 980 px height; first line: window log: C:\acorn_scratch\realpass2_pnb102\setup\view_selfcheck\view_AVG5x-TSeries-091526-pnb102-486um-3z-000_20261215_171806.log
+side panel (requested sizes, window 1800 x 980): key list 406 x 312 px of 422 wide; everything but the statistics 482 px; statistics box gets 498 px = 35 lines of 14 px, this candidate needs 34
+full redraw 101 ms
+blit 16.2 ms per frame (62 fps possible, target 12)
+next candidate 196 ms
+next transient 107 ms
+event images ready: [0, 1, 2]
+marks after k, d, m: {'keep': 1, 'delete': 1, 'motion': 1, 'undecided': 174}
+after undo: {'keep': 1, 'delete': 1, 'motion': 0, 'undecided': 175}, at position 3
+  click on stacked outlines: #63 outline lies on 2 others: #228 96% r 0.47; #1 90% r 0.29 (keep)   [% of the smaller outline shared, r = trace correlation]
+  kept-cell ranges: vCA1, 43 sessions; 240 values marked LOW / HIGH over 177 candidates
+key handler: 32 of 32 checks passed
+selfcheck finished without an exception

@@ -28,14 +28,26 @@ back in for the next pass.
 from __future__ import annotations
 
 import numpy as np
+from matplotlib import patheffects as pe
 from matplotlib.collections import LineCollection
 from matplotlib.colors import to_rgb
 
 from . import display as D
-from .panels import FieldZoom, _style, _title, field_image, outline_xy
+from .panels import FieldZoom, _style, _title, field_image, field_modes, outline_xy
 from .stats import noise_sigma
 
 MAX_TRACES = 9            # picked cells whose traces are drawn (3 colours x 3 line styles)
+# A dark edge under a coloured outline, so that it reads on a bright patch of
+# the field as well as on a dark one.
+DARK_EDGE = [pe.Stroke(linewidth=4.8, foreground="#000000", alpha=0.85), pe.Normal()]
+HOVER_EDGE = [pe.Stroke(linewidth=4.2, foreground="#000000", alpha=0.85), pe.Normal()]
+THIN_EDGE = [pe.Stroke(linewidth=2.0, foreground="#000000", alpha=0.55), pe.Normal()]
+ALPHA_OVERLAID = 0.6      # picked traces on one zero line: the one on top must not hide the rest
+# Stacked traces: the distance between two zero lines is the largest peak among
+# the picked traces plus this much (noise SD), so that no peak of a trace runs
+# into the trace above it; never less than STACK_MIN_STEP.
+STACK_CLEAR = 4.0
+STACK_MIN_STEP = 8.0
 HINT = "click cells on the field to pick them"
 
 
@@ -51,6 +63,8 @@ class MergePanels(FieldZoom):
         self.bg_mode = "cn" if self.sess.Cn is not None else "mean"
         self.show_contours = True    # the review panels' choice, carried; not used here
         self.show_others = True      # outlines of the cells that are not picked
+        self.stacked = False         # picked traces: one zero line (False) or one each (True)
+        self._hover = ()             # cells whose outline is lit up under the mouse
         # what app.ViewerApp looks at on any panels
         self.clip_disp = None
         self.ax_clip = None
@@ -79,10 +93,20 @@ class MergePanels(FieldZoom):
                                          vmin=0, vmax=1, origin="upper",
                                          interpolation="nearest")
         self._segs = [outline_xy(self.m, k) for k in range(sess.K)]
-        self.lc_all = LineCollection(self._segs, colors=D.COL_UNDECIDED, linewidths=0.7)
+        self.lc_all = LineCollection(self._segs, colors=D.COL_UNDECIDED, linewidths=0.8,
+                                     path_effects=THIN_EDGE)
         self.ax_fov.add_collection(self.lc_all)
-        self.lc_pick = LineCollection([], linewidths=1.8)
+        self.lc_pick = LineCollection([], linewidths=2.4, path_effects=DARK_EDGE)
         self.ax_fov.add_collection(self.lc_pick)
+        # the outline(s) under the mouse, with their numbers: drawn on top of the
+        # finished picture (animated), so moving the mouse costs no full redraw
+        self.lc_hover = LineCollection([], colors=D.COL_CURRENT, linewidths=1.8,
+                                       path_effects=HOVER_EDGE, animated=True, zorder=6)
+        self.ax_fov.add_collection(self.lc_hover)
+        self.txt_hover = self.ax_fov.text(
+            0, 0, "", color=D.COL_CURRENT, fontsize=9, ha="left", va="bottom", animated=True,
+            zorder=7, clip_on=True,
+            bbox=dict(facecolor="#000000", alpha=0.7, edgecolor="none", pad=1.5))
         (self.dots,) = self.ax_fov.plot([], [], ls="none", marker="o", ms=5, mfc=D.COL_DOT,
                                         mec="#000000", mew=0.8, zorder=5)
         self.ax_fov.set_xlim(-0.5, sess.d2 - 0.5)
@@ -109,8 +133,17 @@ class MergePanels(FieldZoom):
 
         # traces: each picked cell in noise SD of its own trace, and the merged preview
         # the survivor (the first pick) is drawn on top, later picks under it
-        self.ln_tr = [self.ax_tr.plot([], [], lw=0.7, alpha=0.9, zorder=3 + MAX_TRACES - i)[0]
-                      for i in range(MAX_TRACES)]
+        self.ln_tr = [self.ax_tr.plot([], [], lw=0.8, alpha=ALPHA_OVERLAID,
+                                      zorder=3 + MAX_TRACES - i)[0] for i in range(MAX_TRACES)]
+        # stacked view: a zero line and the cell's number for every picked trace
+        self.base_tr = [self.ax_tr.axhline(0, color=D.GRID, lw=0.5, visible=False)
+                        for _ in range(MAX_TRACES)]
+        self.lbl_tr = [self.ax_tr.text(0.004, 0, "", transform=self.ax_tr.get_yaxis_transform(),
+                                       fontsize=7, ha="left", va="bottom", visible=False,
+                                       zorder=30,
+                                       bbox=dict(facecolor="#000000", alpha=0.5,
+                                                 edgecolor="none", pad=0.8))
+                       for _ in range(MAX_TRACES)]
         (self.ln_mtr,) = self.ax_mtr.plot([], [], color=D.COL_LASSO, lw=0.7)
         for ax in (self.ax_tr, self.ax_mtr):
             ax.axhline(0, color=D.GRID, lw=0.6)
@@ -118,9 +151,9 @@ class MergePanels(FieldZoom):
             ax.set_ylim(-3, 10)
         self.ax_tr.tick_params(labelbottom=False)
         self.ax_mtr.set_xlabel("frame", fontsize=7.5, color=D.FG_DIM, labelpad=1)
-        _title(self.ax_tr, "traces of the picked cells - noise SD above each trace's median")
+        _title(self.ax_tr, "picked traces (noise SD above own median)")
         _title(self.ax_mtr, "merged trace (preview) - noise SD above its median")
-        self.animated = []           # nothing on this screen is redrawn between full draws
+        self.animated = [self.lc_hover, self.txt_hover]     # the only things drawn between full draws
 
     # ------------------------------------------------------------------ field
     def _set_fov_image(self):
@@ -131,7 +164,7 @@ class MergePanels(FieldZoom):
                             f"mouse wheel: zoom   a: all of it")
 
     def cycle_background(self):
-        order = ["cn", "mean", "max"] if self.sess.Cn is not None else ["mean", "max"]
+        order = field_modes(self.sess, self.ms)
         self.bg_mode = order[(order.index(self.bg_mode) + 1) % len(order)]
         self._set_fov_image()
 
@@ -140,6 +173,26 @@ class MergePanels(FieldZoom):
         ones stay)."""
         self.show_others = not self.show_others
         self.lc_all.set_visible(self.show_others)
+
+    def set_hover(self, cells) -> bool:
+        """Light up the outlines of these cells (the ones under the mouse) and
+        write their numbers next to the first one.  True when that changed
+        what is shown; the caller then blits, no full redraw is needed."""
+        cells = tuple(int(k) for k in cells)
+        if cells == self._hover:
+            return False
+        self._hover = cells
+        self.lc_hover.set_segments([self._segs[k] for k in cells])
+        if cells:
+            seg = np.asarray(self._segs[cells[0]], np.float64).reshape(-1, 2)
+            names = "  ".join(f"#{int(self.sess.cand_no[k])}" for k in cells[:6])
+            more = f"  +{len(cells) - 6}" if len(cells) > 6 else ""
+            if seg.size:
+                self.txt_hover.set_position((float(seg[:, 0].max()) + 2.0, float(seg[:, 1].min())))
+            self.txt_hover.set_text(names + more)
+        else:
+            self.txt_hover.set_text("")
+        return True
 
     def step_preset(self, step: int) -> bool:
         """Brightness step of the mean / max field image (as on the review panels)."""
@@ -179,7 +232,7 @@ class MergePanels(FieldZoom):
         done = set(int(k) for k in grouped)
         self.lc_all.set_colors([D.COL_GROUPED if k in done else D.COL_UNDECIDED
                                 for k in range(sess.K)])
-        self.lc_all.set_linewidths([1.2 if k in done else 0.7 for k in range(sess.K)])
+        self.lc_all.set_linewidths([1.2 if k in done else 0.8 for k in range(sess.K)])
         self.lc_pick.set_segments([self._segs[k] for k in cells])
         self.lc_pick.set_colors([s[0] for s in styles] or [D.COL_UNDECIDED])
         self.lc_pick.set_linestyles([s[1] for s in styles] or ["-"])
@@ -243,23 +296,46 @@ class MergePanels(FieldZoom):
             self.lc_mrg.set_segments([])
         _title(self.ax_sel, f"picked cells ({len(cells)})" if cells else "picked cells")
 
-        # traces
+        # traces: all on one zero line (overlaid; alpha lets the ones underneath
+        # show through), or each on a zero line of its own, the first pick on top
+        # (stacked): events that happen together then stand one above the other
         t = np.arange(sess.T)
+        shown = cells[:MAX_TRACES]
+        ys = []
+        for k in shown:
+            ev = m.events[k]
+            ys.append((sess.C_raw[k] - float(ev["base"])) / float(ev["sigma"]))
+        stacked = self.stacked and len(ys) > 1
+        step = 0.0
+        if stacked:
+            step = max(STACK_MIN_STEP, max(float(y.max()) for y in ys) + STACK_CLEAR)
         lo, hi = -3.0, 10.0
         for i, ln in enumerate(self.ln_tr):
-            if i < len(cells):
-                ev = m.events[cells[i]]
-                y = (sess.C_raw[cells[i]] - float(ev["base"])) / float(ev["sigma"])
-                ln.set_data(t, y)
+            base, lbl = self.base_tr[i], self.lbl_tr[i]
+            if i < len(ys):
+                off = -i * step
+                ln.set_data(t, ys[i] + off)
                 ln.set_color(styles[i][0])
-                ln.set_linestyle(styles[i][1])
-                lo, hi = min(lo, float(y.min())), max(hi, float(y.max()))
+                ln.set_linestyle(styles[i][1] if not stacked else "-")
+                ln.set_alpha(1.0 if stacked else ALPHA_OVERLAID)
+                lo = min(lo, float(ys[i].min()) + off, off - 3.0)
+                hi = max(hi, float(ys[i].max()) + off)
+                base.set_ydata([off, off])
+                base.set_visible(stacked)
+                lbl.set_position((0.004, off))
+                lbl.set_text(f"#{int(sess.cand_no[shown[i]])}")
+                lbl.set_color(styles[i][0])
+                lbl.set_visible(stacked)
             else:
                 ln.set_data([], [])
-        self.ax_tr.set_ylim(lo, hi * 1.05)
+                base.set_visible(False)
+                lbl.set_visible(False)
+        self.ax_tr.set_ylim(lo, hi * 1.05 if hi > 0 else hi + 1.0)
         more = f"   (the first {MAX_TRACES} of {len(cells)})" if len(cells) > MAX_TRACES else ""
-        _title(self.ax_tr, "traces of the picked cells - noise SD above each trace's median"
-               + more)
+        how = ("" if len(ys) < 2 else
+               " - stacked, first on top; t: overlay" if stacked else
+               " - overlaid; t: stack")
+        _title(self.ax_tr, "picked traces (noise SD above own median)" + how + more)
         if merged_trace is not None:
             y = np.asarray(merged_trace, np.float64)
             sd = noise_sigma(y)
@@ -301,7 +377,7 @@ class MergePanels(FieldZoom):
             if hasattr(old, name):
                 setattr(self, name, getattr(old, name))
         mode = getattr(old, "bg_mode", self.bg_mode)
-        if not (mode == "cn" and self.sess.Cn is None):
+        if mode in field_modes(self.sess, self.ms):
             self.bg_mode = mode
         self._set_fov_image()
 
@@ -322,4 +398,11 @@ class MergePanels(FieldZoom):
             a.axes.draw_artist(a)
 
     def snapshot(self, path, dpi=100):
-        self.fig.savefig(str(path), dpi=dpi, facecolor=self.fig.get_facecolor())
+        """Save the figure including the animated artists (off-screen use)."""
+        for a in self.animated:
+            a.set_animated(False)
+        try:
+            self.fig.savefig(str(path), dpi=dpi, facecolor=self.fig.get_facecolor())
+        finally:
+            for a in self.animated:
+                a.set_animated(True)

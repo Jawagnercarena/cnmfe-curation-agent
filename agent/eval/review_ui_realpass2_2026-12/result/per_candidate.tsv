@@ -1,0 +1,178 @@
+id	number	matlab_stage4	matlab_motion_tag	window_stage4	window_final	label_keep	label_motion
+1	1	alive	0	alive	alive (saved)	1	0
+2	2	alive	0	alive	alive (saved)	1	0
+3	3	alive	0	merged into #65	merged into #65, saved	1	0
+4	4	alive	0	alive	alive (saved)	1	0
+5	5	alive	0	alive	alive (saved)	1	0
+6	6	alive	0	alive	alive (saved)	1	0
+7	7	alive	0	alive	deleted, footprint pass 10 (motion)	0	1
+8	8	merged away (pre-video merge)	0	alive	merged into #102, saved	1	0
+9	9	alive	0	alive	alive (saved)	1	0
+10	10	alive	0	alive	alive (saved)	1	0
+11	11	alive	0	alive	alive (saved)	0	0
+12	12	alive	0	alive	alive (saved)	1	0
+13	13	alive	0	alive	merged into #110, saved	1	0
+14	14	alive	0	merged into #11	merged into #11, saved	1	0
+15	15	alive	0	alive	merged into #120, saved	1	0
+16	16	alive	0	alive	alive (saved)	1	0
+17	17	alive	0	alive	alive (saved)	1	0
+18	18	alive	0	alive	alive (saved)	1	0
+19	19	alive	0	alive	alive (saved)	1	0
+20	20	alive	0	alive	alive (saved)	1	0
+21	21	alive	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+22	22	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+23	23	alive	0	alive	deleted, footprint pass 10 (motion)	0	1
+24	24	alive	0	alive	alive (saved)	1	0
+25	25	alive	0	alive	alive (saved)	1	0
+26	26	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	1
+27	27	alive	0	alive	alive (saved)	1	0
+28	28	alive	0	alive	alive (saved)	1	0
+29	29	alive	0	alive	alive (saved)	1	0
+30	30	alive	0	alive	alive (saved)	1	0
+31	31	alive	0	alive	alive (saved)	1	0
+32	32	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+33	33	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+34	34	gone after the merge (video pass, or the update after the merge)	1	alive	alive (saved)	1	0
+35	35	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+36	36	alive	0	alive	merged into #102, saved	0	1
+37	37	alive	0	alive	deleted, footprint pass 10 (motion)	0	1
+38	38	alive	0	alive	alive (saved)	1	0
+39	39	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+40	40	alive	0	alive	alive (saved)	1	0
+41	41	alive	0	alive	deleted, footprint pass 10 (motion)	0	1
+42	42	alive	0	alive	alive (saved)	1	0
+43	43	alive	0	alive	alive (saved)	1	0
+44	44	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+45	45	alive	0	alive	deleted, footprint pass 10 (motion)	0	1
+46	46	alive	0	alive	alive (saved)	1	0
+47	47	alive	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+48	48	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+49	49	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+50	50	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+51	51	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+52	52	alive	0	alive	deleted, footprint pass 10	0	0
+53	53	alive	0	alive	alive (saved)	1	0
+54	54	alive	0	alive	alive (saved)	1	0
+55	55	alive	0	alive	alive (saved)	1	0
+56	56	alive	0	alive	deleted, footprint pass 10	0	0
+57	57	alive	0	alive	alive (saved)	1	0
+58	58	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+59	59	alive	0	alive	alive (saved)	1	0
+60	60	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+61	61	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+62	62	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+63	63	merged away (pre-video merge)	0	alive	merged into #1, saved	0	0
+64	64	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+65	65	alive	0	alive	alive (saved)	0	0
+66	66	alive	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+67	67	alive	0	alive	alive (saved)	1	0
+68	68	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+69	69	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+70	70	gone after the merge (video pass, or the update after the merge)	0	alive	deleted, footprint pass 10	0	0
+71	71	alive	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+72	72	alive	0	merged into #7	merged into #7, which was deleted later	0	0
+73	73	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+74	74	alive	0	alive	alive (saved)	1	0
+75	75	merged away (pre-video merge)	0	merged into #2	merged into #2, saved	0	0
+76	76	alive	0	alive	deleted, footprint pass 10 (motion)	0	1
+77	77	alive	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+78	78	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+79	79	alive	0	merged into #11	merged into #11, saved	0	0
+80	80	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+81	81	alive	0	alive	alive (saved)	1	0
+82	82	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+83	83	alive	0	merged into #65	merged into #65, saved	0	0
+84	84	alive	0	merged into #27	merged into #27, saved	0	0
+85	85	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+86	86	alive	0	alive	alive (saved)	1	0
+87	87	gone after the merge (video pass, or the update after the merge)	1	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+88	88	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+89	89	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+90	90	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	1
+91	92	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+92	93	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+93	94	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+94	95	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+95	96	gone after the merge (video pass, or the update after the merge)	1	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+96	97	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+97	98	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+98	99	alive	0	alive	alive (saved)	1	0
+99	100	alive	0	merged into #7	merged into #7, which was deleted later	0	0
+100	101	alive	0	alive	deleted, footprint pass 10 (motion)	0	1
+101	102	merged away (pre-video merge)	0	alive	alive (saved)	0	0
+102	103	alive	0	alive	alive (saved)	1	0
+103	104	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+104	105	gone before the merge (first pass, or the update after it)	0	alive	deleted, footprint pass 10	0	0
+105	107	alive	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+106	108	alive	0	alive	alive (saved)	1	0
+107	109	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+108	110	alive	0	alive	alive (saved)	0	0
+109	111	merged away (pre-video merge)	0	alive	merged into #12, saved	0	0
+110	112	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+111	113	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+112	115	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+113	117	alive	0	alive	deleted, footprint pass 10	0	0
+114	118	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+115	120	merged away (pre-video merge)	0	alive	alive (saved)	0	0
+116	121	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+117	122	alive	0	alive	deleted, footprint pass 19 (motion)	0	0
+118	123	alive	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+119	124	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+120	125	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+121	126	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+122	127	alive	0	alive	alive (saved)	1	0
+123	128	alive	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+124	130	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+125	131	alive	0	alive	alive (saved)	1	0
+126	134	alive	0	alive	deleted, footprint pass 10 (motion)	0	0
+127	135	alive	0	alive	alive (saved)	0	0
+128	137	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+129	138	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+130	139	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+131	140	alive	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+132	141	gone before the merge (first pass, or the update after it)	0	alive	deleted, footprint pass 10	0	0
+133	142	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+134	143	gone before the merge (first pass, or the update after it)	0	alive	deleted, footprint pass 10	0	0
+135	144	alive	0	alive	alive (saved)	1	0
+136	145	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+137	146	alive	0	alive	deleted, footprint pass 10 (motion)	0	1
+138	147	alive	0	alive	deleted, footprint pass 10 (motion)	0	0
+139	149	alive	0	alive	deleted, footprint pass 10 (motion)	0	0
+140	150	alive	0	alive	alive (saved)	1	0
+141	151	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+142	152	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+143	155	alive	0	alive	deleted, footprint pass 10 (motion)	0	0
+144	158	merged away (pre-video merge)	0	alive	merged into #4, saved	0	0
+145	159	alive	0	alive	deleted, footprint pass 10	0	0
+146	162	alive	0	alive	deleted, footprint pass 10 (motion)	0	1
+147	167	alive	0	alive	deleted, footprint pass 10	0	0
+148	168	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+149	170	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+150	171	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+151	173	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+152	176	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+153	178	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+154	180	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+155	182	alive	0	alive	alive (saved)	1	0
+156	185	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+157	187	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+158	188	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+159	190	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+160	191	alive	0	alive	alive (saved)	1	0
+161	192	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+162	195	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+163	197	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+164	200	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+165	201	gone after the merge (video pass, or the update after the merge)	0	alive	alive (saved)	1	0
+166	202	alive	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+167	203	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+168	204	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+169	205	alive	0	alive	deleted, footprint pass 10 (motion)	1	0
+170	208	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+171	209	gone after the merge (video pass, or the update after the merge)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+172	210	gone before the merge (first pass, or the update after it)	0	alive	deleted, footprint pass 10	0	0
+173	213	alive	0	alive	alive (saved)	1	0
+174	219	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1	deleted, footprint pass 1	0	0
+175	220	alive	0	alive	merged into #46, saved	0	0
+176	222	gone before the merge (first pass, or the update after it)	0	deleted, footprint pass 1 (motion)	deleted, footprint pass 1 (motion)	0	1
+177	228	alive	0	alive	merged into #1, saved	0	0

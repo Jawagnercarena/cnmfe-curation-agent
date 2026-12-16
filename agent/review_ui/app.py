@@ -40,7 +40,7 @@ z  Z       zoom the clip (or mouse wheel)
 r          under footprint: Cn <-> PNR
 =  -       brighter / darker (raw view)
 h  H       explain numbers / kept ranges
-i  a       field: Cn/mean/max; all (wheel zooms)
+i  a       field: Cn/mean/max/SD; all (wheel zooms)
 o          outlines on / off
 click      image: cells there;  trace: clip
 q          quit"""
@@ -576,7 +576,7 @@ class ViewerApp:
         p = self.panels
         if event.inaxes is p.ax_fov or event.inaxes is p.ax_ctx:
             self.click_image(float(event.ydata), float(event.xdata))
-        elif event.inaxes in (p.ax_trace, p.ax_strip, p.ax_zoom, p.ax_zoom_f):
+        elif event.inaxes in (p.ax_trace, p.ax_trace_f, p.ax_strip, p.ax_zoom, p.ax_zoom_f):
             self.clip_at(int(round(event.xdata)))
 
     def click_image(self, row: float, col: float):
