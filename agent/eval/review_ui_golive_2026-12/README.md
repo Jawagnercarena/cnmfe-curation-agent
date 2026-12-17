@@ -140,7 +140,9 @@ Checked afterwards, the checkout itself as the root:
 
 Seen in these runs: a review started from the checkout writes the commit into
 `review_meta.txt` (`repo_hash: 5e63ed4`); from an engine copy it was
-`unknown`. The hash names the commit, not uncommitted changes.
+`unknown`. The hash names the commit, not uncommitted changes. (That commit
+is `02d0c9b` since the branch's commits were rebuilt later that day:
+`docs/REVIEW_WINDOW.md`, "Records".)
 
 Since then `make_edited_script.py` no longer runs on the checkout (it starts
 from the unedited script and stops with an `AssertionError`), and

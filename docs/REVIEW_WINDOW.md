@@ -214,7 +214,7 @@ stays):
    `review-window-2026-12-15`, local only. Pushing it is a separate ask.
 2. A final look before "Save now". BUILT 2026-12-15 on the design Julian
    approved that day ("Save now" left unlocked), and checked with real MATLAB
-   on a small crop (table above). Committed that day (774aaa5); the card and
+   on a small crop (table above). Committed that day (d727149); the card and
    the look were first seen on screen in step 3.
 3. A second real pass by Julian. DONE 2026-12-16 on `091526-pnb102-486um`,
    his half-done MATLAB review, with a comparison at its stage 4: report in
@@ -312,6 +312,17 @@ written before 2026-12-15 name them by their old place, `docs/`.
 
 Reports, each with its logs and tools: the four folders
 `agent/eval/review_ui_{redteam,fixes,realpass,compare}_2026-12/`.
+
+The machine's name is not in the records. Where a log or a kept
+`review_meta.txt` had it (the `machine:` field; 22 files under `agent/eval/`),
+it reads `name-removed`. This was done on 2026-12-17, before the branch was
+published, by rebuilding the branch's eight commits with that one word
+replaced; nothing else in them changed, but their hashes did:
+3ec3645 -> 7a43675, 2a1e2de -> dc67071, 774aaa5 -> d727149, 34f31a4 ->
+900f8bd, 65b4a37 -> 7ae7cbc, a6eb23d -> 3390beb, 5e63ed4 -> 02d0c9b,
+09c9aa1 -> 074b979. The old hashes exist on no server. The logs of the
+go-live runs of 2026-12-17 still show `repo_hash: 5e63ed4`, which is what
+MATLAB wrote at the time.
 
 Scratch on `C:`, kept on 2026-12-15, Julian decides what goes:
 

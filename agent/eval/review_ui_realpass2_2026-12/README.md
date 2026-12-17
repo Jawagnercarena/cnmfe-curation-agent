@@ -2,7 +2,7 @@
 
 Open step 3 of `docs/REVIEW_WINDOW.md`. Julian reviews a full-size session in the
 window, on a scratch copy, with the engine as it is after the final look
-(commit `774aaa5`). The session is one he had half reviewed in MATLAB, so the two
+(commit `d727149`). The session is one he had half reviewed in MATLAB, so the two
 can be compared where the MATLAB review stopped.
 
 ## The session
@@ -24,7 +24,7 @@ update, "Final Check", the save.
 | `session\AVG5x-TSeries-091526-pnb102-486um-3z-000\` | copy of the real folder WITHOUT the checkpoint and the merge log: the window review starts from the beginning |
 | `matlab_halfway\` | `review_checkpoint.mat` and `merge_log_130829.mat` as they were on 2026-12-15: the frozen record of the MATLAB review in progress |
 | `compare\matlab_halfway_export.mat` | that record as plain arrays (`tools/export_halfway.m`) |
-| `engine_root\` | engine copy built from `774aaa5` (`tools/build_engine_root.py`) |
+| `engine_root\` | engine copy built from `d727149` (`tools/build_engine_root.py`) |
 | `setup\` | listings of the real folder before and after the copy, copy manifest with SHA-256, the build and pre-flight outputs, the viewer self-check |
 
 Why start over and not resume: resuming in the window a review that MATLAB

@@ -7,7 +7,7 @@ Every number here was computed on 2026-12-16 from the scratch copy
 ## The pass
 
 Julian reviewed `AVG5x-TSeries-091526-pnb102-486um-3z-000` in the window, on the
-scratch copy, with the engine copy of commit `774aaa5`: 2026-12-16 10:39:58 to
+scratch copy, with the engine copy of commit `d727149`: 2026-12-16 10:39:58 to
 12:00:49, 80.8 min by `review_meta.txt`. 177 candidates, 52 saved neurons.
 
 | Request | Time | What | Result |

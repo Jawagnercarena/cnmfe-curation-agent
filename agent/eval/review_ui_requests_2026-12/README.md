@@ -4,7 +4,7 @@ Julian's four requests of the second real pass
 (`agent/eval/review_ui_realpass2_2026-12/notes_during_pass.md`) and the notice
 rule that pass showed to be missing. Built at his word ("build all five").
 Window side only: `review_engine/AcornReviewUI.m`, the script edit and the live
-`CNMFe_final_save.m` are as committed in `774aaa5` (`AF24613C58FD31F0`,
+`CNMFe_final_save.m` are as committed in `d727149` (`AF24613C58FD31F0`,
 `BD0D9CECB715A611`, `DB2039FD8BC2816E`), so an engine copy built from that
 commit stays valid and no MATLAB run was needed.
 

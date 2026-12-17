@@ -28,7 +28,7 @@ diff `BD0D9CECB715A611` (before `D920CB934236C898`), class `AF24613C58FD31F0`
 Session: the non-square mini session of the red team (160 x 224 px, 2,000
 frames, 34 candidates), copied from `...\s\011395758387\scratchpad\rt\sessions\mini_ns`.
 Each run works on a fresh copy. Engine copies built in scratch: `engine_old`
-from commit `2a1e2de` (it reproduces the three hashes above marked "before"),
+from commit `dc67071` (it reproduces the three hashes above marked "before"),
 `engine_new` from the working tree.
 
 | Run | Engine | Driver | Spec | Result |
