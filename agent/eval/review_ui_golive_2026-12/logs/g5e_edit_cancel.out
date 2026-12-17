@@ -1,0 +1,25 @@
+run g5e_edit_cancel: root_edit, spec cancel, on a copy of what run g2_edit_full left
+MATLAB front-end run: exit code 1, 16 s, log C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\golive\runs\g5e_edit_cancel\frontend.log
+---- [double] lines ----
+[double] dialog 1 "Existing review found" -> Cancel
+---- log tail ----
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+[Warning: Function input has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath>doPathAddition (line 116)
+In addpath (line 80)] 
+[double] dialog 1 "Existing review found" -> Cancel
+Error using CNMFe_final_save
+Cancelled: the existing review in C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/golive/runs/g5e_edit_cancel/mini_ns
+was left untouched.
+
+Error in run (line 99)
+evalin('caller', strcat(script, ';'));
+Parallel pool using the 'Processes' profile is shutting down.
+---- what the run left ----
+run_frontend exit code 1; 16 s; MATLAB left over: []
+session folder: 43 files, digest 57BA4008E8ABB986 before; 43 files, digest 57BA4008E8ABB986 after; unchanged: True
+labels.mat: True; neuron.mat: True; review_checkpoint.mat: False; merge logs: 3
+.review_ui folder: False; 'ui:' line in review_meta.txt: False
+log lines with 'was not split' / 'was not trimmed' / [WARNING] / TESTDOUBLE: 0

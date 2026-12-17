@@ -1,0 +1,42 @@
+run g3a_orig_stop: root_orig, spec stop, on a fresh copy of mini_ns
+MATLAB front-end run: exit code 1, 62 s, log C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\golive\runs\g3a_orig_stop\frontend.log
+---- [double] lines ----
+[double] viewer pass 1 starts
+Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 2, outline rows 90-102, columns 91-95
+Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 2, outline rows 90-102, columns 103-107
+Neuron 5, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    t  [double] neuron 5, outline rows 107-145, columns 109-147
+Neuron 6, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 6, outline rows 64-86, columns 7-51
+Neuron 7, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 7, outline rows 39-73, columns 132-148
+Neuron 7, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    t  [double] neuron 7, outline rows 47-65, columns 132-165
+[double] dialog 1 "Intermediate Update" -> Yes
+[double] dialog 2 "Pre-Video Merge" -> Yes
+[double] merge step 1: 1 group(s)
+[double]   group 1: columns [1 4]
+[double] viewer pass 2 starts
+[double] dialog 3 "Video Review" -> Yes, go again
+[double] viewer pass 3 starts
+[double] dialog 4 "Video Review" -> No, continue
+[double] dialog 5 "Manual Merge" -> Yes
+[double] merge step 2: 1 group(s)
+[double]   group 1: columns [2 3]
+---- log tail ----
+
+All pairs of neurons are below the merging criterion!
+
+Update done (2.1 s). Final neuron count: 28
+  [checkpoint] saved after stage 6 (28 neurons).
+Error using questdlg
+dialog 6 ("Final Check") is not in the spec
+
+Error in CNMFe_final_save (line 582)
+    answer_final = questdlg( ...
+
+Error in run (line 99)
+evalin('caller', strcat(script, ';'));
+Parallel pool using the 'Processes' profile is shutting down.
+---- what the run left ----
+run_frontend exit code 1; 62 s; MATLAB left over: []
+session folder: 3 files, digest 86761935DC9F2F7B before; 6 files, digest B97C5B0828DCDC12 after; unchanged: False
+labels.mat: False; neuron.mat: False; review_checkpoint.mat: True; merge logs: 2
+.review_ui folder: False; 'ui:' line in review_meta.txt: False
+log lines with 'was not split' / 'was not trimmed' / [WARNING] / TESTDOUBLE: 0

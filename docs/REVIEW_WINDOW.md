@@ -75,6 +75,25 @@ is a current copy (edited script `B1D4A1C7CAB91C34...`, class
 the notice nor the final look. A copy is stale as soon as the repo's MATLAB
 code, the class or the diff changes: compare the hashes before a review.
 
+**Julian's reviews on the central machine (decided 2026-12-16: "scratch plus
+ingest").** A session is reviewed on a scratch copy and then ingested, never
+in its real folder. The ingest keeps the headless outputs in `.pre_ingest\`,
+which the trainer's duplicate check and the statistics reference read (a
+review done in place leaves none), and the real folder is untouched until the
+review is finished. Per session, from the repo folder:
+
+    <PYTHON_EXE> agent/eval/review_ui_realpass2_2026-12/tools/copy_session.py "D:\Julian_CNMFe\vCA1\Block_Valence\<session>" "C:\acorn_scratch\valence\<session>"
+    <PYTHON_EXE> agent/review_gui.py review "C:\acorn_scratch\valence\<session>\session\<session>" --engine-root "C:\acorn_scratch\realpass2_pnb102\engine_root" --area vCA1
+    <PYTHON_EXE> agent/ingest_returns.py "C:\acorn_scratch\valence\<session>\session\<session>" --dry-run
+
+The copy tool refuses a session that already holds `labels.mat` or
+`.review_ui`, reads every copy back (SHA-256) and puts a MATLAB checkpoint
+aside. The ingest is Julian's to run (then without `--dry-run`; the server
+must be mapped; an explicit path records no reviewer). The record of the
+decisions (`.review_ui\`, 27 to 139 MB in the reviews so far) stays in the
+scratch copy: ingest skips dot folders. On 2026-12-16 ten Block_Valence
+sessions had no labels; none had a MATLAB checkpoint or an assignment.
+
 ## Where things are
 
 | What | Where |
@@ -102,6 +121,7 @@ code, the class or the diff changes: compare the hashes before a review.
 | Five changes after the second pass | 12-16 | Window side only; engine class and script edit are as committed, so no MATLAB run was needed. Tests above. The new notice rule replayed on both recorded real passes: it names #135 from the first "Final Check" after #205 was deleted and the first pass's #137, and two more cells, at the 18 requests of the two reviews that came with a neuron set. The changed panels rendered off-screen from the recorded review and looked at. Twelve mutants | `agent/eval/review_ui_requests_2026-12/README.md` |
 | Marking in the final look | 12-16 | Window side only, engine unchanged. Tests above. Real MATLAB on the non-square small crop, two reviews: two cells deleted in a pass (scripted reviewer) against the same two marked in the final look (the real window on autopilot): outputs identical, labels and motion tags included; MATLAB took the pass the window answered by itself. Eight mutants | `agent/eval/review_ui_requests_2026-12/README.md` |
 | Second pass replayed with one more delete | 12-16 | At Julian's word ("yes, do the replay"). His recorded answers were given to MATLAB again on a fresh copy: every request and all 13 neuron sets equal the record value for value up to the last "Final Check", the saved 52. There #135, the motion-deleted #205 under another number, was deleted as motion (the reply a mark in the final look sends). After the update: 51 neurons, lowest similarity 0.990, the notice names no cell, saved. The other 51 against his saved set: footprint cosine 0.990 at the lowest, raw-trace r 0.9989; no saved neuron near the deleted signal (closest footprint 0.06). `labels.mat` differs in one candidate (#205: keep to delete, with a motion tag). 8.5 min. The tool was first checked on the small crop against the real window marking the same cell: identical | `agent/eval/review_ui_realpass2_2026-12/plus_one/README.md` |
+| Go-live check of the script edit | 12-16 | At Julian's word ("run the go-live check"). Real MATLAB on the non-square small crop, MATLAB front end, `REVIEW_UI` unset, eleven scripted reviews from two roots that differ only in the script (live against edited) and the engine class. All eleven dialogs, both viewers with deletes, motion deletes, four splits and two trims, and all three merge steps were taken. Six comparisons, all identical, labels, motion tag and merge logs included: the full review; a review stopped at "Final Check" and resumed; the same stopped by the LIVE script and resumed by the EDITED one; "Start over"; "Overwrite" of an existing review. "Cancel" leaves the folder unchanged. No `.review_ui` folder and no `ui:` line on this path. Small crop only | `agent/eval/review_ui_golive_2026-12/README.md` |
 
 Measured at full size (one session, 512 x 512, 15,506 frames):
 
@@ -166,12 +186,15 @@ one delete costs one update and no second walk through the set. A split or a
 trim is still made in a pass. A look in which nothing was marked is not a
 pass: the notice stays for the pass that "Delete neurons" then opens.
 
-One gap remains, an open step below:
+One thing to know about the labels (open step 5, decided 2026-12-16: the rule
+stays):
 
-- `labels.mat` is still made by footprint matching, the script's own rule. In
-  the real pass 8 of 17 keep labels sat on another candidate than the saved
-  neuron's number, and one deleted candidate was labelled keep. The result of
-  that pass stays in scratch and is not to be ingested.
+- `labels.mat` is made by footprint matching, the script's own rule, for both
+  front ends. In the first real pass 8 of 17 keep labels sat on another
+  candidate than the saved neuron's number, and one deleted candidate was
+  labelled keep. That pass's result (091526-pnb106-235um, old engine, saved
+  #137 = the deleted #122) is still in scratch and not ingested; whether it
+  is ingested, replayed like the second pass, or reviewed again is open.
 
 ## Open steps, in the order proposed to Julian on 2026-12-15
 
@@ -189,19 +212,22 @@ One gap remains, an open step below:
    with one more motion delete, #135 (table above): 51 neurons, in a second
    scratch copy.
 4. Go live: apply the script edit to the live `CNMFe_final_save.m`. Julian's
-   go-ahead, and only while no MATLAB review runs from this checkout.
-5. The label rule for sessions reviewed in the window. Julian decides; nothing
-   reviewed in the window is ingested before that. On 2026-12-16 he said he
-   wants to ingest the second pass as a real review ("I went through it like I
-   was reviewing a session"): that takes the script's rule for that session.
-   He ingested the replay's copy (51 neurons) that day at 18:36. Checked
+   go-ahead, and only while no MATLAB review runs from this checkout. The
+   check he asked for on 2026-12-16 is done (table above): with the MATLAB
+   front end the edited script gives what the live script gives, on the small
+   crop. Not applied. Applying it also means rewriting section 3c of
+   `docs/REVIEW_SETUP.md` (no engine copy any more) and the engine-copy
+   paragraph above; `make_edited_script.py` then no longer applies, since it
+   starts from the unedited script.
+5. The label rule for sessions reviewed in the window. DECIDED 2026-12-16
+   (Julian: "keep the label rule"): `labels.mat` is made by the script's
+   footprint matching, as for a MATLAB review, and a window review is
+   ingested like any other. The first one, the second pass replayed with
+   #135 deleted (51 neurons), he ingested that day at 18:36. Checked
    afterwards: the real folder's outputs are byte-identical to the replay
    copy (10 files hashed), `.pre_ingest\` holds the headless outputs, there
    is no `labels_provenance.txt` (an explicit path), and the vCA1 watcher
-   retrained at 18:37 on 227 sessions. So one window review is in the
-   training set under the script's rule; whether that is the standing rule
-   for window reviews he has not said. `docs/REVIEW_SETUP.md` still tells
-   reviewers and the operator that window reviews are not ingested.
+   retrained at 18:37 on 227 sessions.
 6. A first window review on a reviewer machine (added 2026-12-15, after the
    reviewer instructions were written): an environment built from
    `environment.yml`, an engine copy built with the recipe of

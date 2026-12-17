@@ -170,10 +170,9 @@ review script, so the session folder ends up with the same files as after a
 MATLAB review. You choose per session: section 3, step 2 (MATLAB) or this
 section (the window).
 
-> **Status, December 2026.** The window is new. It has been used for one full
-> review, on the central machine; no reviewer machine has run it yet. **Ask the
-> central operator before you review an assigned session in it**: until the
-> operator says otherwise, sessions reviewed in the window are not ingested.
+> **Status, December 2026.** The window is new. It has been used for two full
+> reviews, on the central machine; no reviewer machine has run it yet. **Ask
+> the central operator before you review an assigned session in it.**
 
 ### One-time setup
 
@@ -251,7 +250,7 @@ If your MATLAB is not at `C:\Program Files\MATLAB\R2023b\bin\matlab.exe`, copy
    choose "Delete neurons" or "Merge neurons" with nothing marked, as before.
 6. **Return the finished folder** as in section 3, step 3. It also holds a
    `.review_ui\` folder (the window's logs and the record of your answers;
-   27 MB in the one full review so far); leave it in.
+   27 to 139 MB in the reviews so far); leave it in.
 
 ### Rules
 
@@ -304,8 +303,8 @@ Review window (section 3c) only:
 - Red guide (pnb* animals): the push builds or refreshes it (`retro_align guide-for-push`, run from the retro project; about 2.5 s when the guide is current; the one first build timed took 48 s). X: must be mapped in the window running the push, because the single images come from there. The push prints the hook's result (`red guide ok`, `NOT MADE: <reason>`, or with `--dry-run` `would be built at push`) and then `red guide: included` or `STALE, NOT included`. A failed guide never blocks the push: the session goes without one. `CNMFE_RETRO_GUIDE_BUILD=0` skips building and only adds a guide that already exists and matches. Re-review bundles only add an existing guide. Ingest never copies a returned guide back.
 - Bring results home + retrain:  `python agent/ingest_returns.py` (auto-discovers every `inbox\<name>\` folder; the reviewer-name prefix is dropped into the canonical tree)
 - Set the server path once via `CNMFE_EXCHANGE_ROOT` (see `agent/.env.example`).
-- Review on the central machine, either way: in MATLAB, run the session's `run_final_review.m` as a reviewer does; in the review window, `<PYTHON_EXE> agent/review_gui.py review <full path of the session folder> --engine-root <engine copy> --area <area>`. State, commands, checks and open steps of the window: [REVIEW_WINDOW.md](REVIEW_WINDOW.md). A bare session name opens the REAL session under the data root; every real window review so far ran on a scratch copy, given as a full path.
-- A return that was reviewed in the window has the line `ui: python` in `review_meta.txt` and holds a `.review_ui\` folder (ingest skips dot folders). Do not ingest such a return until the label rule for window reviews is decided (REVIEW_WINDOW.md, open steps).
+- Review on the central machine, either way: in MATLAB, run the session's `run_final_review.m` as a reviewer does; in the review window, `<PYTHON_EXE> agent/review_gui.py review <full path of the session folder> --engine-root <engine copy> --area <area>`. State, commands, checks and open steps of the window: [REVIEW_WINDOW.md](REVIEW_WINDOW.md). A bare session name opens the REAL session under the data root. Julian's reviews on the central machine run on a scratch copy, given as a full path, and are then ingested by that path (decided 2026-12-16; the three commands are in REVIEW_WINDOW.md).
+- A return that was reviewed in the window has the line `ui: python` in `review_meta.txt` and holds a `.review_ui\` folder (ingest skips dot folders). Since 2026-12-16 such a return is ingested like any other: its `labels.mat` is made by the same rule as a MATLAB review's (REVIEW_WINDOW.md, open step 5).
 - Reviewer machines get their Python from `environment.yml` (environment `ACORN`); section 3c is the reviewer's side of the window.
 - **Server safety:** these scripts never delete anything from the server. `push`
   only copies to the outbox; `ingest` only reads the inbox and writes to the
