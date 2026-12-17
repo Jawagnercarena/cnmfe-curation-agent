@@ -32,7 +32,9 @@ Request kinds
            The 'Final Check' question also carries look = true, n and n_review,
            and has a state_<seq>.mat: the neuron set as 'Save now' would save
            it, for the window to show with the question (the final look).
-           Nothing of that set comes back in the reply.
+           Nothing of that set comes back in the reply.  Cells marked in the
+           look go to MATLAB the script's own way: the window answers 'Delete
+           neurons' and then the pass that follows, with those marks.
     pass   go through the neurons in state_<seq>.mat and mark deletes: one
            viewNeurons / viewNeuronsVideo call.  Reply: del_ids, motion_ids
            (motion_ids is a subset of del_ids, as in the viewers), and when the
@@ -432,6 +434,18 @@ def read_reply_groups(rep: dict) -> list:
         out.append([int(i) for i in flat[at:at + ln]])
         at += int(ln)
     return out
+
+
+def read_choice(d: Path, seq: int):
+    """The button a question was answered with, or None (no reply yet, an
+    aborted one, or not a question's reply).  Read-only."""
+    try:
+        rep = sio.loadmat(str(rep_path(d, seq)))
+        if float(np.asarray(rep.get("abort", 0)).ravel()[0]) != 0 or "choice" not in rep:
+            return None
+        return str(np.asarray(rep["choice"]).ravel()[0]).strip()
+    except Exception:
+        return None
 
 
 def reply_abort(d: Path, seq: int) -> Path:

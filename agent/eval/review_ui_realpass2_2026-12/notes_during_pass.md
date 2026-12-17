@@ -99,4 +99,9 @@ Record: `agent/eval/review_ui_requests_2026-12/README.md`. Window side only.
    only).
 5. The notice names a cell taken over by a deleted one (the #135 case).
 
-Still open from this file: marking in the final look.
+6. Marking in the final look ("build marking in the final look", later the same
+   day): `k` / `d` / `m` and `u` work in the look; "Delete neurons" then applies
+   exactly those marks, and the window answers the pass MATLAB opens for it by
+   itself. No engine change.
+
+Nothing is open from this file.

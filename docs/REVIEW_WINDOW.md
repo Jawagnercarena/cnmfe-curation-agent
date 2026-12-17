@@ -79,7 +79,7 @@ notice nor the final look: build a new copy for the next review.
 | Launcher | [agent/review_gui.py](../agent/review_gui.py) |
 | Window code | [agent/review_ui/](../agent/review_ui/): `app.py` (viewer), `review_app.py` (the review), `panels.py`, `merge_panels.py`, `model.py`, `stats.py`, `protocol.py` (the files both sides exchange), `engine.py`, `fake_engine.py`, `scripted.py` |
 | MATLAB side | [review_engine/AcornReviewUI.m](../review_engine/AcornReviewUI.m) and the script edit as [a diff](../review_engine/CNMFe_final_save_review_ui.diff) |
-| Tests | `agent/test_review_ui_{orient,stats,panels,protocol,window,reference,winlog}.py`; on 2026-12-16, with the five changes of that day: 18 / 53 / 105 / 100 / 168 / 48 / 24 checks, all `RESULT: ALL PASS` (with the final look only: 97, 89 and 157 in the third to fifth) |
+| Tests | `agent/test_review_ui_{orient,stats,panels,protocol,window,reference,winlog}.py`; on 2026-12-16, with the changes of that day: 18 / 53 / 105 / 100 / 185 / 48 / 24 checks, all `RESULT: ALL PASS` (with the final look only: 97, 89 and 157 in the third to fifth; before marking in the look: 168 in the fifth) |
 | Tools for MATLAB checks | [review_engine/dev_tools/](../review_engine/dev_tools/) (mini session builder, test doubles as `.m.txt`, compare scripts, `look_vs_saved.m` for the final look); the comparison's newer doubles and replay tools are in `agent/eval/review_ui_compare_2026-12/tools/` |
 | Kept-cell ranges in the statistics panel | `agent/review_stats_reference.py`, result `agent/review_ui/reference/vCA1.json` (vCA1 only) |
 | Approved plan (2026-12-09) | `C:\Users\julia\.claude\plans\i-want-to-update-lexical-allen-of-3b8a7503-3a10-4bb8-8681-9aed8eb917bf.md` |
@@ -97,6 +97,7 @@ notice nor the final look: build a new copy for the next review.
 | Final look | 12-15 | Tests above. Real MATLAB on the non-square small crop (160 x 224, 2,000 frames, 34 candidates), four reviews. New engine against the reference run of 12-13, once with the scripted reviewer and once through the real window on autopilot: outputs identical. A review with three "Final Check" questions, old engine against new engine: outputs identical; its three looks had 6, 1 and 1 changed cells. In every run with a look, the set sent with the last "Final Check" is the saved set (A, C, C_raw, S equal). Eleven mutants of the window code, each caught by the tests | `agent/eval/review_ui_finallook_2026-12/README.md` |
 | Second real pass | 12-16 | Julian reviewed `AVG5x-TSeries-091526-pnb102-486um-3z-000` at full size on a scratch copy and saved it: 80.8 min, no error, 177 candidates -> 52 saved. Five final looks, each loaded in 1 to 2 s; the last one is the saved set. The notice named #122 (it looked like the motion-deleted #7); he opened the look and deleted it. Compared with his unfinished MATLAB review of the same session at its stage 4: same decision for 133 of 177 candidates | `agent/eval/review_ui_realpass2_2026-12/report.md` |
 | Five changes after the second pass | 12-16 | Window side only; engine class and script edit are as committed, so no MATLAB run was needed. Tests above. The new notice rule replayed on both recorded real passes: it names #135 from the first "Final Check" after #205 was deleted and the first pass's #137, and two more cells, at the 18 requests of the two reviews that came with a neuron set. The changed panels rendered off-screen from the recorded review and looked at. Twelve mutants | `agent/eval/review_ui_requests_2026-12/README.md` |
+| Marking in the final look | 12-16 | Window side only, engine unchanged. Tests above. Real MATLAB on the non-square small crop, two reviews: two cells deleted in a pass (scripted reviewer) against the same two marked in the final look (the real window on autopilot): outputs identical, labels and motion tags included; MATLAB took the pass the window answered by itself. Eight mutants | `agent/eval/review_ui_requests_2026-12/README.md` |
 
 Measured at full size (one session, 512 x 512, 15,506 frames):
 
@@ -108,8 +109,9 @@ Measured at full size (one session, 512 x 512, 15,506 frames):
 
 Not checked: a person at the window as changed on 2026-12-16 (the
 standard-deviation image, the whole-field band, the merge screen's outlines,
-its light under the mouse and its stacked traces, the wider notice: seen in
-off-screen renders and driven in a hidden window only); a trim at full size, a
+its light under the mouse and its stacked traces, the wider notice, marking in
+the final look: seen in off-screen renders and driven in a hidden window
+only); marking in the look at full size; a trim at full size, a
 split around everything a trim keeps, a number key on "Final Check" and a
 stop-and-resume, none of which came up in either real pass; BLA and DG_AL; another MATLAB release than R2023b; a
 reviewer machine; a pulled review bundle in place of a copy of the central
@@ -146,11 +148,18 @@ engine sends the neuron set with every "Final Check" question (nothing changes
 the footprints or the traces between that answer and the save), and the window
 loads it behind the card. The card keeps the script's three buttons; its note
 names the cells an update changed, and "Look at them first" puts the card
-aside so that the set can be gone through, read-only, opening on the first
-changed cell. `e` brings the card back. A look is not a pass: the notice stays
-for the pass that "Delete neurons" opens. If the set cannot be shown, the
-question is asked without it and the card says so. The MATLAB front end has no
-such look.
+aside so that the set can be gone through, opening on the first changed cell.
+`e` brings the card back. If the set cannot be shown, the question is asked
+without it and the card says so. The MATLAB front end has no such look.
+
+Cells can be marked in the look (`k` / `d` / `m`, `u`; since 2026-12-16). The
+engine was not changed for it: while a mark is pending the card offers "Delete
+neurons" only, and answering it makes MATLAB open the script's own footprint
+pass on the very same set, which the window answers at once with those marks.
+MATLAB then deletes, updates and asks "Final Check" again, with a new look. So
+one delete costs one update and no second walk through the set. A split or a
+trim is still made in a pass. A look in which nothing was marked is not a
+pass: the notice stays for the pass that "Delete neurons" then opens.
 
 One gap remains, an open step below:
 
@@ -165,8 +174,8 @@ One gap remains, an open step below:
    `review-window-2026-12-15`, local only. Pushing it is a separate ask.
 2. A final look before "Save now". BUILT 2026-12-15 on the design Julian
    approved that day ("Save now" left unlocked), and checked with real MATLAB
-   on a small crop (table above). Not committed, and nobody has seen the card
-   or the look on screen yet: that is part of step 3.
+   on a small crop (table above). Committed that day (774aaa5); the card and
+   the look were first seen on screen in step 3.
 3. A second real pass by Julian. DONE 2026-12-16 on `091526-pnb102-486um`,
    his half-done MATLAB review, with a comparison at its stage 4: report in
    `agent/eval/review_ui_realpass2_2026-12/report.md`. The notice and the final
@@ -194,11 +203,10 @@ the second real pass (`agent/eval/review_ui_realpass2_2026-12/notes_during_pass.
   wider, and the outline under the mouse lights up with its number;
 - on the merge screen `t` switches the picked traces between overlaid
   (see-through) and stacked (each on its own zero line);
-- the notice names a cell taken over by a deleted one (above).
-
-Seen in that pass, not asked for, not built: in the final look he pressed a
-mark key; the way from the look to one delete is a pass over the whole set and
-one more update.
+- the notice names a cell taken over by a deleted one (above);
+- cells can be marked in the final look ("build marking in the final look";
+  in that pass he had pressed a mark key there, and the way to one delete was
+  a pass over all 53 neurons).
 
 Not built, none urgent: the classifier score reveal (`c`), before / after an
 update (`w`), delete all from here (`D`), a decisions log, a label preview,

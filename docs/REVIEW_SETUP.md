@@ -244,9 +244,11 @@ If your MATLAB is not at `C:\Program Files\MATLAB\R2023b\bin\matlab.exe`, copy
    "Final Check" question comes up, and that set comes out of an update. The
    window loads it behind the question, and the note on the card names the
    cells the last update changed. "Look at them first" puts the question aside
-   so that you can go through that set (nothing can be marked there); `e`
-   brings the question back. To change something, choose "Delete neurons" or
-   "Merge neurons" as before.
+   so that you can go through that set; `e` brings the question back. You can
+   mark cells there with `k`, `d` and `m`: the question then offers "Delete
+   neurons" only, and that deletes exactly the marked cells, with one more
+   update and no second pass over the set. For a split, a trim or a merge,
+   choose "Delete neurons" or "Merge neurons" with nothing marked, as before.
 6. **Return the finished folder** as in section 3, step 3. It also holds a
    `.review_ui\` folder (the window's logs and the record of your answers;
    27 MB in the one full review so far); leave it in.

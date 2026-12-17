@@ -1,0 +1,17 @@
+=== valence
+orient: exit 0, ok 18, FAIL 0, RESULT: ALL PASS
+stats: exit 0, ok 53, FAIL 0, RESULT: ALL PASS
+panels: exit 0, ok 105, FAIL 0, RESULT: ALL PASS
+protocol: exit 0, ok 100, FAIL 0, RESULT: ALL PASS
+window: exit 0, ok 185, FAIL 0, RESULT: ALL PASS
+reference: exit 0, ok 48, FAIL 0, RESULT: ALL PASS
+winlog: exit 0, ok 24, FAIL 0, RESULT: ALL PASS
+=== ACORN
+orient: exit 0, ok 18, FAIL 0, RESULT: ALL PASS
+stats: exit 0, ok 53, FAIL 0, RESULT: ALL PASS
+panels: exit 0, ok 105, FAIL 0, RESULT: ALL PASS
+protocol: exit 0, ok 100, FAIL 0, RESULT: ALL PASS
+window: exit 0, ok 185, FAIL 0, RESULT: ALL PASS
+reference: exit 0, ok 48, FAIL 0, RESULT: ALL PASS
+winlog: exit 0, ok 24, FAIL 0, RESULT: ALL PASS
+TESTS DONE

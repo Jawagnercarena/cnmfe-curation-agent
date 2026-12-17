@@ -71,3 +71,58 @@ N = 2 reviews, one reviewer. The margin is fitted to them.
   mouse, were not seen; the renders are still pictures.
 - A live review with the taken-over notice (it was replayed on records only).
 - BLA and DG_AL.
+
+# A sixth change the same day: marking in the final look
+
+Julian: "build marking in the final look". In the second real pass he had
+pressed a mark key in the look; the look was read-only, and the way to that
+one delete was "Delete neurons", a pass over all 53 neurons, one more update.
+
+## What changed (window side only; engine as committed)
+
+- In the look `k` / `d` / `m` and `u` work, and so do the side panel's buttons.
+  The marks are journalled under the question's number
+  (`journal_<seq>.jsonl`).
+- While a delete or motion mark is pending, the "Final Check" card offers
+  "Delete neurons" only: "Merge neurons" and "Save now" are switched off and the
+  note says why. So a mark can neither be forgotten nor saved over.
+- "Delete neurons" then makes MATLAB open the script's own footprint pass on
+  the very same set, and the window answers that pass at once with the marks
+  (`ReviewApp._carried_marks`, read from the question's reply, journal and set,
+  not from memory). Guards: only a footprint pass that directly follows that
+  question, of the same engine, over the same ids; otherwise the pass opens as
+  usual and a line says that the marks were not applied.
+- With nothing marked (or every mark taken back) "Delete neurons" opens its
+  pass as before. A split or a trim is still made in a pass.
+- The review's step sequence, MATLAB's updates and what is saved are the
+  script's: the marks go through the same reply a pass has always sent.
+
+One consequence: the pass the window answers counts, for the engine, as the
+reviewer having gone through the set, so the changed-footprint notice of that
+look is used up by it. The look had shown that notice, on the card and in the
+text.
+
+## Checks
+
+- Tests on 2026-12-16 with the final code, under `valence` and `ACORN`:
+  18 / 53 / 105 / 100 / 185 / 48 / 24 (the window test gained 17).
+- Real MATLAB R2023b on the non-square mini session, engine copy of the
+  committed code, two reviews (`spec_mark_ref.json`, `spec_mark_look.json`;
+  logs `logs/marking_*`): the reference deletes two cells (one as motion) in a
+  pass at "Final Check", answered by the scripted reviewer; the other marks the
+  same two cells in the final look, through the real window on autopilot, and
+  the window answers the pass itself. Outputs identical: A, C, C_raw, S, C_df
+  differ by 0; labels and motion tags equal; the six text outputs
+  byte-identical; 27 final neurons in both. The last look is the saved set.
+- Mutants (`mutants_marking.py`, `logs/mutants_marking.out`): eight copies of
+  the window package, each with one property of this change taken out. All
+  eight are caught on the first run (three of them end in a crash of the test
+  after their FAIL lines).
+
+## Not checked
+
+- A person at the window: the card with its buttons switched off, and what it
+  feels like when the pass is answered by itself, were driven in a hidden
+  window only.
+- Full size, and a window that is closed and started again between the answer
+  and the pass (the marks are read from the files for that case; not run).

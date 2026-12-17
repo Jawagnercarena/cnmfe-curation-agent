@@ -1,0 +1,32 @@
+
+== mutant 1_look_not_markable: test_review_ui_window.py -> exit 1; no RESULT line; 162 ok, 7 FAIL
+   FAIL  m marks the cell in the look; the mark is journalled, the side panel counts it, nothing has gone to the engine
+   FAIL  with a mark pending the question offers 'Delete neurons' only: 'Save now' and 'Merge neurons' are off, and a click on them answers nothing
+   FAIL  u takes the mark back, in the journal too
+   FAIL  the side panel's buttons mark as well; k on the cell takes a delete back
+
+== mutant 2_pass_not_answered_by_itself: test_review_ui_window.py -> exit 1; no RESULT line; 168 ok, 1 FAIL
+   FAIL  'Delete neurons' is answered, and the next thing on screen is MATLAB's next question: no pass was shown in between
+
+== mutant 3_save_now_stays_on_with_marks_pending: test_review_ui_window.py -> exit 1; RESULT: 2 FAILURE(S); 183 ok, 2 FAIL
+   FAIL  with a mark pending the question offers 'Delete neurons' only: 'Save now' and 'Merge neurons' are off, and a click on them answers nothing
+   FAIL  (set-up) the question names the two marks and offers 'Delete neurons' only
+
+== mutant 4_motion_carried_as_a_plain_delete: test_review_ui_window.py -> exit 1; RESULT: 2 FAILURE(S); 183 ok, 2 FAIL
+   FAIL  the footprint pass MATLAB opened was answered by the window itself with exactly the two marks, one of them as motion
+   FAIL  the engine ends with that one cell, and the motion delete is on its record
+
+== mutant 5_marks_carried_into_another_set: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 184 ok, 1 FAIL
+   FAIL  a pass over another set than the look showed does not take them, and a line says so
+
+== mutant 6_marks_carried_into_any_pass: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 184 ok, 1 FAIL
+   FAIL  nor does a video pass, a pass of another engine, or a pass that does not follow that question
+
+== mutant 7_marks_of_another_engine: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 184 ok, 1 FAIL
+   FAIL  nor does a video pass, a pass of another engine, or a pass that does not follow that question
+
+== mutant 8_marks_not_journalled: test_review_ui_window.py -> exit 1; no RESULT line; 166 ok, 3 FAIL
+   FAIL  m marks the cell in the look; the mark is journalled, the side panel counts it, nothing has gone to the engine
+   FAIL  u takes the mark back, in the journal too
+   FAIL  'Delete neurons' is answered, and the next thing on screen is MATLAB's next question: no pass was shown in between
+MUTANTS DONE exit 0

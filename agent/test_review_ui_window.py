@@ -1071,7 +1071,7 @@ with tempfile.TemporaryDirectory() as td:
     print("the final look: the set 'Save now' saves is shown with the Final Check question")
     # 'Save now' writes the set as it is when the question comes up, and that set comes out
     # of an update.  Here the update before the question moves y onto the deleted x.
-    from review_ui.review_app import LOOK_BUTTON, LOOK_READ_ONLY
+    from review_ui.review_app import APPLY_BUTTON, LOOK_BUTTON, LOOK_NO_EDIT
     folder, fake, app = open_review("ui_look")
     hook = {"on": False}
 
@@ -1149,19 +1149,49 @@ with tempfile.TemporaryDirectory() as td:
     check(app._card_aside() and app.mode == "look" and app.card is None
           and app.var_banner.get().startswith("FINAL LOOK")
           and app.last_msg.startswith("CHANGED BY AN UPDATE -- ")
-          and app.var_pos.get().startswith("final look") and "read-only" in app.var_counts.get(),
+          and app.var_pos.get().startswith("final look") and "nothing marked" in app.var_counts.get(),
           f"'{LOOK_BUTTON}' puts the card aside: banner and side panel say it is the final "
           f"look, the text says the cell shown was changed")
     said = []
-    for ch in "dkmstTu":
+    for ch in "stT":
         akey(ch)
-        said.append(app.last_msg == LOOK_READ_ONLY)
+        said.append(app.last_msg == LOOK_NO_EDIT)
+    check(all(said) and not app.m.edits and app.draw is None and np.array_equal(app.m.marks, marks0),
+          "in the look a split or a trim is not offered: the text says where it is made")
+    # marking in the look (2026-12-16): k / d / m and u work, the marks are journalled under
+    # the question's number, and nothing goes to the engine until the question is answered
+    app.goto(ky)
+    akey("m")
+    lj = protocol.Journal(folder, seq).replay()
+    check(int(app.m.marks[ky]) == D.MOTION and lj == {hook["y"]: "motion"}
+          and "marked here: delete 1  (1 as motion)" in app.var_counts.get()
+          and app.mode == "look" and not protocol.rep_path(folder, seq).exists(),
+          "m marks the cell in the look; the mark is journalled, the side panel counts it, "
+          "nothing has gone to the engine")
+    akey("e")
+    c2 = app.card
+    check(app.mode == "ask" and c2 is not None and c2["disabled"] == {"Merge neurons", "Save now"}
+          and "You marked 1 cell(s)" in c2["note"] and f"#{ny}" in c2["note"]
+          and not app._card_choose("Save now") and not app._card_choose("Merge neurons")
+          and app.card is c2 and not protocol.rep_path(folder, seq).exists(),
+          f"with a mark pending the question offers '{APPLY_BUTTON}' only: 'Save now' and "
+          f"'Merge neurons' are off, and a click on them answers nothing")
+    app._card_aside()
+    akey("u")
+    check(np.array_equal(app.m.marks, marks0) and protocol.Journal(folder, seq).replay()
+          == {hook["y"]: "undecided"} and "nothing marked" in app.var_counts.get(),
+          "u takes the mark back, in the journal too")
+    app.goto(ky)
     app.mark(D.DELETE)                          # the side panel's delete button
-    check(all(said) and np.array_equal(app.m.marks, marks0) and not app.m.edits
-          and app.draw is None and app.mode == "look"
-          and not protocol.rep_path(folder, seq).exists(),
-          "in the look nothing can be marked, split or trimmed, by key or by button, and "
-          "nothing goes to the engine")
+    akey("k")                                   # ... and k on a cell keeps it after all
+    app.goto(ky)
+    akey("k")
+    check(int(app.m.marks[ky]) == D.KEEP and app._look_marks() == ([], []),
+          "the side panel's buttons mark as well; k on the cell takes a delete back")
+    akey("u")
+    akey("u")
+    akey("u")
+    app.goto(ky)
     pos0 = app.pos
     akey("Return" if pos0 == 0 else "b")
     moved = app.pos != pos0
@@ -1205,6 +1235,101 @@ with tempfile.TemporaryDirectory() as td:
           "what the engine saves is the set the last look showed, in its order; the report "
           "lists both looks")
     ViewerApp.quit(app)
+
+    print("cells marked in the final look are deleted without a second pass over the set")
+    # Second real pass, 2026-12-16: in the look Julian pressed a mark key; to delete that one
+    # cell he had to open a pass over all 53 neurons.  Now the marks made in the look go with
+    # 'Delete neurons', and the window answers the pass that follows by itself.
+    folder, fake, app = open_review("ui_lookmark")
+    fake.on_update = None
+    fake.start()
+    pump(lambda: app.mode == "pass")
+    ok = to_final_check()                       # no delete so far: the three cells are all there
+    seq = app.req["seq"]
+    ids3 = [int(i) for i in app.sess.ids]
+    check(ok and app.sess.K == 3 and app.card["disabled"] == set(),
+          "(set-up) the Final Check question over three cells, every button on")
+    app._card_aside()
+    app.goto(0)
+    akey("d")
+    app.goto(2)
+    akey("m")
+    check(app._look_marks() == ([ids3[0], ids3[2]], [ids3[2]]) and app.last_msg.startswith(
+          "that was the last neuron of the set"),
+          "two cells marked in the look, one as motion; after the last one the text says how "
+          "to get back to the question")
+    akey("e")
+    check(app.card["disabled"] == {"Merge neurons", "Save now"}
+          and "You marked 2 cell(s)" in app.card["note"] and "(1 as motion)" in app.card["note"],
+          "(set-up) the question names the two marks and offers 'Delete neurons' only")
+    modes = []
+    real_start = app._start_pass
+
+    def watching_start(req):
+        real_start(req)
+        modes.append(app.mode)
+
+    app._start_pass = watching_start
+    check(app._card_choose(APPLY_BUTTON) and at_ask("video_after_delete"),
+          f"'{APPLY_BUTTON}' is answered, and the next thing on screen is MATLAB's next "
+          f"question: no pass was shown in between")
+    rep = sio.loadmat(str(protocol.rep_path(folder, seq + 1)))
+    preq = protocol.read_request(folder, seq + 1)
+    pj = protocol.Journal(folder, seq + 1).read()
+    check(preq["kind"] == "pass" and preq["view"] == "footprint" and modes == ["waiting"]
+          and sorted(int(i) for i in np.asarray(rep["del_ids"]).ravel()) == sorted([ids3[0], ids3[2]])
+          and [int(i) for i in np.asarray(rep["motion_ids"]).ravel()] == [ids3[2]]
+          and "split_ids" not in rep,
+          "the footprint pass MATLAB opened was answered by the window itself with exactly "
+          "the two marks, one of them as motion")
+    check(len(pj) == 2 and all(r.get("source") == f"final look, request {seq}" for r in pj)
+          and f"{seq:04d} look: marked delete ids {sorted([ids3[0], ids3[2]])}, motion ids "
+              f"[{ids3[2]}] -> pass {seq + 1} answered at once" in app.report
+          and any(ln.startswith(f"{seq + 1:04d} pass footprint: K 3, delete ids") for ln in app.report),
+          "the pass's journal says where its marks came from, and the report has both lines")
+    app._card_choose("Skip")
+    ok = at_ask("final_check")
+    check(ok and app.sess.K == 1 and [int(i) for i in app.sess.ids] == [ids3[1]]
+          and app.card["disabled"] == set() and app._look_marks() == ([], []),
+          "the next Final Check shows the one cell that is left, with every button on again")
+    check(app._card_choose("Save now") and pump(lambda: app.mode == "done"), "(set-up) Save now")
+    fake.join(timeout=10)
+    check(fake.result is not None and fake.result["status"] == "done"
+          and fake.result["kept_ids"] == [ids3[1]] and fake.result["motion_ids"] == [ids3[2]],
+          "the engine ends with that one cell, and the motion delete is on its record")
+    # which pass takes the marks over: only the footprint pass that follows that question,
+    # of the same engine, over the very set the look showed
+    tok = protocol.current_token(folder)
+    same = Ev(ids=np.asarray(ids3))
+    nxt = {"seq": seq + 1, "view": "footprint", "token": tok}
+    check(app._carried_marks(nxt, same) == {ids3[0]: "delete", ids3[2]: "motion"},
+          "the marks are read back from the files of the question (reply, journal, set)")
+    check(app._carried_marks(nxt, Ev(ids=np.asarray(ids3[:2]))) == {}
+          and "NOT applied by themselves" in app.last_msg,
+          "a pass over another set than the look showed does not take them, and a line says so")
+    check(app._carried_marks(dict(nxt, view="video"), same) == {}
+          and app._carried_marks(dict(nxt, token="another engine"), same) == {}
+          and app._carried_marks(dict(nxt, seq=seq + 3), same) == {},
+          "nor does a video pass, a pass of another engine, or a pass that does not follow "
+          "that question")
+    ViewerApp.quit(app)
+    # a 'Delete neurons' with nothing marked opens the pass as before
+    folder, fake, app = open_review("ui_lookmark2")
+    fake.on_update = None
+    fake.start()
+    pump(lambda: app.mode == "pass")
+    to_final_check()
+    app._card_aside()
+    akey("d")
+    akey("u")                                   # marked and taken back: nothing is pending
+    akey("e")
+    app._card_choose(APPLY_BUTTON)
+    check(pump(lambda: app.mode == "pass") and app.req.get("view") == "footprint"
+          and not app.m.marks.any() and app.card is None,
+          "with every mark taken back, 'Delete neurons' opens its pass as before, nothing marked")
+    app.quit()
+    app._card_choose("Stop MATLAB and close")
+    fake.join(timeout=10)
 
     print("a final look that cannot be shown does not keep the review from being saved")
     folder, fake, app = open_review("ui_look_fail")

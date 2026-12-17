@@ -8,8 +8,10 @@ requests (protocol.py) and shows each one:
     ask    a card with the script's own question and buttons.  The 'Final
            Check' question comes with the neuron set that 'Save now' would
            save: the window loads it behind the card, and 'Look at them first'
-           puts the card aside so that the set can be paged through, read-only
-           (the final look); e brings the card back
+           puts the card aside so that the set can be gone through and cells
+           marked (the final look); e brings the card back.  Marks made there
+           go to MATLAB through the script's own 'Delete neurons' step, whose
+           pass the window answers by itself
     pass   the neurons of that pass in the viewer panels; k / d / m mark them,
            s / t split or trim a footprint with an outline drawn on the clip
            panel, e ends the pass, and only then does anything go to MATLAB
@@ -112,8 +114,9 @@ LIKE_MIN = 0.60       # footprint cosine from which a reshaped cell is said to l
 # 0.15 misses #135 at first, 0.05 adds near-duplicates that drifted.
 TAKEN_MARGIN = 0.10
 LOOK_BUTTON = "Look at them first"     # on the Final Check card: puts the card aside (the final look)
-LOOK_READ_ONLY = ("final look: nothing can be marked or changed here. e brings the Final Check "
-                  "question back; 'Delete neurons' there opens a pass on this set")
+LOOK_NO_EDIT = ("final look: cells are marked here with k / d / m (u undoes); a split or a trim "
+                "is made in a pass -- e, then 'Delete neurons' with no mark pending")
+APPLY_BUTTON = "Delete neurons"        # the script's button that applies the marks of a look
 
 
 def find_reshaped(d, state, seq, weak_sim=WEAK_SIM, like_min=LIKE_MIN, margin=TAKEN_MARGIN) -> dict:
@@ -171,7 +174,11 @@ class ReviewApp(ViewerApp):
     BANNER = "REVIEW - waiting for MATLAB"
     TITLE = "ACORN review"
     HELP_TEXT = HELP
-    LAST_MSG = "that was the last neuron of this pass: press e to end the pass"
+    @property
+    def LAST_MSG(self):
+        if self.mode == "look":
+            return "that was the last neuron of the set: e brings the Final Check question back"
+        return "that was the last neuron of this pass: press e to end the pass"
 
     def __init__(self, session_dir, folder, movie, mstats,
                  Cn=None, pnr=None, pnr_factor=1, proc=None, log_path=None, fake=None,
@@ -189,7 +196,7 @@ class ReviewApp(ViewerApp):
         self.tail = E.LogTail(log_path) if log_path else None
         self.token = protocol.current_token(self.d)    # the engine this window serves
         self.auto = dict(autopilot) if autopilot else None
-        self.auto_n_ask = self.auto_n_pass = self.auto_n_merge = 0
+        self.auto_n_ask = self.auto_n_pass = self.auto_n_merge = self.auto_n_look = 0
         self.draw = None               # an outline being drawn: {kind, k, pts, dragging, mask}
         self.sel: list = []            # merge step: cells picked, in pick order
         self.groups: list = []         # merge step: groups made, each a list of cells
@@ -435,9 +442,9 @@ class ReviewApp(ViewerApp):
     # -------------------------------------------------------------------- ask
     def _show_ask(self, req):
         self.mode = "ask"
-        note, aside = "", None
+        note, aside, off = "", None, ()
         if req.get("look") and not self._no_neurons(req):
-            note, aside = self._prepare_look(req)
+            note, aside, off = self._prepare_look(req)
         else:
             self.look = None
         if self.look is None:
@@ -446,7 +453,7 @@ class ReviewApp(ViewerApp):
             self.var_banner.set(f"FINAL CHECK - the {self.look['K']} neurons behind the question "
                                 f"are what 'Save now' saves")
         self.show_card(req.get("title", "Question"), req.get("text", ""), req["buttons"],
-                       self._answer_ask, default=req.get("default"),
+                       self._answer_ask, default=req.get("default"), disabled=off,
                        mouse_only=req.get("key") in MOUSE_ONLY_ASKS, note=note, aside=aside)
 
     # ------------------------------------------------------------- final look
@@ -457,9 +464,17 @@ class ReviewApp(ViewerApp):
     # the reviewer had last seen).  The engine now exports it with the question
     # (AcornReviewUI.final_look; request field 'look').  The window loads it
     # behind the card.  'Look at them first' puts the card aside (mode 'look')
-    # and the set can be paged through with every key that only looks; e brings
-    # the card back.  Nothing can be marked: the one thing that goes to MATLAB
-    # is the button clicked on the card.
+    # and the set can be gone through; e brings the card back.
+    # Cells can be MARKED in the look (k / d / m, u; since 2026-12-16: in the
+    # second real pass the reviewer pressed a mark key there, and the way to
+    # one delete was a pass over all 53 neurons).  The engine is not changed
+    # for it.  The marks are journalled under the question's number; while any
+    # is pending the card offers 'Delete neurons' only.  Answering it makes
+    # MATLAB open the script's own footprint pass on the very same set, and
+    # the window answers that pass at once with the marks (_carried_marks):
+    # no second walk through the set.  MATLAB then deletes, updates and asks
+    # 'Final Check' again, with a new look.  A split or a trim is still made
+    # in a pass.
     def _look_on(self) -> bool:
         """True while the panels show the set of a 'Final Check' question."""
         return self.look is not None and self.mode in ("ask", "look")
@@ -488,7 +503,7 @@ class ReviewApp(ViewerApp):
                 return (f"The window could not show the set that 'Save now' would save "
                         f"({type(exc).__name__}: {exc}). The question is asked without it. "
                         f"What is on the panels is NOT that set; 'Delete neurons' opens a pass "
-                        f"on it."), None
+                        f"on it."), None, ()
         K, n = self.look["K"], len(self.reshaped)
         if n:
             order = sorted(self.reshaped, key=lambda k: self.reshaped[k]["sim"])
@@ -496,12 +511,34 @@ class ReviewApp(ViewerApp):
             more = f" and {n - 8} more" if n > 8 else ""
             note = (f"MATLAB's updates CHANGED {n} of these {K} footprint(s) strongly since you "
                     f"last went through them: {names}{more}. 'Save now' saves them as they are "
-                    f"now. '{LOOK_BUTTON}' puts this question aside and shows them; e brings it "
-                    f"back.")
+                    f"now. '{LOOK_BUTTON}' puts this question aside and shows them; you can "
+                    f"mark cells there (k / d / m), and e brings this question back.")
         else:
             note = (f"Behind this question are the {K} neurons exactly as 'Save now' would save "
-                    f"them. '{LOOK_BUTTON}' puts this question aside; e brings it back.")
-        return note, (LOOK_BUTTON, self._look_open)
+                    f"them. '{LOOK_BUTTON}' puts this question aside; you can mark cells there "
+                    f"(k / d / m), and e brings this question back.")
+        dele, motion = self._look_marks()
+        off = ()
+        if dele and APPLY_BUTTON in req.get("buttons", ()):
+            no = {int(i): int(c) for i, c in zip(self.sess.ids, self.sess.cand_no)}
+            names = ", ".join(f"#{no[i]}" for i in dele[:8]) + (f" and {len(dele) - 8} more"
+                                                               if len(dele) > 8 else "")
+            off = tuple(b for b in req["buttons"] if b != APPLY_BUTTON)
+            note = (f"You marked {len(dele)} cell(s) in the look for deletion ({len(motion)} as "
+                    f"motion): {names}. '{APPLY_BUTTON}' applies exactly these now: MATLAB "
+                    f"deletes them and updates, with no second pass over the set. The other "
+                    f"buttons are off until the marks are applied or taken back "
+                    f"('{LOOK_BUTTON}', then u, or k on the cell).")
+        return note, (LOOK_BUTTON, self._look_open), off
+
+    def _look_marks(self):
+        """(delete ids, motion ids) marked in the final look that is on the
+        panels; the motion ids are among the delete ids, as in a pass."""
+        if self.look is None or self.m is None or self.sess is None:
+            return [], []
+        marks, ids = self.m.marks, self.sess.ids
+        dele = [int(i) for i in ids[(marks == D.DELETE) | (marks == D.MOTION)]]
+        return dele, [int(i) for i in ids[marks == D.MOTION]]
 
     def _load_look(self, req):
         seq = req["seq"]
@@ -510,41 +547,56 @@ class ReviewApp(ViewerApp):
         self.root.update_idletasks()
         state, sess, model = self._load_request_set(req)
         self.state = state
-        self.journal = None            # a look marks nothing
+        self.journal = protocol.Journal(self.d, seq)    # the marks made in this look
         self.reshaped = self._find_reshaped(state, sess, seq)
         self.draw = None
         self._merge_ui(False)
         first = min(self.reshaped) if self.reshaped else 0
         self.look = {"seq": seq, "K": sess.K, "first": first}
         self.load_set(sess, model, start=first, announce=False)
+        restored = 0
+        for ident, action in self.journal.replay().items():
+            hit = np.flatnonzero(sess.ids == ident)
+            if hit.size and action in CODES:
+                model.marks[int(hit[0])] = CODES[action]
+                restored += 1
+        if restored:
+            self.panels.update_marks()
+            self._side()
         for note in sess.notes:
             self.say("NOTE: " + note)
         changed = sorted(int(sess.cand_no[k]) for k in self.reshaped)
         self.report.append(f"{seq:04d} look: K {sess.K}, changed by an update {changed}")
         self.say(f"final look: these {sess.K} neurons are the set 'Save now' saves, as MATLAB "
-                 f"has it now. Nothing can be marked here; 'Delete neurons' opens a pass on it.")
+                 f"has it now. Cells can be marked here (k / d / m); '{APPLY_BUTTON}' then "
+                 f"applies the marks without a second pass.")
         self._say_reshaped()           # last, so it is what the text shows under the card
 
     def _look_open(self):
         """'Look at them first' on the card: the card is put aside and the
-        set can be paged through.  Read-only."""
+        set can be gone through and marked."""
         self.mode = "look"
         n = len(self.reshaped)
-        self.var_banner.set(f"FINAL LOOK - {self.sess.K} neurons as 'Save now' would save them "
-                            f"(read-only): e brings the Final Check question back"
+        self.var_banner.set(f"FINAL LOOK - {self.sess.K} neurons as 'Save now' would save them: "
+                            f"k / d / m mark, e brings the Final Check question back"
                             + (f"   --   {n} footprint(s) CHANGED by an update, see the text"
                                if n else ""))
         self._side()
         self.say("final look: go through the set with Enter / b, a number then Enter, or a click "
-                 "on the field. e brings the Final Check question back.")
+                 "on the field; mark with k / d / m (u undoes). e brings the Final Check "
+                 "question back.")
         self.on_show(self.pos)         # the cell it opens on, if an update changed it
 
     def _answer_ask(self, choice: str):
         req = self.req
+        dele, motion = self._look_marks() if (req.get("look") and self._look_on()) else ([], [])
         protocol.reply_ask(self.d, req, choice)
         self.last_ask = (req.get("key"), choice)
         self.say(f"{req.get('title')}: {choice}")
         self.report.append(f"{req['seq']:04d} ask {req.get('key')}: {choice}")
+        if dele and choice == APPLY_BUTTON:
+            self.say(f"the {len(dele)} cell(s) marked in the look ({len(motion)} as motion) go to "
+                     f"MATLAB with the pass it opens now; the window answers that pass itself")
         self._to_waiting()
 
     def _to_waiting(self):
@@ -642,11 +694,66 @@ class ReviewApp(ViewerApp):
                      f"this pass before the window was closed")
         for note in sess.notes:
             self.say("NOTE: " + note)
+        carried = {} if (restored or n_edit) else self._carried_marks(req, sess)
+        if carried:
+            # the marks of the final look: this pass is the script's way to apply them
+            for ident in sorted(carried):
+                k = int(np.flatnonzero(sess.ids == ident)[0])
+                model.marks[k] = CODES[carried[ident]]
+                self.journal.append(ident, carried[ident], number=int(sess.cand_no[k]),
+                                    source=f"final look, request {seq - 1}")
+            self.panels.update_marks()
+            self._side()
+            self._redraw()
+            mo = sorted(i for i, a in carried.items() if a == "motion")
+            self.say(f"the {len(carried)} cell(s) marked in the final look ({len(mo)} as motion) "
+                     f"go to MATLAB now: this {view} pass is answered by itself, there is no "
+                     f"second walk through the set")
+            self.report.append(f"{seq - 1:04d} look: marked delete ids {sorted(carried)}, motion "
+                               f"ids {mo} -> pass {seq} answered at once")
+            self._end_pass_choice("End the pass")
+            return
         self._pass_banner()
         self.say(f"{view} pass: {sess.K} neurons. Mark with k / d / m, split or trim with "
                  f"s / t; e ends the pass and sends everything to MATLAB (unmarked neurons "
                  f"are kept).")
         self._say_reshaped()           # last, so it is what the text shows when the pass opens
+
+    def _carried_marks(self, req, sess) -> dict:
+        """{id: 'delete' | 'motion'}: the marks made in the final look of the
+        'Final Check' question that was answered 'Delete neurons' right before
+        this pass -- or {} when this pass is not that pass.  Read from the
+        files (the question, its reply, its journal, its neuron set), not from
+        memory, so it holds for a window that was started in between.  The
+        marks are taken over only when the pass is over the very set the look
+        showed; otherwise the pass opens as usual, and a line says so."""
+        if req.get("view") != "footprint":
+            return {}
+        prev = int(req["seq"]) - 1
+        try:
+            preq = protocol.read_request(self.d, prev)
+        except ValueError:
+            return {}
+        if (not preq or preq.get("kind") != "ask" or not preq.get("look")
+                or preq.get("token") != req.get("token")
+                or protocol.read_choice(self.d, prev) != APPLY_BUTTON):
+            return {}
+        marks = {int(i): a for i, a in protocol.Journal(self.d, prev).replay().items()
+                 if a in ("delete", "motion")}
+        if not marks:
+            return {}
+        try:
+            look_ids = sorted(int(i) for i in protocol.load_state(self.d, prev)["ids"])
+        except Exception as exc:
+            self.say(f"NOTE: the set of the final look could not be read ({type(exc).__name__}); "
+                     f"its {len(marks)} mark(s) are NOT applied by themselves -- mark them in "
+                     f"this pass")
+            return {}
+        if look_ids != sorted(int(i) for i in sess.ids):
+            self.say(f"NOTE: this pass is not over the set the final look showed; its "
+                     f"{len(marks)} mark(s) are NOT applied by themselves -- mark them in this pass")
+            return {}
+        return marks
 
     def _pass_banner(self):
         view = VIEW_NAMES.get(self.req.get("view"), "this")
@@ -733,7 +840,7 @@ class ReviewApp(ViewerApp):
             self.say("CHANGED BY AN UPDATE -- " + self._reshaped_text(k))
 
     def can_mark(self) -> bool:
-        return self.mode == "pass" and self.card is None and self.draw is None
+        return self.mode in ("pass", "look") and self.card is None and self.draw is None
 
     def on_mark(self, k: int, code: int) -> None:
         self.journal.append(int(self.sess.ids[k]), ACTIONS[code],
@@ -1384,12 +1491,15 @@ class ReviewApp(ViewerApp):
     def _side(self):
         if not isinstance(self.panels, MergePanels):
             super()._side()
-            if self._look_on() and self.has_set():     # no marks in a look: say what it is
+            if self._look_on() and self.has_set():     # the look: say what it is
                 k = self.pos
+                c = self.m.counts()
+                gone = c["delete"] + c["motion"]
                 self.var_pos.set(f"final look  #{int(self.sess.cand_no[k])}    {k + 1} of "
-                                 f"{self.sess.K}\nas 'Save now' would save it")
-                self.lbl_pos.configure(fg=D.COL_CURRENT)
-                self.var_counts.set("read-only: nothing can be marked here")
+                                 f"{self.sess.K}\nmark: "
+                                 f"{D.DECISION_NAMES[int(self.m.marks[k])]}")
+                self.var_counts.set(f"marked here: delete {gone}  ({c['motion']} as motion)"
+                                    if gone else "nothing marked: the set 'Save now' saves")
             return
         sess, no = self.sess, self.sess.cand_no
         self.var_pos.set(f"merge step    {sess.K} neurons\n"
@@ -1527,7 +1637,7 @@ class ReviewApp(ViewerApp):
             return self._merge_key(ks, ch)
         if ch and ch in "stT":
             if self.mode == "look":
-                self.say(LOOK_READ_ONLY, kind="lookro")
+                self.say(LOOK_NO_EDIT, kind="lookro")
             elif self.mode != "pass" or not self.has_set():
                 self.say("no pass is open: waiting for MATLAB")
             elif ch == "T":
@@ -1539,11 +1649,8 @@ class ReviewApp(ViewerApp):
             self.say("merging is done in the merge step, which MATLAB offers after the passes "
                      "(Manual Merge) and under Final Check; there, cells are picked by clicking")
             return True
-        if self.mode != "pass" and ch in ("k", "d", "m", "u"):
-            if self.mode == "look":
-                self.say(LOOK_READ_ONLY, kind="lookro")
-            else:
-                self.say("no pass is open: waiting for MATLAB")
+        if self.mode not in ("pass", "look") and ch in ("k", "d", "m", "u"):
+            self.say("no pass is open: waiting for MATLAB")
             return True
         return False
 
@@ -1619,6 +1726,20 @@ class ReviewApp(ViewerApp):
                 raise RuntimeError(f"autopilot: question is '{self.req.get('title')}', "
                                    f"the script expects '{title}'")
             self.auto_n_ask += 1
+            if self.req.get("look") and self.look is not None:
+                # "look_marks": per Final Check, {"del": [...], "motion": [...]} --
+                # positions (1-based) to mark in its look before the answer
+                looks = a.get("look_marks", [])
+                lm = looks[self.auto_n_look] if self.auto_n_look < len(looks) else {}
+                self.auto_n_look += 1
+                if lm.get("del") or lm.get("motion"):
+                    if not self._card_aside():
+                        raise RuntimeError("autopilot: the Final Check card offers no look")
+                    for key, name in (("d", "del"), ("m", "motion")):
+                        for pos in lm.get(name, []):
+                            self.goto(pos - 1)
+                            self._key(key, key)
+                    self._key("e", "e")
             if not self._card_choose(answer):
                 raise RuntimeError(f"autopilot: '{answer}' cannot be chosen on the card "
                                    f"'{title}' (no such button, or it is switched off)")
