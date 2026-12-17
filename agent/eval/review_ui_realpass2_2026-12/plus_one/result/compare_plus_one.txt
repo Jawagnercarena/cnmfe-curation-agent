@@ -1,0 +1,48 @@
+recorded review: request 21, 52 neurons saved; replay: request 24, 51 neurons saved
+ids only in the recorded set: ['#135 (id 127)']
+ids only in the replay's set: []
+order of the common ids unchanged: True
+
+1. every neuron in both sets, before and after the added delete's update
+   N = 51
+   footprint cosine  min 0.9899  5th pct 0.9949  median 1.0000  NaN 0
+   C_raw r           min 0.9989  5th pct 0.9996  median 1.0000  NaN 0
+   C r               min 0.9933  5th pct 0.9958  median 0.9999  NaN 0
+   neurons with footprint cosine < 0.99 or C_raw r < 0.99 (id, number, footprint, C_raw r, C r, the engine's sim):
+     id   57    #57  0.9899  0.9991  0.9937  sim 0.990
+   (1 of 51)
+
+2. where the signal of the deleted #135 (id 127) went
+   deleted in request 22 (footprint pass), as motion: True
+   the five neurons of the replay's set closest to it (footprint cosine now / in the recorded set; C_raw r now / in the recorded set):
+     id   46    #46  footprint 0.062 / 0.063   trace 0.171 / 0.154
+     id    4     #4  footprint 0.031 / 0.032   trace 0.030 / 0.026
+     id  106   #108  footprint 0.001 / 0.001   trace 0.167 / 0.167
+     id  173   #213  footprint 0.000 / 0.000   trace -0.131 / -0.130
+     id  165   #201  footprint 0.000 / 0.000   trace -0.026 / -0.026
+   neurons with a footprint match of 0.60 or more to it: 0
+
+3. labels.mat
+   recorded: 52 keep of 177, 67 motion tags; replay: 51 keep of 177, 68 motion tags
+     id  169   #205  keep 1 -> 0   motion 0 -> 1
+   (1 candidate(s) differ)
+
+4. review_meta.txt (recorded | replay)
+   schema                                    1 |                      1
+   session              AVG5x-TSeries-091526-pnb102-486um-3z-000 | AVG5x-TSeries-091526-pnb102-486um-3z-000
+   reviewer_os_user                      julia |                  julia
+   machine                               name-removed |                  name-removed
+   matlab                                2023b |                  2023b
+   repo_hash                           unknown |                unknown
+   started                 2026-12-16 10:39:59 |    2026-12-16 18:21:02   <- differs
+   finished                2026-12-16 12:00:49 |    2026-12-16 18:28:55   <- differs
+   duration_min                           80.8 |                    7.9   <- differs
+   n_review                                177 |                    177
+   n_keep                                   52 |                     51   <- differs
+   n_final                                  52 |                     51   <- differs
+   n_motion_tags                            67 |                     68   <- differs
+   video_passes                              1 |                      1
+   merges_logged                             4 |                      4
+   resumed_from_stage                        0 |                      0
+   rereview                                  0 |                      0
+   ui                                   python |                 python

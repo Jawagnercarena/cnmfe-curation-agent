@@ -1,0 +1,53 @@
+run p2: the recorded review replayed, plus one motion delete at its last question
+session copy: C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\runs\p2_plus_one_save\mini_ns
+engine root:  C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\engine_new
+record:       C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\runs\m2_look_marks\mini_ns\.review_ui (requests 1..11, token 5fbd5f50ebadbfcd)
+the one added decision: #23 (id 23) deleted as motion at request 10 (recorded answer there: 'Save now', 27 neurons)
+notice rule: similarity below 0.6, or a match of 0.6 or more to a deleted cell that is 0.1 above the match to itself
+free physical memory before the launch: 226.3 GB
+process listing warmed up in 3.3 s
+launched 2026-12-16 18:16:34: launcher pid 53472, engine log engine_20261216_181634.log, token f25bc5f07d5f227e, pool 4
+  2026-12-16 18:17:14 request 0001 pass footprint n 34: equals the record, its neuron set value for value; answered with the recorded reply (640 bytes)
+  2026-12-16 18:17:14 request 0002 ask intermediate_update: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:17:14 request 0003 ask pre_video_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:17:14 request 0004 pass video n 32: equals the record, its neuron set value for value; answered with the recorded reply (624 bytes)
+  2026-12-16 18:17:15 request 0005 ask another_video_pass: equals the record; answered with the recorded reply (344 bytes)
+  2026-12-16 18:17:15 request 0006 ask manual_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:17:18 request 0007 ask final_check: equals the record, its neuron set value for value; answered with the recorded reply (344 bytes)
+  2026-12-16 18:17:19 request 0008 pass footprint n 29: equals the record, its neuron set value for value; answered with the recorded reply (640 bytes)
+  2026-12-16 18:17:21 request 0009 ask video_after_delete: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:17:21 request 0010 ask final_check: equals the record, its 27 neurons value for value. THE REPLAY ENDS HERE: answered 'Delete neurons' (recorded: 'Save now')
+  2026-12-16 18:17:21 request 0011 pass footprint n 27: the set of request 10; answered: #23 (id 23) deleted as motion, the other 26 kept
+  2026-12-16 18:17:23 request 0012 ask video_after_delete: answered 'Skip'
+  2026-12-16 18:17:24 request 0013 ask final_check: 26 neurons after the update; #23 (id 23) gone: True; lowest similarity to the footprint before the update: 0.277
+      NOTICE names #11 (id 11): similarity 0.28, match to itself 0.28
+      --test-save-anyway: answered 'Save now' although the notice names 1 cell(s)
+  2026-12-16 18:17:33 request 0014 done: n_final 26, n_keep 20, n_motion 2 (recorded review: 27, 20, 1)
+launcher exit code: 0; run time 63 s (1.1 min); ended 2026-12-16 18:17:37
+requests answered or seen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]; 'done' request seen: True
+neuron sets of the recorded part that equal the record value for value: 5
+processes of this run's tree seen: 7; still alive now: []
+free physical memory after the run: 226.3 GB
+engine log C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\runs\p2_plus_one_save\mini_ns\.review_ui\engine_20261216_181634.log: 111 lines
+---- lines with warning / error / interrupted / not split ----
+(0 such line(s))
+---- log tail ----
+  [review window] question 13 (final_check): waiting for the answer...
+  [review window] answer: Save now
+
+Saving keep/delete labels for classifier training...
+  Labels: 20 kept, 14 deleted (from 34 review candidates)
+  Motion deletes: 3 tagged, 2 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/fl/runs/p2_plus_one_save/mini_ns ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 26 final neurons saved to C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/fl/runs/p2_plus_one_save/mini_ns ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.
+standard outputs present: 12 of 12
+review_checkpoint.mat left: False
+reply files of the recorded part that are byte-identical to the record: 9 of 9

@@ -1,0 +1,206 @@
+  [review window] engine attached (pid 8668); requests continue at 1.
+Loading agent pre-curated neurons from review_neuron.mat ...
+  177 neurons in the review set (agent already removed confident rejects).
+
+Reloading raw video data (this may take a moment)...
+Loading full-resolution data (512 x 512 x 15486 frames)...
+
+The data has been loaded into RAM. It has 512 X 512 pixels X 15486 frames. 
+Loading all data requires 30.25 GB RAM
+
+
+Loading pre-computed background weights (fast path)...
+  residual Y-A*C             2.3 s
+  demean + downsample        4.9 s
+  transpose to time-major    1.3 s
+Starting parallel pool (parpool) using the 'Threads' profile ...
+Connected to parallel pool with 24 workers.
+  ring gather: 65536 pixels on 24 threads (dominant step)...
+  ring gather               89.4 s
+Parallel pool using the 'Threads' profile is shutting down.
+  upsample + Ysignal         6.3 s
+Background reconstructed (106.7 s).
+
+--- STEP 1: Final neuron inspection (spatial footprints + traces) ---
+Delete any remaining bad neurons: (d) to delete, or (m) if the neuron
+is a motion artifact (logged as a motion delete). Close when done.
+
+  [review window] pass 1 (footprint, 177 neurons): waiting for the reviewer...
+  [review window] pass 1 applied: 83 delete(s), 55 of them motion; 2 split(s) -> 2 new neuron(s), 0 trim(s).
+Neurons remaining after your review: 96
+  [checkpoint] saved after stage 1 (96 neurons).
+  [review window] question 2 (intermediate_update): waiting for the answer...
+  [review window] answer: Yes
+
+--- Intermediate update (temporal + spatial, no BG re-estimation) ---
+All pairs of neurons are below the merging criterion!
+
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 24 workers.
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Intermediate update done (67.6 s). Neurons: 96
+  [checkpoint] saved after stage 2 (96 neurons).
+  [review window] question 3 (pre_video_merge): waiting for the answer...
+  [review window] answer: Yes
+  [review window] merge step 4 (96 neurons): waiting for the reviewer...
+  [review window] merge step 4 applied: 5 group(s), 8 neuron(s) merged away.
+Merge log saved: 8 neurons merged (C:\acorn_scratch\replay_pnb102_135\session\AVG5x-TSeries-091526-pnb102-486um-3z-000\merge_log_182423.mat)
+
+--- Post-merge update (re-estimating temporal & spatial components) ---
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Post-merge update done (44.7 s). Neurons: 88
+  [checkpoint] saved after stage 3 (88 neurons).
+
+--- STEP 2: Video inspection (motion artifact check) ---
+Watch for spikes that coincide with global brain motion.
+Tag motion artifacts with (m) so they are logged as motion deletes.
+Close the window when done.
+
+  [review window] pass 5 (video, 88 neurons): waiting for the reviewer...
+  [review window] pass 5 applied: 0 delete(s), 0 of them motion.
+Neurons remaining: 88
+  [review window] question 6 (another_video_pass): waiting for the answer...
+  [review window] answer: No, continue
+  [checkpoint] saved after stage 4 (88 neurons).
+  [review window] question 7 (manual_merge): waiting for the answer...
+  [review window] answer: Yes
+  [review window] merge step 8 (88 neurons): waiting for the reviewer...
+  [review window] merge step 8 applied: 2 group(s), 3 neuron(s) merged away.
+Merge log saved: 3 neurons merged (C:\acorn_scratch\replay_pnb102_135\session\AVG5x-TSeries-091526-pnb102-486um-3z-000\merge_log_182515.mat)
+  [checkpoint] saved after stage 5 (85 neurons).
+
+--- Updating spatial & temporal components on curated set ---
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Update done (43.8 s). Final neuron count: 85
+  [checkpoint] saved after stage 6 (85 neurons).
+  [review window] final look: the 85 neuron(s) that would be saved go with question 9.
+  [review window] question 9 (final_check): waiting for the answer...
+  [review window] answer: Delete neurons
+  [review window] pass 10 (footprint, 85 neurons): waiting for the reviewer...
+  [review window] pass 10 applied: 26 delete(s), 15 of them motion.
+Neurons remaining after deletion: 59
+Updating components...
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Update done (33.8 s). Neurons: 59
+  [review window] question 11 (video_after_delete): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 7 (59 neurons).
+  [review window] final look: the 59 neuron(s) that would be saved go with question 12.
+  [review window] question 12 (final_check): waiting for the answer...
+  [review window] answer: Merge neurons
+  [review window] merge step 13 (59 neurons): waiting for the reviewer...
+  [review window] merge step 13 applied: 3 group(s), 4 neuron(s) merged away.
+Merge log saved: 4 neurons merged (C:\acorn_scratch\replay_pnb102_135\session\AVG5x-TSeries-091526-pnb102-486um-3z-000\merge_log_182641.mat)
+Updating components after merge...
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Update done (31.9 s). Neurons: 55
+  [review window] question 14 (video_after_merge): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 7 (55 neurons).
+  [review window] final look: the 55 neuron(s) that would be saved go with question 15.
+  [review window] question 15 (final_check): waiting for the answer...
+  [review window] answer: Merge neurons
+  [review window] merge step 16 (55 neurons): waiting for the reviewer...
+  [review window] merge step 16 applied: 2 group(s), 2 neuron(s) merged away.
+Merge log saved: 2 neurons merged (C:\acorn_scratch\replay_pnb102_135\session\AVG5x-TSeries-091526-pnb102-486um-3z-000\merge_log_182717.mat)
+Updating components after merge...
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Update done (29.9 s). Neurons: 53
+  [review window] question 17 (video_after_merge): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 7 (53 neurons).
+  [review window] final look: the 53 neuron(s) that would be saved go with question 18.
+  [review window] question 18 (final_check): waiting for the answer...
+  [review window] answer: Delete neurons
+  [review window] pass 19 (footprint, 53 neurons): waiting for the reviewer...
+  [review window] pass 19 applied: 1 delete(s), 1 of them motion.
+Neurons remaining after deletion: 52
+Updating components...
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Update done (28.7 s). Neurons: 52
+  [review window] question 20 (video_after_delete): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 7 (52 neurons).
+  [review window] final look: the 52 neuron(s) that would be saved go with question 21.
+  [review window] question 21 (final_check): waiting for the answer...
+  [review window] answer: Delete neurons
+  [review window] pass 22 (footprint, 52 neurons): waiting for the reviewer...
+  [review window] pass 22 applied: 1 delete(s), 1 of them motion.
+Neurons remaining after deletion: 51
+Updating components...
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Update done (30.2 s). Neurons: 51
+  [review window] question 23 (video_after_delete): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 7 (51 neurons).
+  [review window] final look: the 51 neuron(s) that would be saved go with question 24.
+  [review window] question 24 (final_check): waiting for the answer...
+  [review window] answer: Save now
+
+Saving keep/delete labels for classifier training...
+  Labels: 51 kept, 126 deleted (from 177 review candidates)
+  Motion deletes: 72 tagged, 68 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/acorn_scratch/replay_pnb102_135/session/AVG5x-TSeries-091526-pnb102-486um-3z-000 ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 51 final neurons saved to C:/acorn_scratch/replay_pnb102_135/session/AVG5x-TSeries-091526-pnb102-486um-3z-000 ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.

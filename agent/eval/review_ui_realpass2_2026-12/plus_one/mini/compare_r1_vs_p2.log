@@ -1,0 +1,32 @@
+
+=== r1 (the real window on autopilot: #23 marked as motion in the second final look) vs p2 (replay_plus_one: the recorded review m2 replayed, #23 added) ===
+  A: C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/fl/runs/r1_plus_one_ref/mini_ns
+  B: C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/fl/runs/p2_plus_one_save/mini_ns
+final neurons: 26 vs 26
+neuron.mat: 16 of 17 properties isequaln; different: kernel
+  A      max |diff| 0 (max |value| 11.6)
+  C      max |diff| 0 (max |value| 24.2)
+  C_raw  max |diff| 0 (max |value| 23.5)
+  S      max |diff| 0 (max |value| 17.2)
+  C_df   max |diff| 0 (max |value| 0.49)
+labels.mat: labels equal 1 (kept 20 vs 20 of 34); motion_delete equal 1 (2 vs 2)
+spatial_footprints.mat: isequaln 1
+Coor.mat: isequaln 1
+Cn.mat: isequaln 1
+A.txt: byte-identical 1 (1951925 bytes)
+C.txt: byte-identical 1 (481402 bytes)
+C_raw.txt: byte-identical 1 (413256 bytes)
+S.txt: byte-identical 1 (107822 bytes)
+C_df.txt: byte-identical 1 (481177 bytes)
+Cnn.txt: byte-identical 1 (282716 bytes)
+per-neuron images: 26 vs 26
+review_meta.txt A: schema: 1 | session: mini_ns | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-16 18:17:50 | finished: 2026-12-16 18:18:33 | duration_min: 0.7 | n_review: 34 | n_keep: 20 | n_final: 26 | n_motion_tags: 2 | video_passes: 1 | merges_logged: 0 | resumed_from_stage: 0 | rereview: 0 | ui: python
+review_meta.txt B: schema: 1 | session: mini_ns | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-16 18:16:45 | finished: 2026-12-16 18:17:24 | duration_min: 0.6 | n_review: 34 | n_keep: 20 | n_final: 26 | n_motion_tags: 2 | video_passes: 1 | merges_logged: 0 | resumed_from_stage: 0 | rereview: 0 | ui: python
+
+=== look_vs_saved: C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/fl/runs/p2_plus_one_save/mini_ns ===
+questions that came with a final look: 3; the last is request 13
+neurons: the look has 26 (its request says 26), saved 26 -> equal 1
+A equal 1 | C equal 1 | C_raw equal 1 | S equal 1 | spatial_footprints.mat equal 1
+ids in the look: [12 3 4 33 8 2 18 7 19 10 20 13 5 21 29 25 24 22 34 11 15 28 31 27 30 26]
+lowest similarity in the look: 0.277; 1 neuron(s) below 0.60
+RESULT: THE LAST FINAL LOOK IS THE SAVED SET

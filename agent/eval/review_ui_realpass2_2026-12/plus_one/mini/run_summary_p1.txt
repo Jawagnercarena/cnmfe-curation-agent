@@ -1,0 +1,59 @@
+run p1: the recorded review replayed, plus one motion delete at its last question
+session copy: C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\runs\p1_plus_one\mini_ns
+engine root:  C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\engine_new
+record:       C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\runs\m2_look_marks\mini_ns\.review_ui (requests 1..11, token 5fbd5f50ebadbfcd)
+the one added decision: #23 (id 23) deleted as motion at request 10 (recorded answer there: 'Save now', 27 neurons)
+notice rule: similarity below 0.6, or a match of 0.6 or more to a deleted cell that is 0.1 above the match to itself
+free physical memory before the launch: 226.3 GB
+process listing warmed up in 3.4 s
+launched 2026-12-16 18:15:16: launcher pid 33196, engine log engine_20261216_181516.log, token c0a717f57ef41316, pool 4
+  2026-12-16 18:15:57 request 0001 pass footprint n 34: equals the record, its neuron set value for value; answered with the recorded reply (640 bytes)
+  2026-12-16 18:15:57 request 0002 ask intermediate_update: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:15:57 request 0003 ask pre_video_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:15:57 request 0004 pass video n 32: equals the record, its neuron set value for value; answered with the recorded reply (624 bytes)
+  2026-12-16 18:15:58 request 0005 ask another_video_pass: equals the record; answered with the recorded reply (344 bytes)
+  2026-12-16 18:15:58 request 0006 ask manual_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:16:01 request 0007 ask final_check: equals the record, its neuron set value for value; answered with the recorded reply (344 bytes)
+  2026-12-16 18:16:02 request 0008 pass footprint n 29: equals the record, its neuron set value for value; answered with the recorded reply (640 bytes)
+  2026-12-16 18:16:04 request 0009 ask video_after_delete: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:16:04 request 0010 ask final_check: equals the record, its 27 neurons value for value. THE REPLAY ENDS HERE: answered 'Delete neurons' (recorded: 'Save now')
+  2026-12-16 18:16:04 request 0011 pass footprint n 27: the set of request 10; answered: #23 (id 23) deleted as motion, the other 26 kept
+  2026-12-16 18:16:06 request 0012 ask video_after_delete: answered 'Skip'
+  2026-12-16 18:16:07 request 0013 ask final_check: 26 neurons after the update; #23 (id 23) gone: True; lowest similarity to the footprint before the update: 0.277
+      NOTICE names #11 (id 11): similarity 0.28, match to itself 0.28
+  NOT SAVED: the notice names 1 cell(s) -> stop requested (abort.flag written)
+launcher exit code: 3; run time 55 s (0.9 min); ended 2026-12-16 18:16:10
+requests answered or seen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; 'done' request seen: False
+neuron sets of the recorded part that equal the record value for value: 5
+STOPPED BEFORE THE SAVE: the notice named 1 cell(s)
+processes of this run's tree seen: 7; still alive now: []
+free physical memory after the run: 226.3 GB
+engine log C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\runs\p1_plus_one\mini_ns\.review_ui\engine_20261216_181516.log: 114 lines
+---- lines with warning / error / interrupted / not split ----
+Error using AcornReviewUI/check_abort
+Error in AcornReviewUI/wait_reply (line 597)
+Error in AcornReviewUI/ask (line 195)
+Error in CNMFe_final_save>review_ask (line 891)
+Error in CNMFe_final_save (line 619)
+Error in run (line 99)
+(6 such line(s))
+---- log tail ----
+
+Error in AcornReviewUI/wait_reply (line 597)
+                obj.check_abort();
+
+Error in AcornReviewUI/ask (line 195)
+            rep = obj.wait_reply(req.seq);
+
+Error in CNMFe_final_save>review_ask (line 891)
+        answer = ui.ask(key, varargin{:});
+
+Error in CNMFe_final_save (line 619)
+    answer_final = review_ask(ui, 'final_check', ...
+
+Error in run (line 99)
+evalin('caller', strcat(script, ';'));
+Parallel pool using the 'Processes' profile is shutting down.
+standard outputs present: 0 of 12; MISSING ['labels.mat', 'review_meta.txt', 'neuron.mat', 'A.txt', 'C.txt', 'C_raw.txt', 'S.txt', 'C_df.txt', 'Cnn.txt', 'ROIs.jpg', 'Coor.mat', 'spatial_footprints.mat']
+review_checkpoint.mat left: True
+reply files of the recorded part that are byte-identical to the record: 9 of 9

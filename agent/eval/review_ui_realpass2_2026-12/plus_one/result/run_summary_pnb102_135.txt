@@ -1,0 +1,63 @@
+run pnb102_135: the recorded review replayed, plus one motion delete at its last question
+session copy: C:\acorn_scratch\replay_pnb102_135\session\AVG5x-TSeries-091526-pnb102-486um-3z-000
+engine root:  C:\acorn_scratch\realpass2_pnb102\engine_root
+record:       C:\acorn_scratch\realpass2_pnb102\session\AVG5x-TSeries-091526-pnb102-486um-3z-000\.review_ui (requests 1..22, token ea1adb37b1031f77)
+the one added decision: #135 (id 127) deleted as motion at request 21 (recorded answer there: 'Save now', 52 neurons)
+notice rule: similarity below 0.6, or a match of 0.6 or more to a deleted cell that is 0.1 above the match to itself
+free physical memory before the launch: 225.5 GB
+process listing warmed up in 3.0 s
+launched 2026-12-16 18:20:59: launcher pid 41744, engine log engine_20261216_182059.log, token a575e29e9d76d75b, pool None
+  2026-12-16 18:23:10 request 0001 pass footprint n 177: equals the record, its neuron set value for value; answered with the recorded reply (9744 bytes)
+  2026-12-16 18:23:12 request 0002 ask intermediate_update: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:24:21 request 0003 ask pre_video_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:24:22 request 0004 merge n 96: equals the record, its neuron set value for value; answered with the recorded reply (624 bytes)
+  2026-12-16 18:25:11 request 0005 pass video n 88: equals the record, its neuron set value for value; answered with the recorded reply (616 bytes)
+  2026-12-16 18:25:12 request 0006 ask another_video_pass: equals the record; answered with the recorded reply (344 bytes)
+  2026-12-16 18:25:13 request 0007 ask manual_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:25:14 request 0008 merge n 88: equals the record, its neuron set value for value; answered with the recorded reply (536 bytes)
+  2026-12-16 18:26:04 request 0009 ask final_check: equals the record, its neuron set value for value; answered with the recorded reply (344 bytes)
+  2026-12-16 18:26:04 request 0010 pass footprint n 85: equals the record, its neuron set value for value; answered with the recorded reply (944 bytes)
+  2026-12-16 18:26:38 request 0011 ask video_after_delete: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:26:40 request 0012 ask final_check: equals the record, its neuron set value for value; answered with the recorded reply (344 bytes)
+  2026-12-16 18:26:40 request 0013 merge n 59: equals the record, its neuron set value for value; answered with the recorded reply (560 bytes)
+  2026-12-16 18:27:14 request 0014 ask video_after_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:27:16 request 0015 ask final_check: equals the record, its neuron set value for value; answered with the recorded reply (344 bytes)
+  2026-12-16 18:27:16 request 0016 merge n 55: equals the record, its neuron set value for value; answered with the recorded reply (528 bytes)
+  2026-12-16 18:27:48 request 0017 ask video_after_merge: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:27:50 request 0018 ask final_check: equals the record, its neuron set value for value; answered with the recorded reply (344 bytes)
+  2026-12-16 18:27:50 request 0019 pass footprint n 53: equals the record, its neuron set value for value; answered with the recorded reply (632 bytes)
+  2026-12-16 18:28:19 request 0020 ask video_after_delete: equals the record; answered with the recorded reply (328 bytes)
+  2026-12-16 18:28:21 request 0021 ask final_check: equals the record, its 52 neurons value for value. THE REPLAY ENDS HERE: answered 'Delete neurons' (recorded: 'Save now')
+  2026-12-16 18:28:22 request 0022 pass footprint n 52: the set of request 21; answered: #135 (id 127) deleted as motion, the other 51 kept
+  2026-12-16 18:28:53 request 0023 ask video_after_delete: answered 'Skip'
+  2026-12-16 18:28:55 request 0024 ask final_check: 51 neurons after the update; #135 (id 127) gone: True; lowest similarity to the footprint before the update: 0.99
+      the notice names no cell: answered 'Save now'
+  2026-12-16 18:29:18 request 0025 done: n_final 51, n_keep 51, n_motion 68 (recorded review: 52, 52, 67)
+launcher exit code: 0; run time 511 s (8.5 min); ended 2026-12-16 18:29:30
+requests answered or seen: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]; 'done' request seen: True
+neuron sets of the recorded part that equal the record value for value: 13
+processes of this run's tree seen: 27; still alive now: []
+free physical memory after the run: 226.1 GB
+engine log C:\acorn_scratch\replay_pnb102_135\session\AVG5x-TSeries-091526-pnb102-486um-3z-000\.review_ui\engine_20261216_182059.log: 206 lines
+---- lines with warning / error / interrupted / not split ----
+(0 such line(s))
+---- log tail ----
+  [review window] question 24 (final_check): waiting for the answer...
+  [review window] answer: Save now
+
+Saving keep/delete labels for classifier training...
+  Labels: 51 kept, 126 deleted (from 177 review candidates)
+  Motion deletes: 72 tagged, 68 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/acorn_scratch/replay_pnb102_135/session/AVG5x-TSeries-091526-pnb102-486um-3z-000 ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 51 final neurons saved to C:/acorn_scratch/replay_pnb102_135/session/AVG5x-TSeries-091526-pnb102-486um-3z-000 ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.
+standard outputs present: 12 of 12
+review_checkpoint.mat left: False
+reply files of the recorded part that are byte-identical to the record: 20 of 20

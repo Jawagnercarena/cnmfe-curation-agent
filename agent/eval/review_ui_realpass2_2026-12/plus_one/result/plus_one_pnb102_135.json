@@ -1,0 +1,21 @@
+{
+ "label": "pnb102_135",
+ "delete_id": 127,
+ "delete_number": 135,
+ "deviation_request": 21,
+ "new_final_request": 24,
+ "n_after": 51,
+ "named": [],
+ "target_still_there": false,
+ "min_sim": 0.99,
+ "n_final": 51,
+ "n_keep": 51,
+ "n_motion": 68,
+ "saved": true,
+ "parted": null,
+ "stopped_before_save": false,
+ "launcher_exit_code": 0,
+ "states_equal": 13,
+ "replies_identical": 20,
+ "run_seconds": 511.1
+}
