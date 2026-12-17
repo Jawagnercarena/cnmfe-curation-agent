@@ -137,5 +137,7 @@ def meta(folder):
 
 ma, mb = meta(old), meta(new)
 for k in ma:
+    if k == "machine":      # not printed: this output is kept as a record in a public repository
+        continue
     flag = "" if ma[k] == mb.get(k) else "   <- differs"
     print(f"   {k:20s} {ma[k]:>22s} | {mb.get(k, '-'):>22s}{flag}")

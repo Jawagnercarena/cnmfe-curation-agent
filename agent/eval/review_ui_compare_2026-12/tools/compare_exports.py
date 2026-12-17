@@ -211,7 +211,9 @@ def main(argv) -> int:
     for d, tag in ((da, "A"), (db, "B")):
         try:
             meta = (d / "review_meta.txt").read_text(encoding="utf-8", errors="replace").strip()
-            say(f"review_meta.txt {tag}: " + " | ".join(meta.splitlines()))
+            # without the machine field: this log is kept as a record in a public repository
+            say(f"review_meta.txt {tag}: " + " | ".join(
+                ln for ln in meta.splitlines() if ln.split(":", 1)[0].strip() != "machine"))
         except OSError:
             say(f"review_meta.txt {tag}: not readable")
 
