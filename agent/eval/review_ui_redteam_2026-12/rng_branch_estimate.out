@@ -1,0 +1,19 @@
+PENDING sessions (C_raw.txt = every candidate of the headless run, junk included; the review set is the part the classifier did not reject):
+  -091526-pnb106-235um-4z-000 review set (104 of 159): 104 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.902
+  -091626-pnb104-510um-3z-000 review set (225 of 308): 225 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.896
+  -091526-pnb102-486um-3z-000 review set (177 of 228): 177 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.842
+  pending review sets together: 0 of 506 traces would draw = 0.0%
+FINISHED sessions (C_raw.txt = the saved, kept neurons):
+  -092926-pnb102-460um-3z-000: 20 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.905
+  -052626-pnb97-653um-24z-000: 22 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.868
+  -082726-pnb106-201um-4z-000: 11 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.871
+  -090526-pnb109-505um-26z-000: 51 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.869
+  -090626-pnb106-212um-4z-000: 16 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.933
+  -090726-pnb104-503um-3z-000: 28 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.874
+  -090826-pnb104-425um-3z-000: 18 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.861
+  -090826-pnb99-463um-3z-000: 45 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.910
+  -090926-pnb106-230um-4z-000: 18 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.952
+  -091026-pnb105-353um-35z-000: 43 traces; g < 0 (random draw): 0 = 0.0%; |g| > 1 (order raised, trace zeroed for ar1): 0; median g 0.933
+  finished sessions together: 0 of 272 kept traces would draw = 0.00%
+SANITY of the port: 400 pure white-noise traces of 15000 frames: g < 0 in 213 (53%), median g -0.0058  (expected: about half, g near 0)
+SANITY: 200 noise traces with a weak slow component: g < 0 in 70; median g 0.039

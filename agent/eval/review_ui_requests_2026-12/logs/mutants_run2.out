@@ -1,0 +1,6 @@
+
+== mutant 2_field_line_averaged_not_max: test_review_ui_panels.py -> exit 1; RESULT: 1 FAILURE(S); 104 ok, 1 FAIL
+   FAIL  with 6007 frames on 1200 points a jump of ONE frame keeps its full height: each point is the largest value of its stretch, not the mean
+
+== mutant 3_no_dark_edge: test_review_ui_window.py -> exit 1; RESULT: 1 FAILURE(S); 167 ok, 1 FAIL
+   FAIL  picked outlines are wide and every outline has a dark edge under it

@@ -1,0 +1,168 @@
+session folder: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000
+
+== 1. outputs of the saved review
+required files present: 11 of 11
+per-neuron image folder AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons: 18 file(s)
+review_checkpoint.mat present: False
+review_checkpoint.mat.tmp present: False
+labels.mat: labels length 104, motion_delete length 104; values in labels [0, 1], in motion_delete [0, 1]
+review_meta.txt: schema: 1; session: AVG5x-TSeries-091526-pnb106-235um-4z-000; reviewer_os_user: julia; machine: name-removed; matlab: 2023b; repo_hash: unknown; started: 2026-12-14 14:58:27; finished: 2026-12-14 16:25:19; duration_min: 86.9; n_review: 104; n_keep: 17; n_final: 18; n_motion_tags: 27; video_passes: 1; merges_logged: 2; resumed_from_stage: 0; rereview: 0; ui: python
+C.txt: 18 rows x 15506 columns
+C_raw.txt: 18 rows x 15506 columns
+S.txt: 18 rows x 15506 columns
+C_df.txt: 18 rows x 15506 columns
+A.txt: 262144 rows x 18 columns
+C_df.txt: row 6 is all zero
+C_df.txt: 1 all-zero row(s)
+
+== 2. requests and replies
+requests 13 (seq 1..13), replies 12; one token in all requests: True; equal to the lock's: True
+  0001 pass footprint: reply present, abort 0; n 104, n_seen 104, deletes 62, motion 25, splits 4, trims 0
+  0002 ask intermediate_update: reply present, abort 0; answer 'Yes'
+  0003 ask pre_video_merge: reply present, abort 0; answer 'Yes'
+  0004 merge: reply present, abort 0; n 45, groups 6, sizes [3, 5, 6, 3, 3, 2]
+  0005 pass video: reply present, abort 0; n 29, n_seen 29, deletes 9, motion 3, splits 1, trims 0
+  0006 ask another_video_pass: reply present, abort 0; answer 'No, continue'
+  0007 ask manual_merge: reply present, abort 0; answer 'Yes'
+  0008 merge: reply present, abort 0; n 21, groups 2, sizes [2, 2]
+  0009 ask final_check: reply present, abort 0; answer 'Delete neurons'
+  0010 pass footprint: reply present, abort 0; n 19, n_seen 19, deletes 1, motion 1, splits 0, trims 0
+  0011 ask video_after_delete: reply present, abort 0; answer 'Skip'
+  0012 ask final_check: reply present, abort 0; answer 'Save now'
+  0013 done: n_final 18, n_keep 17, n_motion 27 (the closing request, no reply expected); reply file present: False
+pass / merge / question requests without a reply: 0 
+
+== 3. label accounting
+labels.mat: keep 17, delete 87, of them motion delete 27; candidates 104
+review_meta.txt: n_review 104, n_keep 17, n_final 18; n_final - n_keep = 1
+motion_delete set where labels is keep: 0
+window numbers: 159 candidates in candidate_features.npz, 104 in the review set
+journal entries checked against these numbers: 171, mismatches 0
+
+-- steps in the order their files were written
+  pass 1 (footprint, 104 neurons): 62 delete(s), 25 of them motion, 4 split(s)
+  checkpoint stage 1: 46 neurons
+  question 2 (intermediate_update): 'Yes'
+  checkpoint stage 2: 45 neurons; gone without a reviewer action: id 86 (#127)
+      footprint similarity to its own ancestor below 0.6: id 83 (#122) sim 0.301
+      footprint similarity to its own ancestor below 0.6: id 108 (#163) sim 0.271
+  question 3 (pre_video_merge): 'Yes'
+  merge step 4 (45 neurons): 6 group(s), 16 neuron(s) merged away
+  checkpoint stage 3: 29 neurons
+      footprint similarity to its own ancestor below 0.6: id 96 (#145) sim 0.519
+      footprint similarity to its own ancestor below 0.6: id 65 (#85) sim 0.017
+  pass 5 (video, 29 neurons): 9 delete(s), 3 of them motion, 1 split(s)
+  question 6 (another_video_pass): 'No, continue'
+  checkpoint stage 4: 21 neurons
+  question 7 (manual_merge): 'Yes'
+  merge step 8 (21 neurons): 2 group(s), 2 neuron(s) merged away
+  checkpoint stage 5: 19 neurons
+  checkpoint stage 6: 19 neurons
+      footprint similarity to its own ancestor below 0.6: id 31 (#34) sim 0.063
+      footprint similarity to its own ancestor below 0.6: id 92 (#137) sim 0.013
+  question 9 (final_check): 'Delete neurons'
+  pass 10 (footprint, 19 neurons): 1 delete(s), 1 of them motion, 0 split(s)
+  question 11 (video_after_delete): 'Skip'
+  checkpoint stage 7: 18 neurons
+  question 12 (final_check): 'Save now'
+neurons left by this account: 18; in the last checkpoint (stage 7): 18; the same set: True
+
+-- the keep matching done again here (cosine of footprints, > 0.60, greedy)
+review footprints: state_0001.mat, 262144 pixels x 104 neurons, columns put in id order; its ids are exactly 1..104: True; already in that order in the file: False; lowest similarity of a column to the footprint it was loaded as: 1.000000000000
+final footprints: spatial_footprints.mat, 262144 pixels x 18 neurons
+sum of the final footprints 30210.167635; checksum stored with checkpoint stage 7: 30210.167635; relative difference 2.41e-16 (equal = the saved neurons are the set of the last checkpoint, in its order)
+keep labels by this recomputation: 17; identical to labels.mat: True
+final neuron (column, in saved order) -> the candidate whose keep label it made
+   1  id 1 (#1)        cosine with its own candidate 0.998 -> candidate id 1 (#1) cosine 0.998
+   2  id 33 (#37)      cosine with its own candidate 0.929 -> candidate id 33 (#37) cosine 0.929
+   3  id 18 (#19)      cosine with its own candidate 0.936 -> candidate id 9 (#9) cosine 0.938   <-- not the candidate its id points to
+   4  id 11 (#11)      cosine with its own candidate 0.984 -> candidate id 11 (#11) cosine 0.984
+   5  id 16 (#17)      cosine with its own candidate 0.950 -> candidate id 16 (#17) cosine 0.950
+   6  id 52 (#67)      cosine with its own candidate 0.399 -> candidate id 22 (#23) cosine 0.987   <-- not the candidate its id points to
+   7  id 46 (#59)      cosine with its own candidate 0.736 -> candidate id 5 (#5) cosine 0.973   <-- not the candidate its id points to
+   8  id 31 (#34)      cosine with its own candidate 0.029 -> candidate id 76 (#101) cosine 0.628   <-- not the candidate its id points to
+   9  id 77 (#104)     cosine with its own candidate 0.977 -> candidate id 6 (#6) cosine 0.998   <-- not the candidate its id points to
+  10  id 19 (#20)      cosine with its own candidate 0.983 -> candidate id 19 (#20) cosine 0.983
+  11  id 69 (#89)      cosine with its own candidate 0.993 -> candidate id 69 (#89) cosine 0.993
+  12  id 104 (#159)    cosine with its own candidate 0.850 -> candidate id 46 (#59) cosine 0.951   <-- not the candidate its id points to
+  13  id 96 (#145)     cosine with its own candidate 0.051 -> candidate id 100 (#153) cosine 0.993   <-- not the candidate its id points to
+  14  id 78 (#106)     cosine with its own candidate 0.886 -> candidate id 78 (#106) cosine 0.886
+  15  id 29 (#32)      cosine with its own candidate 0.990 -> candidate id 29 (#32) cosine 0.990
+  16  id 92 (#137)     cosine with its own candidate 0.000 -> NO candidate above 0.6 (best still free: cosine 0.119; best of all: id 15 (#15) cosine 0.119)
+  17  id 93 (#139)     cosine with its own candidate 0.955 -> candidate id 93 (#139) cosine 0.955
+  18  id 109 (#164)    cosine with its own candidate   n/a -> candidate id 26 (#28) cosine 0.852   <-- not the candidate its id points to
+candidates labelled KEEP: id 1 (#1), id 5 (#5), id 6 (#6), id 9 (#9), id 11 (#11), id 16 (#17), id 19 (#20), id 22 (#23), id 26 (#28), id 29 (#32), id 33 (#37), id 46 (#59), id 69 (#89), id 76 (#101), id 78 (#106), id 93 (#139), id 100 (#153)
+of them, candidates whose own id is NOT in the final set: id 5 (#5) [merged into id 70 (#90) at merge step 4], id 6 (#6) [merged into id 77 (#104) at merge step 4], id 9 (#9) [merged into id 18 (#19) at merge step 4], id 22 (#23) [merged into id 24 (#25) at merge step 4], id 26 (#28) [deleted in the video pass 5], id 76 (#101) [deleted in the footprint pass 1], id 100 (#153) [merged into id 53 (#68) at merge step 4]
+final neurons whose id is a review candidate: 17; of them labelled delete: id 18 (#19) (delete), id 52 (#67) (delete), id 31 (#34) (delete), id 77 (#104) (delete), id 104 (#159) (delete), id 96 (#145) (delete), id 92 (#137) (delete)
+
+-- the motion matching done again here (footprint at the time of the tag)
+motion tags sent by the window: 29; distinct candidates matched above 0.6: 28; after removing those labelled keep: 27; identical to motion_delete in labels.mat: True
+  pass 5: tag on id 8 (#8) -> candidate id 8 (#8) cosine 0.998
+  pass 5: tag on id 51 (#66) -> candidate id 51 (#66) cosine 0.949
+  pass 5: tag on id 108 (#163) -> candidate id 15 (#15) cosine 0.819   <-- matched a candidate other than its own id
+  pass 10: tag on id 70 (#90) -> candidate id 5 (#5) cosine 0.960   <-- matched a candidate other than its own id; that candidate is labelled KEEP, so the motion flag was dropped
+  candidate id 15 (#15) was matched by 2 tags: ids [15, 108]
+  (tags of pass 1 that matched their own candidate are not listed one by one)
+
+-- splits
+  pass 1: part of id 3 (#3) (376 px) became id 105 (#160)
+      parent id 3 (#3): deleted in the footprint pass 1; label of the candidate: delete
+      part id 105 (#160): merged into id 24 (#25) at merge step 4 -> id 24 (#25): merged into id 52 (#67) at merge step 8 -> id 52 (#67): in the final set (column 6)
+  pass 1: part of id 3 (#3) (387 px) became id 106 (#161)
+      parent id 3 (#3): deleted in the footprint pass 1; label of the candidate: delete
+      part id 106 (#161): merged into id 53 (#68) at merge step 4 -> id 53 (#68): merged into id 96 (#145) at merge step 8 -> id 96 (#145): in the final set (column 13)
+  pass 1: part of id 90 (#133) (68 px) became id 107 (#162)
+      parent id 90 (#133): deleted in the footprint pass 1; label of the candidate: delete
+      part id 107 (#162): deleted in the video pass 5
+  pass 1: part of id 90 (#133) (25 px) became id 108 (#163)
+      parent id 90 (#133): deleted in the footprint pass 1; label of the candidate: delete
+      part id 108 (#163): deleted in the video pass 5 as motion
+  pass 5: part of id 26 (#28) (224 px) became id 109 (#164)
+      parent id 26 (#28): deleted in the video pass 5; label of the candidate: KEEP
+      part id 109 (#164): in the final set (column 18)
+
+-- trims: 0
+
+-- merge groups (the first id is the survivor the reviewer picked first)
+  merge step 4: id 77 (#104) + id 101 (#154) + id 6 (#6)
+      survivor id 77 (#104): in the final set (column 9)
+      id 77 (#104): label delete
+      id 101 (#154): label delete
+      id 6 (#6): label KEEP
+  merge step 4: id 24 (#25) + id 22 (#23) + id 103 (#158) + id 71 (#91) + id 105 (#160)
+      survivor id 24 (#25): merged into id 52 (#67) at merge step 8
+      id 24 (#25): label delete
+      id 22 (#23): label KEEP
+      id 103 (#158): label delete
+      id 71 (#91): label delete
+      id 105 (#160): label no label (not a review candidate)
+  merge step 4: id 53 (#68) + id 100 (#153) + id 80 (#115) + id 40 (#47) + id 88 (#130) + id 106 (#161)
+      survivor id 53 (#68): merged into id 96 (#145) at merge step 8
+      id 53 (#68): label delete
+      id 100 (#153): label KEEP
+      id 80 (#115): label delete
+      id 40 (#47): label delete
+      id 88 (#130): label delete
+      id 106 (#161): label no label (not a review candidate)
+  merge step 4: id 70 (#90) + id 102 (#157) + id 5 (#5)
+      survivor id 70 (#90): deleted in the footprint pass 10 as motion
+      id 70 (#90): label delete
+      id 102 (#157): label delete
+      id 5 (#5): label KEEP
+  merge step 4: id 18 (#19) + id 9 (#9) + id 14 (#14)
+      survivor id 18 (#19): in the final set (column 3)
+      id 18 (#19): label delete
+      id 9 (#9): label KEEP
+      id 14 (#14): label delete
+  merge step 4: id 49 (#63) + id 36 (#41)
+      survivor id 49 (#63): deleted in the video pass 5
+      id 49 (#63): label delete
+      id 36 (#41): label delete
+  merge step 8: id 52 (#67) + id 24 (#25)
+      survivor id 52 (#67): in the final set (column 6)
+      id 52 (#67): label delete
+      id 24 (#25): label delete
+  merge step 8: id 96 (#145) + id 53 (#68)
+      survivor id 96 (#145): in the final set (column 13)
+      id 96 (#145): label delete
+      id 53 (#68): label delete

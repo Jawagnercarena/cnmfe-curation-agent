@@ -1,0 +1,140 @@
+a whole review through the window
+  ok    the window runs the review to the end (exit 0)
+  ok    every scripted question and pass was used: 15 requests, last is done
+  ok    the first pass shows the 5 review candidates (1 of 6 was auto-rejected)
+  ok    the keys pressed in the window reached the engine as the right ids: [([3], []), ([1], [1]), ([], []), ([2], []), ([], [])]
+  ok    the engine reports 2 final neurons and ends cleanly
+  ok    nothing in the session folder was created or modified
+going off script
+  ok    a question the script does not expect stops the run with an error, not a wrong answer
+  ok    and still nothing was written into the session folder
+split, trim and merge through the window's own handlers
+  ok    a review with a split, a trim and a merge runs to the end (exit 0)
+  ok    the outline drawn with s and with t reached the engine for the right neurons: 0001 pass footprint: K 5, delete ids [2], motion ids [], split ids [1], trim ids [3]
+  ok    the merge step sent one group: the split cell (survivor) and the new neuron 6
+  ok    5 neurons - 1 deleted + 1 split off - 1 merged away = 4 at the end
+  ok    two parts split off a cell and the rest of it deleted: both parts stay (5 - 1 + 2 = 6 neurons in the next pass and at the end): 0004 pass video: K 6, delete ids [], motion ids []
+  ok    a merge step finished without a group leaves the set as it is (5 at the end)
+marks made before a window closed come back
+  ok    the first pass went to the engine with the journal's marks and no key pressed: 0001 pass footprint: K 5, delete ids [2, 5], motion ids [2]
+  ok    the engine ends with ids [1, 3, 4] kept, id 2 a motion delete
+  ok    the text output says the marks were restored
+drawing an outline with the mouse, previews, undo; the merge step by keys and clicks
+  ok    the window reaches the first pass
+  ok    s opens an outline for a split and pauses the clip
+  ok    while the outline is open a mark is refused, with a message
+  ok    stepping frames is still allowed while drawing
+  ok    releasing the mouse closes the outline and shows a preview of both parts
+  ok    a preview changes nothing yet
+  ok    Esc drops the outline and the preview
+  ok    Enter accepts the split: the two parts add up to the footprint exactly
+  ok    the split is in the journal with its outline's pixels
+  ok    the side text says split, the new part is outlined, the cell's outline shrank
+  ok    u takes the split back everywhere: model, journal, outlines
+  ok    t previews a trim: what the cell would keep
+  ok    Enter accepts the trim: the footprint is smaller
+  ok    T cancels the trim
+  ok    T on an untrimmed cell says so
+  ok    a click without a drag is not taken for an outline
+  ok    an outline that misses the footprint is refused
+  ok    a split outline around the whole footprint is refused
+  ok    a click on another panel while drawing does not move to another neuron
+  ok    deleting a split cell says that only the rest of it goes and the part split off stays
+  ok    and the end-of-pass card says it again
+  ok    u takes the delete back and leaves the split
+  ok    the end-of-pass card counts the split
+  ok    the split went to the engine: 0001 pass footprint: K 5, delete ids [], motion ids [], split ids [1], trim ids []
+  ok    intermediate update: Skip
+  ok    'Yes' on the merge question can be chosen now
+  ok    the merge step opens with the 5 neurons plus the one split off
+  ok    the merge step has a screen of its own: the field, the picked cells, the merged footprint and two trace panels -- no clip, context, gallery or strip
+  ok    the side list holds the picks, the groups and the suggested pairs, no statistics
+  ok    the key list and the buttons are the merge step's (keep / delete / motion are away)
+  ok    the keys of a pass do nothing on this screen, and Enter without picks says what is needed
+  ok    the synthetic session has two outlines lying on each other
+  ok    a click picks the nearest cell at that point, names every cell there, and leaves a dot where it landed
+  ok    one pick: its shape and its trace are shown; nothing merged yet
+  ok    a second click at the same spot picks the OTHER cell there; the first stays picked
+  ok    two picks: both traces in their colours, the merged footprint and the merged trace
+  ok    the side list names the survivor and gives each other pick's overlap and trace r with it
+  ok    a third click there changes nothing: a click never unpicks
+  ok    a right-click takes a picked cell at that point out
+  ok    a click on empty field picks nothing and says so
+  ok    Esc clears the picks and their dots
+  ok    dragging on the field draws a box and picks nothing
+  ok    releasing zooms the field in to the box (48 x 38 px shown), still nothing picked
+  ok    a click in the zoomed field picks the cell under it
+  ok    the mouse wheel zooms the field around the mouse
+  ok    z zooms in
+  ok    the mouse wheel on a trace panel zooms both in time
+  ok    the zoom out button shows the whole field and the whole session again
+  ok    x takes the next suggested pair, or says there is none (0 suggested here)
+  ok    the split cell and the part split off it are picked by two clicks
+  ok    Enter makes the picked cells a group: the journal has it, the side list shows it, no mark is touched
+  ok    the cells of the group are drawn light on the field
+  ok    a grouped cell cannot be picked again
+  ok    u undoes the group
+  ok    the merge button without picks says what is needed
+  ok    the merge button makes the group, as Enter does
+  ok    e asks before finishing, naming the groups
+  ok    the group went to the engine as ids, survivor first
+  ok    the next pass shows 5 neurons: the merged-away one is gone (mode pass, K 5; 0004 merge: groups [[1, 6]])
+  ok    the pass has the review panels, its key list and its buttons back
+  ok    the window closes, the stand-in engine stops; it had applied the merge
+statistics panel: explanations (h) and kept-cell ranges (H), window hidden
+  ok    a value below the kept range is marked LOW and drawn in the warning colour
+  ok    a value inside the range carries the range and no mark
+  ok    h writes what each number means under it, with the measured lines
+  ok    h again gives the short list back
+  ok    H hides the kept-cell ranges
+  ok    H again shows them
+  ok    without a reference H says there is none
+a request that failed to show is shown again (red-team finding 3)
+  ok    a handler that raises puts a card up instead of a window that waits for ever
+  ok    the request is not marked as seen, nothing was sent to the engine, the error is in the text output
+  ok    the card carries the error text and two buttons, Try again and Stop MATLAB, without numbers
+  ok    while the card is up nothing is retried by itself (0.8 s of polling) and the window's heartbeat goes on
+  ok    a number key does not answer that card
+  ok    Try again runs the handler once more: the pass opens and the request now counts as seen
+no edit leaves a kept cell with an empty footprint (red-team finding 1)
+  ok    (set-up) the trim outline holds part of the cell, the split outline holds all of the trim outline and not the whole footprint
+  ok    edits restored from the journal (a trim, then a split that takes all the trim keeps) come back once, and leave the cell with no pixel
+  ok    e does not offer 'End the pass' while that cell is kept: the card names it (#1)
+  ok    'End the pass' cannot be chosen and nothing goes to the engine
+  ok    marking the emptied cell delete unblocks the end of the pass
+  ok    taking the delete back blocks it again
+  ok    u, u takes the two restored edits back
+  ok    an ordinary trim is accepted, as before
+  ok    trim, then a split whose outline holds everything the trim keeps: REFUSED -- nothing is added to the edits or to the journal, Enter has nothing to accept
+  ok    the message says why and what to do: split #1: with the trim already drawn for #1, nothing of the cell would be left: everything that trim keeps is inside this outline. Cancel the trim first (Esc, then T) or split off a smaller part -- draw again, or Esc to cancel
+  ok    a smaller split of the trimmed cell, which leaves part of what the trim keeps, is accepted
+  ok    (set-up) split undone, trim cancelled: the cell is whole again
+  ok    with no trim standing the same split outline is an ordinary split, accepted as before
+  ok    the other order -- split, then a trim to what the split took -- is still refused as before
+  ok    (set-up) the same trim put in through model.add_edit empties the kept cell
+  ok    a kept cell emptied through model.add_edit blocks 'End the pass'; the card names #1
+  ok    marking it delete unblocks the end of the pass, and the pass ends
+  ok    the reply deletes the emptied cell together with its split and trim: no kept cell without a pixel leaves the window
+number keys and the cards that cannot be taken back (red-team finding 2)
+  ok    an ordinary question keeps the numbers on its buttons
+  ok    on such a card a digit is ignored during the guard and still answers after it
+  ok    a jump number being typed is gone once a card appears, and the text output says so
+  ok    (set-up) the Final Check card arrives while a candidate number is being typed
+  ok    the Final Check card has no numbers on its buttons, and the typed digit is dropped
+  ok    a digit on the Final Check card answers nothing at any card age (new, just past the guard, an hour old); one line says it is answered with the mouse
+  ok    a click answers it
+  ok    the review ends; the engine had no empty footprint to remove
+  ok    the rule goes by the request's key, not by its title: 'existing_review' under another title is mouse-only, another question titled 'Final Check' is not
+a pass and a merge step with no neuron left; 'Stop MATLAB' on the error card
+  ok    a pass with zero neurons (request 4) is answered at once with an empty reply; the engine's next question comes up
+  ok    the text output says so, and there is no window error
+  ok    a merge step with zero neurons (request 7) is answered at once with no group
+  ok    a question that fails to show gets the same card; it is not marked as seen
+  ok    (set-up) closing the window asks about MATLAB first
+  ok    Back on that card puts the error card up again
+  ok    Stop MATLAB asks the engine to stop; the window then says that it has stopped
+  ok    the stand-in engine was stopped by the window's request
+on autopilot a request that fails to show still ends the run with exit code 1
+  ok    exit code 1, the error in the report, no card and no reply: as before the fix
+
+RESULT: ALL PASS

@@ -1,0 +1,61 @@
+$ git branch --show-current
+valence-pnb99-mincorr060-2026-12-08
+$ git status --short
+ M agent/config/animal_params.json
+ M agent/config/param_overrides.json
+ M agent/eval/cohort5_2026-09/LOG.md
+ M docs/HANDOFF_2026-11-20_3ODOR_STAGING.md
+?? agent/eval/cohort5_2026-09/analysis_2026-11-27/
+?? agent/eval/cohort5_2026-09/dimrun_2026-11-21/dimrun_labels_2026-11-27.py
+?? agent/eval/cohort5_2026-09/dimrun_2026-11-21/dimrun_labels_2026-11-27.txt
+?? agent/eval/cohort5_2026-09/push_3odor_first20_2026-11-29.log
+?? agent/eval/exchange_cleanup_2026-11-29/
+?? agent/eval/noise_flag_2026-11/validate_vs_1111.err
+?? agent/eval/review_ui_fixes_2026-12/
+?? agent/eval/review_ui_redteam_2026-12/
+?? agent/review_gui.py
+?? agent/review_stats_reference.py
+?? agent/review_ui/
+?? agent/test_review_ui_orient.py
+?? agent/test_review_ui_panels.py
+?? agent/test_review_ui_protocol.py
+?? agent/test_review_ui_reference.py
+?? agent/test_review_ui_stats.py
+?? agent/test_review_ui_window.py
+?? agent/test_review_ui_winlog.py
+?? docs/HANDOFF_2026-12-13_REVIEW_UI_FIXES.md
+?? docs/HANDOFF_2026-12-13_REVIEW_UI_REDTEAM.md
+?? review_engine/
+$ git diff --stat -- CNMFe_final_save.m ca_source_extraction cnmfe_scripts deconvolveCa utilities
+(exit 0; no line between the command and this one = empty)
+$ git log -1 --oneline
+5519583 Re-run 091526-pnb99 (Block_Valence) at min_corr 0.60; rerun_queue.py --task
+$ sha256sum (first 16, upper case)
+D920CB934236C898 *review_engine/CNMFe_final_save_review_ui.diff
+9236B383E8FDA055 *review_engine/AcornReviewUI.m
+F6DFC71AAED33443 *agent/review_ui/review_app.py
+6E6DA8823208ECD4 *agent/review_ui/fake_engine.py
+F46AD9DE6C890B32 *agent/test_review_ui_window.py
+4ED521400B69FEFD *agent/test_review_ui_protocol.py
+8006FE1E65F93DC5 *agent/review_ui/app.py
+7A6B0D91FCDF321E *agent/review_ui/model.py
+9067478BCFB230FC *agent/review_ui/protocol.py
+A8C1E0252D3F8017 *agent/review_ui/scripted.py
+$ red-team folder: files, files newer than the fix brief, aggregate hash of *.out and logs/*
+79 files; newer: 0; hash 1a6aa9680f6094bf
+$ red-team scratch rig: files newer than the fix brief
+0
+$ test doubles as .m in the repo (double_*.m)
+0
+$ tasklist MATLAB
+"MATLAB.exe","5444","Console","1","11,669,084 K"
+"matlab.exe","36144","Console","1","8,540 K"
+"MATLAB.exe","21640","Console","1","196,808 K"
+"MATLAB.exe","55380","Console","1","967,472 K"
+$ non-ASCII scan of the whole of each edited or new file
+agent/review_ui/review_app.py: lines with a non-ASCII byte: 0
+agent/review_ui/fake_engine.py: lines with a non-ASCII byte: 0
+review_engine/AcornReviewUI.m: lines with a non-ASCII byte: 0
+agent/test_review_ui_window.py: lines with a non-ASCII byte: 0
+agent/test_review_ui_protocol.py: lines with a non-ASCII byte: 0
+agent/eval/review_ui_fixes_2026-12/mutants.py: lines with a non-ASCII byte: 0

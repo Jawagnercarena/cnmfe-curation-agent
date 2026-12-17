@@ -1,0 +1,67 @@
+=== run M2: memory and time ===
+sampler file: sampler_M2_20261214_185448.csv; rows 129: 2026-12-14 18:54:48 .. 2026-12-14 18:59:50
+interval between rows: median 2.3 s, longest 6.1 s, rows more than 5 s apart: 1
+highest private bytes, process tree: 151.787 GB at 18:59:25
+highest working set, process tree: 144.374 GB at 18:59:22
+highest private bytes, largest single process: 127.219 GB at 18:59:22
+most processes in the tree: 27  at 18:59:45
+most cores busy (CPU s per s): 47.46  at 18:55:50
+highest commit charge of the machine: 221.47 GB at 18:59:25
+lowest free physical memory: 75.67 GB at 18:59:22 (first row 211.25 GB, last row 211.28 GB)
+CPU seconds of the tree, last row with a live process: 5449.9
+launch: 2026-12-14 18:54:48; EXIT launcher pid 3412 exit code 0 at 2026-12-14 18:59:50
+run time, launch to the launcher's exit: 302 s (5.0 min)
+
+== phases (cut where the sampler first saw the marker line of the MATLAB log)
+from        to          seconds  phase                                  rows  priv_max  priv_min  ws_max  free_min  procs  cores_max
+18:54:48    18:54:52.7      4.7  MATLAB start-up                           2      0.61      0.00    0.59    210.75      3       2.02
+18:54:52.7  18:54:53.5      0.8  start (review set loaded)                 1      1.37      1.37    1.24    210.07      3       3.52
+18:54:53.5  18:55:09.4     15.9  movie load                                7     35.56      5.55   34.29    176.86      3       7.52
+18:55:09.4  18:56:56.4    107.0  background step                          46    108.00     47.91  100.25    108.32      3      47.46
+18:56:56.4  18:56:58.2      1.8  between background and pass 1             1     96.50     96.50   95.44    115.59      3      14.31
+18:56:58.2  18:57:02.1      3.9  pass 1 (footprint, 104)                   2     96.59     96.53   95.48    115.78      3       1.74
+18:57:02.1  18:57:53.2     51.1  intermediate update                      18    121.20     96.40  119.79     95.95     27      39.98
+18:57:53.2  18:57:55.2      2.0  after the intermediate update             1    121.01    121.01  119.61     95.83     27       4.12
+18:57:55.2  18:57:57.8      2.6  merge step (request 4)                    1    121.34    121.34  119.92     95.86     27       4.14
+18:57:57.8  18:58:16.8     19.0  update after merge step 4                 8    121.22    121.11  119.83     95.84     27      19.52
+18:58:16.8  18:58:48.8     32.0  video pass (request 5)                   14    128.95    121.33  127.53     88.21     27       6.24
+18:58:48.8  18:58:51.2      2.4  merge step (request 8)                    1    121.40    121.40  119.96     95.72     27       2.58
+18:58:51.2  18:59:06.8     15.6  final update                              6    121.45    121.34  120.00     95.74     27      22.96
+18:59:06.8  18:59:09.0      2.2  final-check pass (request 10)             1    121.39    121.39  119.96     95.75     27       8.50
+18:59:09.0  18:59:22.9     13.9  update after the final-check delete       6    121.40    121.35  119.98     95.72     27      23.67
+18:59:22.9  18:59:38.2     15.3  labels and save                           7    151.79    121.44  144.37     75.67     27      22.77
+18:59:38.2  18:59:50.9     12.7  after 'Done'                              6     60.92      2.37   49.10    187.20     27       2.14
+markers not found in the log: none
+
+process pool: first row with 10 or more processes at 18:57:14; from then on: most processes 27, highest private bytes 151.79 GB at 18:59:25, highest working set 144.37 GB, lowest free physical memory 75.67 GB
+before the pool: highest private bytes 108.00 GB at 18:55:13, highest working set 100.25 GB at 18:55:13
+
+== the script's own timers and pool lines (time = when the sampler saw the line)
+  18:55:12.2  residual Y-A*C             2.4 s
+  18:55:17.1  demean + downsample        5.1 s
+  18:55:18.8  transpose to time-major    1.2 s
+  18:55:19.4  Starting parallel pool (parpool) using the 'Threads' profile ...
+  18:55:19.9  Connected to parallel pool with 24 workers.
+  18:55:19.9  ring gather: 65536 pixels on 24 threads (dominant step)...
+  18:56:49.4  ring gather               89.4 s
+  18:56:49.4  Parallel pool using the 'Threads' profile is shutting down.
+  18:56:56.4  upsample + Ysignal         6.4 s
+  18:56:56.4  Background reconstructed (106.8 s).
+  18:57:01.4  Neurons remaining after your review: 46
+  18:57:13.2  Starting parallel pool (parpool) using the 'Processes' profile ...
+  18:57:36.2  Connected to parallel pool with 24 workers.
+  18:57:41.1  2 neurons will be merged into 1 new neurons
+  18:57:53.2  Intermediate update done (50.7 s). Neurons: 45
+  18:58:16.8  Post-merge update done (19.0 s). Neurons: 29
+  18:58:48.8  Neurons remaining: 21
+  18:59:06.8  Update done (15.2 s). Final neuron count: 19
+  18:59:09.0  Neurons remaining after deletion: 18
+  18:59:22.9  Update done (13.9 s). Neurons: 18
+  18:59:22.9  Labels: 17 kept, 87 deleted (from 104 review candidates)
+  18:59:22.9  Motion deletes: 29 tagged, 27 matched to review candidates.
+  18:59:38.2  === Done. 18 final neurons saved to C:/acorn_scratch/compare_pnb106/runs/M2/AVG5x-TSeries-091526-pnb106-235um-4z-000 ===
+  18:59:48.2  Parallel pool using the 'Processes' profile is shutting down.
+
+== requests / exits (events file)
+  18:54:48  ROOT pid 3412 name matlab.exe created 18:54:48
+  18:59:50  EXIT launcher pid 3412 exit code 0

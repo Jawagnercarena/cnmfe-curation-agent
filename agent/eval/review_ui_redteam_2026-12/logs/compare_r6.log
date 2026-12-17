@@ -1,0 +1,24 @@
+
+=== r6: ORIGINAL script vs EDITED script, both with the MATLAB front end (REVIEW_UI unset) ===
+  A: C:/Users/julia/AppData/Local/Temp/claude/s/011395758387/scratchpad/rt/runs/r6_orig_default/mini_pnb106_a
+  B: C:/Users/julia/AppData/Local/Temp/claude/s/011395758387/scratchpad/rt/runs/r6_edited_default/mini_pnb106_a
+final neurons: 27 vs 27
+neuron.mat: 16 of 17 properties isequaln; different: kernel
+  A      max |diff| 0 (max |value| 11.7)
+  C      max |diff| 0 (max |value| 24.7)
+  C_raw  max |diff| 0 (max |value| 24.2)
+  S      max |diff| 0 (max |value| 20)
+  C_df   max |diff| 0 (max |value| 0.59)
+labels.mat: labels equal 1 (kept 18 vs 18 of 35); motion_delete equal 1 (2 vs 2)
+spatial_footprints.mat: isequaln 1
+Coor.mat: isequaln 1
+Cn.mat: isequaln 1
+A.txt: byte-identical 1 (2068723 bytes)
+C.txt: byte-identical 1 (511515 bytes)
+C_raw.txt: byte-identical 1 (430979 bytes)
+S.txt: byte-identical 1 (111388 bytes)
+C_df.txt: byte-identical 1 (502363 bytes)
+Cnn.txt: byte-identical 1 (290804 bytes)
+per-neuron images: 27 vs 27
+review_meta.txt A: schema: 1 | session: mini_pnb106_a | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-13 13:04:06 | finished: 2026-12-13 13:04:55 | duration_min: 0.8 | n_review: 35 | n_keep: 18 | n_final: 27 | n_motion_tags: 2 | video_passes: 3 | merges_logged: 0 | resumed_from_stage: 0 | rereview: 0
+review_meta.txt B: schema: 1 | session: mini_pnb106_a | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-13 13:05:24 | finished: 2026-12-13 13:06:13 | duration_min: 0.8 | n_review: 35 | n_keep: 18 | n_final: 27 | n_motion_tags: 2 | video_passes: 3 | merges_logged: 0 | resumed_from_stage: 0 | rereview: 0

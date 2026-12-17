@@ -1,0 +1,6 @@
+# source: c:\code\CNMF_E_LEGACY_BIANE_CLAUDE\review_engine\AcornReviewUI.m
+# copy:   C:\acorn_scratch\realpass_pnb106\engine_root\review_engine\AcornReviewUI.m
+# made: 2026-12-14 14:48:55  copy 0.0 s  total 0.0 s
+# files: 1  bytes(source): 27977  differing: 0
+path	size_source	size_copy	sha256_source	sha256_copy	result
+AcornReviewUI.m	27977	27977	9236B383E8FDA05581282E604F99CB72A0D41A6F6ADD56A57E7D429619C60249	9236B383E8FDA05581282E604F99CB72A0D41A6F6ADD56A57E7D429619C60249	OK

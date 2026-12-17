@@ -1,0 +1,106 @@
+﻿model
+  ok    4 of 5 candidates shown, numbered 1 2 3 5
+  ok    cell 1: 10 events injected, 10 found
+  ok    every shown cell has a display dF/F baseline
+  ok    the early-burst cell has events in at most 2 of 10 blocks
+  ok    side text names the overlapping neighbour #2
+  ok    side text is ASCII
+  ok    crop windows all have the same size (shifted at the border, not shrunk)
+outlines on top of each other
+  ok    a point midway between cells 1 and 2 is inside both outlines: [0, 1]
+  ok    a point on the far side of either cell is inside that outline only
+  ok    hits come nearest centre first
+  ok    a point in the open field, or outside the frame, is inside no outline
+  ok    cells 1 and 2 are each other's only stacked outline; the two far cells have none
+  ok    the shared area is 37% of the smaller outline (65 and 65 px)
+  ok    text for cell 1: #1 outline lies on 1 other: #2 37% r 0.08   [% of the smaller outline shared, r = trace correlation]
+  ok    that text is ASCII
+peak-to-noise image
+  ok    pnr.mat (64 x 80) is read as a 128 x 160 image, factor 2
+  ok    each pnr.mat pixel fills its own 2 x 2 block, unchanged (no interpolation, no shift, no transpose)
+  ok    no note about pnr.mat when it fits the frame
+  ok    the text names the other candidate's mark once it has one
+  ok    marks are counted
+  ok    undo takes back the last mark
+panels
+  ok    cell 0: raw limits identical on all 28 frames of the clip
+  ok    cell 1: raw limits identical on all 28 frames of the clip
+  ok    cell 2: raw limits identical on all 29 frames of the clip
+  ok    cell 3: raw limits identical on all 28 frames of the clip
+  ok    dF view: limits are the fixed -2..8 for crop and context
+  ok    dF view: the cell stands out at the peak (28 sd) and not before (4.4 sd)
+  ok    back to raw: same limits as before
+  ok    brightness: the panels open on the full raw range
+  ok    brightness steps run darkest to brightest, with a step either side of the default: (1.25, 1.0, 0.8, 0.65, 0.5)
+  ok    one step brighter is taken
+  ok    one step brighter lowers the white point only, crop and context alike
+  ok    and one step back: the same limits as before
+  ok    one step darker raises the white point only
+  ok    the darkest step is an end: no wrap-round to the brightest
+  ok    the brightest step is an end: no wrap-round to the darkest
+  ok    white sits at the step's fraction of the range (1.25 and 0.5)
+  ok    back on the default step: the limits the candidate opened with
+layout, colour maps, zoom
+  ok    the transient row (zoomed trace, gallery) sits above the whole-session trace and its strip
+  ok    the transient row is taller than the whole-session trace
+  ok    fire: the four cell panels share the map; field of view and strip stay grey
+  ok    fire: brightness rises all the way (no rainbow)
+  ok    viridis: the four cell panels share the map; field of view and strip stay grey
+  ok    viridis: brightness rises all the way (no rainbow)
+  ok    3 different maps: ['gray', 'inferno', 'viridis']
+  ok    changing the map moves no colour limit
+  ok    the current outline takes the map's contrast colour on the cell panels only
+  ok    the cycle comes back to grey
+  ok    stepping back from grey gives the last map
+  ok    zoom x1 shows the whole 51 px crop and cannot go wider
+  ok    zoom step 1 accepted
+  ok    x1.5: 34.0 px square, inside the crop, cell 1's centre in view
+  ok    zoom step 2 accepted
+  ok    x2: 25.5 px square, inside the crop, cell 1's centre in view
+  ok    zoom step 3 accepted
+  ok    x3: 17.0 px square, inside the crop, cell 1's centre in view
+  ok    zoom step 4 accepted
+  ok    x4: 12.8 px square, inside the crop, cell 1's centre in view
+  ok    zoom stops at the closest level
+  ok    zoom leaves the context and footprint panels alone
+  ok    cell 0: the zoom level is kept on moving on and the cell is in view
+  ok    cell 1: the zoom level is kept on moving on and the cell is in view
+  ok    cell 2: the zoom level is kept on moving on and the cell is in view
+  ok    cell 3: the zoom level is kept on moving on and the cell is in view
+  ok    zooming back out restores the full crop
+trace units
+  ok    the trace axis starts in noise SD
+  ok    noise SD: every event of cell 1 reads its detector height on the axis (largest 15.5 sd, largest difference 9.7e-07)
+  ok    noise SD: named in the titles of the whole-session trace and the gallery
+  ok    next unit: display dF/F in percent, C_raw times the cell's dF/F scale
+  ok    dF/F: gallery title and zoomed-trace limits follow the unit
+  ok    next unit: what the MATLAB viewers plot, C_raw and C times max(A) = 8
+  ok    the zoomed trace is in the same unit as the whole-session trace
+  ok    the cycle comes back to noise SD with the same curve
+  ok    stepping back from noise SD gives the MATLAB units
+  ok    changing the unit changes no mark, no event count and not the clip
+  ok    a cell without a dF/F baseline falls back to the MATLAB units and says so
+panel under the footprint
+  ok    with a Cn.mat it shows Cn
+  ok    it is the Cn image cut at each cell's crop window, unchanged
+  ok    one Cn scale for every cell, the same as the field-of-view Cn map
+  ok    event-image messages stay off the Cn panel
+  ok    the session offers Cn and peak-to-noise
+  ok    toggle: the panel shows PNR and says it is half resolution
+  ok    PNR: cut at each cell's crop window, one scale for every cell, its own limits
+  ok    the field-of-view Cn map keeps its scale
+  ok    toggle again: back to Cn with the Cn scale
+  ok    without a Cn.mat the panel shows PNR and there is nothing to toggle to
+  ok    with neither Cn.mat nor pnr.mat it falls back to the event image (fixed -2..8) and the mean image
+  ok    fallback: the event image is drawn once it has been computed
+  ok    fallback: a full draw raises nothing
+  ok    event image of cell 1 matches its footprint (r 0.95)
+  ok    the whole-field axis stays hidden until the scan has run
+  ok    strip has 4 rows; the whole-field row is white at the injected change and dark elsewhere
+  ok    the whole-field score is drawn under the zoomed trace
+  ok    snapshot written (184679 bytes)
+  ok    animated artists are animated again after the snapshot
+  ok    a full draw of every panel raises nothing
+  ok    nothing in the session folder was created or modified
+
+RESULT: ALL PASS

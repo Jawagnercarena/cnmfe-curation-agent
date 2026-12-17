@@ -1,0 +1,52 @@
+run mini_M: MATLAB path (original script, real viewers, doubles)
+session copy: C:\acorn_scratch\compare_pnb106\mini\runs\mini_M\mini_pnb106_a
+engine root:  C:\acorn_scratch\compare_pnb106\engine_orig
+doubles:      C:\acorn_scratch\compare_pnb106\doubles
+spec:         C:\acorn_scratch\compare_pnb106\mini\spec\spec_r1.json
+snapshots:    C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_M
+statement:    parpool('Processes', 4); addpath('C:/acorn_scratch/compare_pnb106/doubles'); session_dir = 'C:/acorn_scratch/compare_pnb106/mini/runs/mini_M/mini_pnb106_a'; try; run('C:/acorn_scratch/compare_pnb106/engine_orig/CNMFe_final_save.m'); catch acorn_err; disp(getReport(acorn_err, 'extended', 'hyperlinks', 'off')); exit(1); end; exit(0);
+free physical memory before the launch: 211.1 GB
+launched 2026-12-14 18:37:10: launcher pid 56012
+launcher exit code: 0; run time 80 s (1.3 min); ended 2026-12-14 18:38:30
+processes of this run's tree seen: 7; still alive now: []
+free physical memory after the run: 211.1 GB
+log C:\acorn_scratch\compare_pnb106\mini\out\mini_M\matlab_mini_M.log: 209 lines
+---- [double] lines ----
+[double] viewer pass 1 (request 1, footprint): handed 35 neurons as recorded; 36 answers scripted; snapshot C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_M\pass_seq0001.mat
+Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 2, outline 1 of this pass, 65 pixels
+[double] dialog 1 "Intermediate Update" -> Yes
+[double] dialog 2 "Pre-Video Merge" -> Yes
+[double] merge step 1 (request 4): handed 32 neurons as recorded; 1 group(s); snapshot C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_M\merge_seq0004.mat
+[double] real set-up statements run: overlapA drew 32 random colours
+[double]   group 1: columns [1 4]
+[double] merge step 1 done: 1 neuron(s) merged away, 31 left
+[double] viewer pass 2 (request 5, video): handed 30 neurons as recorded; 30 answers scripted; snapshot C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_M\pass_seq0005.mat
+[double] dialog 3 "Video Review" -> No, continue
+[double] dialog 4 "Manual Merge" -> Skip
+[double] dialog 5 "Final Check" -> Delete neurons
+[double] viewer pass 3 (request 9, footprint): handed 29 neurons as recorded; 29 answers scripted; snapshot C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_M\pass_seq0009.mat
+[double] dialog 6 "Video Check" -> Skip
+[double] dialog 7 "Final Check" -> Save now
+---- lines with warning / error / interrupted / not split ----
+[Warning: Function input has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+(1 such line(s))
+---- log tail ----
+  [checkpoint] saved after stage 7 (28 neurons).
+[double] dialog 7 "Final Check" -> Save now
+
+Saving keep/delete labels for classifier training...
+  Labels: 19 kept, 16 deleted (from 35 review candidates)
+  Motion deletes: 1 tagged, 1 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/acorn_scratch/compare_pnb106/mini/runs/mini_M/mini_pnb106_a ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 28 final neurons saved to C:/acorn_scratch/compare_pnb106/mini/runs/mini_M/mini_pnb106_a ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.
+standard outputs present: 12 of 12
+review_checkpoint.mat left: False
+snapshots written: ['merge_seq0004.mat', 'merge_seq0004_after.mat', 'pass_seq0001.mat', 'pass_seq0005.mat', 'pass_seq0009.mat']

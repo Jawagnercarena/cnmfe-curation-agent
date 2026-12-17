@@ -5,7 +5,13 @@ on their own machine. The heavy compute (headless CNMFe + agent auto-scoring)
 runs on the central machine; you only do the interactive MATLAB review and send
 the curated folder back. The classifier retrains **centrally** — you never train.
 
-The review step is **pure MATLAB**. You do not need Python, conda, or the model.
+There are two ways to run the review, and you can choose per session:
+
+- **In MATLAB** (sections 2 and 3). Pure MATLAB: you do not need Python, conda,
+  or the model.
+- **In the Python review window** (section 3c, new in December 2026). The same
+  review on a different screen; MATLAB still does all the computing. It needs a
+  one-time Python setup on top of section 2.
 
 ---
 
@@ -85,6 +91,7 @@ The review step is **pure MATLAB**. You do not need Python, conda, or the model.
    run it (it self-locates to its own folder and launches `CNMFe_final_save`).
    Work through the steps: `viewNeurons` (delete bad cells) → optional update →
    `viewNeuronsVideo` (catch motion artifacts) → merges → save.
+   (To do this step in the Python review window instead, see section 3c.)
 
    > **Motion deletes:** at the per-neuron prompt you can now press **`m`**
    > instead of `d`. It deletes the neuron exactly like `d`, but also logs it as
@@ -152,6 +159,103 @@ marker file still inside. The central side keeps both reviews.
 Every review now also writes a small `review_meta.txt` (who ran it, on which
 machine, how long, how many video passes); it travels back with the folder.
 
+---
+
+## 3c. Optional: the Python review window
+
+The review window is a second screen for the same review. A Python window shows
+the cells, the traces and the movie and takes your keys. MATLAB runs in the
+background, without a window of its own, and computes everything with the same
+review script, so the session folder ends up with the same files as after a
+MATLAB review. You choose per session: section 3, step 2 (MATLAB) or this
+section (the window).
+
+Both run the repo's one `CNMFe_final_save.m`. Started from MATLAB it shows
+MATLAB's own questions and viewers, as it always has; started by the window it
+sends them to the window instead.
+
+> **Status, December 2026.** The window is new. It has been used for two full
+> reviews, on the central machine; no reviewer machine has run it yet. **Ask
+> the central operator before you review an assigned session in it.**
+
+### One-time setup
+
+Do section 2 first (repo on the MATLAB path, `cvx_setup`); the window needs it
+as well.
+
+1. **Install conda** if the machine has none (Miniconda is enough), and update
+   the repo (`git pull`).
+2. **Create the Python environment.** Open *Anaconda Prompt* and run:
+   ```
+   cd /d <path-to>\CNMF_E_LEGACY_BIANE_CLAUDE
+   conda env create -f environment.yml
+   conda activate ACORN
+   ```
+
+That is all the window needs: it runs the review script straight from the repo
+folder. After a later `git pull` nothing has to be rebuilt.
+
+If your MATLAB is not at `C:\Program Files\MATLAB\R2023b\bin\matlab.exe`, copy
+`agent\.env.example` to `agent\.env` and set `CNMFE_MATLAB_EXE` in it.
+
+### Per session
+
+1. **Pull the bundle** to a local folder exactly as in section 3, step 1. Keep
+   the `{area}\{task}\{session}` layout: the window reads the area from it.
+2. **Start the window.** In *Anaconda Prompt*:
+   ```
+   conda activate ACORN
+   python <path-to>\CNMF_E_LEGACY_BIANE_CLAUDE\agent\review_gui.py review "D:\review_work\{area}\{task}\{session}"
+   ```
+   Always give the full path of the session folder. The window opens and says
+   it is waiting for MATLAB while MATLAB loads the session; on the central
+   machine the first pass was ready after about 2.5 minutes.
+3. **Review.** The steps and the questions are the script's own, in the same
+   order as in MATLAB; each question appears in the window as a card with
+   buttons. The keys are listed in the window. `k`, `d` and `m` keep, delete
+   and motion-delete as in MATLAB; `n` steps through the transients, `p` plays,
+   `s` and `t` split and trim, `e` ends a pass. `i` steps the field image
+   through Cn, mean, max and standard deviation. On the merge screen the
+   outline under the mouse lights up with its number, and `t` switches the
+   picked traces between overlaid and stacked.
+4. **Read the notice when a pass or the merge step opens.** After an update, a
+   kept cell can end up on the signal of a neighbour you deleted. The MATLAB
+   review does the same and shows nothing. The window lists every cell whose
+   footprint an update changed strongly, and every cell that now looks more
+   like a cell you deleted than like itself, and names that deleted cell. Look
+   at those cells again before you go on.
+5. **Look before you save.** "Save now" writes the neuron set as it is when the
+   "Final Check" question comes up, and that set comes out of an update. The
+   window loads it behind the question, and the note on the card names the
+   cells the last update changed. "Look at them first" puts the question aside
+   so that you can go through that set; `e` brings the question back. You can
+   mark cells there with `k`, `d` and `m`: the question then offers "Delete
+   neurons" only, and that deletes exactly the marked cells, with one more
+   update and no second pass over the set. For a split, a trim or a merge,
+   choose "Delete neurons" or "Merge neurons" with nothing marked, as before.
+6. **Return the finished folder** as in section 3, step 3. It also holds a
+   `.review_ui\` folder (the window's logs and the record of your answers;
+   27 to 139 MB in the reviews so far); leave it in.
+
+### Rules
+
+- **One front end per session.** Finish a session where you started it. The
+  window refuses a session that holds a checkpoint made by a MATLAB review; do
+  not override that. Never run MATLAB and the window on the same session folder
+  at the same time.
+- **Stopping and going on.** If you close the window before the save, MATLAB
+  stops by itself after 10 minutes. To stop it at once, run the same command
+  with `stop` in place of `review`. To go on,
+  run the `review` command again: if the script had reached a checkpoint, the
+  window asks whether to resume from it.
+- **Only `review` works on a bundle.** The launcher's `view` and `--fake` modes
+  read trace files that only the central machine has.
+- **Kept-cell ranges** next to the numbers in the statistics panel exist for
+  vCA1 only. For other areas the numbers are shown without ranges.
+- **Memory** on a reviewer machine has not been measured. On the central
+  machine the window needed less memory than the MATLAB review of the same
+  session.
+
 ## 4. Troubleshooting
 
 - **Error about a missing `review_neuron.mat`, or `session_dir` pointing at `D:\...`** - your `run_final_review.m` is an old hardcoded launcher. Quick fix: in MATLAB, `cd` to the local session folder and run `session_dir = pwd; CNMFe_final_save`. Freshly staged bundles already self-locate, so re-pulling the session also fixes it.
@@ -160,6 +264,21 @@ machine, how long, how many video passes); it travels back with the folder.
 - **CVX / solver errors during an update pass** — run `cvx_setup` once (step 2).
 - **Slow startup / "recomputing background"** — make sure `Ybg_weights.mat` was
   included in the bundle and is in the session folder.
+
+Review window (section 3c) only:
+
+- **"Not started: ... has no review-window hooks yet"** - the
+  `CNMFe_final_save.m` in your repo folder is not the current one (an old or a
+  locally changed file). Run `git pull` and start again; if the message stays,
+  tell the central operator.
+- **"Not started: an engine is already running for this session"** - the MATLAB
+  of an earlier window is still up. Wait 10 minutes, or run the `stop` command.
+- **"This session has a review_checkpoint.mat that the review window did not
+  make"** - a MATLAB review of this folder was started. Finish it in MATLAB.
+- **"neither {session}.tif nor {session}.mat is in the folder"** - the movie is
+  missing from your local copy. Pull the bundle again.
+- **`conda` or `python` is not recognized** - you are in a plain command prompt.
+  Use *Anaconda Prompt* and run `conda activate ACORN` first.
 
 ---
 
@@ -171,6 +290,10 @@ machine, how long, how many video passes); it travels back with the folder.
 - Red guide (pnb* animals): the push builds or refreshes it (`retro_align guide-for-push`, run from the retro project; about 2.5 s when the guide is current; the one first build timed took 48 s). X: must be mapped in the window running the push, because the single images come from there. The push prints the hook's result (`red guide ok`, `NOT MADE: <reason>`, or with `--dry-run` `would be built at push`) and then `red guide: included` or `STALE, NOT included`. A failed guide never blocks the push: the session goes without one. `CNMFE_RETRO_GUIDE_BUILD=0` skips building and only adds a guide that already exists and matches. Re-review bundles only add an existing guide. Ingest never copies a returned guide back.
 - Bring results home + retrain:  `python agent/ingest_returns.py` (auto-discovers every `inbox\<name>\` folder; the reviewer-name prefix is dropped into the canonical tree)
 - Set the server path once via `CNMFE_EXCHANGE_ROOT` (see `agent/.env.example`).
+- Review on the central machine, either way: in MATLAB, run the session's `run_final_review.m` as a reviewer does; in the review window, `<PYTHON_EXE> agent/review_gui.py review <full path of the session folder> --area <area>`. State, commands, checks and open steps of the window: [REVIEW_WINDOW.md](REVIEW_WINDOW.md). A bare session name opens the REAL session under the data root. Julian's reviews on the central machine run on a scratch copy, given as a full path, and are then ingested by that path (decided 2026-12-16; the three commands are in REVIEW_WINDOW.md).
+- Since 2026-12-17 the repo's `CNMFe_final_save.m` carries the review-window lines (the script edit), so the window runs from the repo and needs no engine copy; `--engine-root <folder>` still runs it from another root (a test copy). A MATLAB review takes the same statements as before: checked on a small crop, record `agent/eval/review_ui_golive_2026-12/README.md`. Do not switch branches or pull while a review runs from the checkout.
+- A return that was reviewed in the window has the line `ui: python` in `review_meta.txt` and holds a `.review_ui\` folder (ingest skips dot folders). Since 2026-12-16 such a return is ingested like any other: its `labels.mat` is made by the same rule as a MATLAB review's (REVIEW_WINDOW.md, open step 5).
+- Reviewer machines get their Python from `environment.yml` (environment `ACORN`); section 3c is the reviewer's side of the window.
 - **Server safety:** these scripts never delete anything from the server. `push`
   only copies to the outbox; `ingest` only reads the inbox and writes to the
   local `D:` tree. Any cleanup of the server is manual — it is never automated.

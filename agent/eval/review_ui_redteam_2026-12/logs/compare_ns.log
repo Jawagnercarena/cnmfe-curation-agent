@@ -1,0 +1,53 @@
+
+=== NON-SQUARE 160x224: MATLAB front end vs window path, splits in the same order ===
+  A: C:/Users/julia/AppData/Local/Temp/claude/s/011395758387/scratchpad/rt/runs/ns_frontend/mini_ns
+  B: C:/Users/julia/AppData/Local/Temp/claude/s/011395758387/scratchpad/rt/runs/ns_window_vo/mini_ns
+final neurons: 31 vs 31
+neuron.mat: 16 of 17 properties isequaln; different: kernel
+  A      max |diff| 0 (max |value| 14.1)
+  C      max |diff| 0 (max |value| 23.4)
+  C_raw  max |diff| 0 (max |value| 23.3)
+  S      max |diff| 0 (max |value| 20.3)
+  C_df   max |diff| 0 (max |value| 0.541)
+labels.mat: labels equal 1 (kept 20 vs 20 of 34); motion_delete equal 1 (1 vs 1)
+spatial_footprints.mat: isequaln 1
+Coor.mat: isequaln 1
+Cn.mat: isequaln 1
+A.txt: byte-identical 1 (2311261 bytes)
+C.txt: byte-identical 1 (568417 bytes)
+C_raw.txt: byte-identical 1 (493238 bytes)
+S.txt: byte-identical 1 (128575 bytes)
+C_df.txt: byte-identical 1 (577572 bytes)
+Cnn.txt: byte-identical 1 (282716 bytes)
+per-neuron images: 31 vs 31
+review_meta.txt A: schema: 1 | session: mini_ns | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-13 12:46:21 | finished: 2026-12-13 12:47:04 | duration_min: 0.7 | n_review: 34 | n_keep: 20 | n_final: 31 | n_motion_tags: 1 | video_passes: 1 | merges_logged: 1 | resumed_from_stage: 0 | rereview: 0
+review_meta.txt B: schema: 1 | session: mini_ns | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-13 12:47:47 | finished: 2026-12-13 12:48:24 | duration_min: 0.6 | n_review: 34 | n_keep: 20 | n_final: 31 | n_motion_tags: 1 | video_passes: 1 | merges_logged: 1 | resumed_from_stage: 0 | rereview: 0 | ui: python
+
+=== NON-SQUARE 160x224: MATLAB front end vs window path, the three splits sent in another order ===
+  A: C:/Users/julia/AppData/Local/Temp/claude/s/011395758387/scratchpad/rt/runs/ns_frontend/mini_ns
+  B: C:/Users/julia/AppData/Local/Temp/claude/s/011395758387/scratchpad/rt/runs/ns_window/mini_ns
+final neurons: 31 vs 31
+neuron.mat: 8 of 17 properties isequaln; different: A, C, S, C_raw, Coor, Df, C_df, P, kernel
+  A      max |diff| 4.66 (max |value| 14.1)
+  C      max |diff| 7.28 (max |value| 23.4)
+  C_raw  max |diff| 10.8 (max |value| 23.3)
+  S      max |diff| 6.16 (max |value| 20.3)
+  C_df   max |diff| 0.203 (max |value| 0.541)
+  P.kernel_pars differs
+  P.smin differs
+  P.sn_neuron differs
+labels.mat: labels equal 1 (kept 20 vs 20 of 34); motion_delete equal 1 (1 vs 1)
+spatial_footprints.mat: isequaln 0
+Coor.mat: isequaln 0
+Cn.mat: isequaln 1
+A.txt: byte-identical 0 (2311261 bytes)
+C.txt: byte-identical 0 (568417 bytes)
+C_raw.txt: byte-identical 0 (493238 bytes)
+S.txt: byte-identical 0 (128575 bytes)
+C_df.txt: byte-identical 0 (577572 bytes)
+Cnn.txt: byte-identical 1 (282716 bytes)
+per-neuron images: 31 vs 31
+review_meta.txt A: schema: 1 | session: mini_ns | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-13 12:46:21 | finished: 2026-12-13 12:47:04 | duration_min: 0.7 | n_review: 34 | n_keep: 20 | n_final: 31 | n_motion_tags: 1 | video_passes: 1 | merges_logged: 1 | resumed_from_stage: 0 | rereview: 0
+review_meta.txt B: schema: 1 | session: mini_ns | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-13 12:45:15 | finished: 2026-12-13 12:45:53 | duration_min: 0.6 | n_review: 34 | n_keep: 20 | n_final: 31 | n_motion_tags: 1 | video_passes: 1 | merges_logged: 1 | resumed_from_stage: 0 | rereview: 0 | ui: python
+merge logs: 1 vs 1
+  log 1: ind_del equal 1 (1 merged away of 32); set before the merge: A equal 1, C_raw equal 1

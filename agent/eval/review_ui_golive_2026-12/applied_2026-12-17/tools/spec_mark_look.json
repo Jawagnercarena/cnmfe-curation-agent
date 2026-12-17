@@ -1,0 +1,9 @@
+{
+ "answers": [["Intermediate Update", "Skip"], ["Pre-Video Merge", "Skip"],
+             ["Video Review", "No, continue"], ["Manual Merge", "Skip"],
+             ["Final Check", "Delete neurons"], ["Video Check", "Skip"],
+             ["Final Check", "Save now"]],
+ "passes": [{"del": [3], "motion": [13]}, {"del": [2], "motion": []}],
+ "look_marks": [{"del": [1], "motion": [5]}, {}],
+ "merges": []
+}

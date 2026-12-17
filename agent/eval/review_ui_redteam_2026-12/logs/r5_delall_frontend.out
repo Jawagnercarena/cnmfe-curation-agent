@@ -1,0 +1,16 @@
+MATLAB front-end run: exit code 1, 48 s
+MATLAB processes left over from this run: []
+log C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r5_delall_frontend\frontend.log : 97 lines; [rng] 0, [delete] 2, [order] 1
+---- log tail ----
+Error in Sources2D/quickMerge (line 48)
+    S(bsxfun(@lt, S, 2*get_noise_fft(S))) = 0;
+
+Error in cnmfe_quick_merge (line 2)
+[merged_ROI, newIDs] = neuron.quickMerge(merge_thr);  % merge neurons based on the correlation computed with {'A', 'S', 'C'}
+
+Error in CNMFe_final_save (line 567)
+        cnmfe_quick_merge;
+
+Error in run (line 99)
+evalin('caller', strcat(script, ';'));
+Parallel pool using the 'Processes' profile is shutting down.

@@ -1,0 +1,37 @@
+function export_run(dir_run, engine_root, out_file)
+% Scratch tool of the full-size comparison (kept in the repo as .m.txt, run
+% from the scratch mtools folder).  READ-ONLY on dir_run.  Writes the saved
+% result of one review run as plain arrays into out_file, which must not exist
+% (a Sources2D object cannot be read outside MATLAB): the final A, C, C_raw, S,
+% C_df of neuron.mat in full precision, the labels, and of every merge log the
+% set before the merge (A, C_raw) and which columns were merged away.
+addpath(genpath(fullfile(engine_root, 'ca_source_extraction')));
+if exist(out_file, 'file'); error('export:exists', '%s exists already', out_file); end
+d = load(fullfile(dir_run, 'neuron.mat'));
+n = d.neuron;
+out = struct();
+out.A = sparse(double(n.A));
+out.C = full(double(n.C));
+out.C_raw = full(double(n.C_raw));
+out.S = full(double(n.S));
+out.C_df = full(double(n.C_df));
+out.d1 = n.options.d1;
+out.d2 = n.options.d2;
+out.options_name = n.options.name;
+l = load(fullfile(dir_run, 'labels.mat'));
+out.labels = double(l.labels(:));
+out.motion_delete = double(l.motion_delete(:));
+logs = dir(fullfile(dir_run, 'merge_log_*.mat'));
+[~, order] = sort([logs.datenum]);
+logs = logs(order);
+out.n_merge_logs = numel(logs);
+for i = 1:numel(logs)
+    m = load(fullfile(dir_run, logs(i).name));
+    out.(sprintf('merge%d_A', i)) = sparse(double(m.neuron_bk.A));
+    out.(sprintf('merge%d_C_raw', i)) = full(double(m.neuron_bk.C_raw));
+    out.(sprintf('merge%d_ind_del', i)) = double(m.ind_del(:));
+    out.(sprintf('merge%d_name', i)) = logs(i).name;
+end
+save(out_file, '-struct', 'out', '-v7');
+fprintf('exported %s: %d final neurons, %d merge log(s) -> %s\n', dir_run, size(out.A, 2), numel(logs), out_file);
+end

@@ -1,0 +1,70 @@
+session AVG5x-TSeries-091526-pnb102-486um-3z-000: 177 review candidates (228 candidates, numbers as shown in the window)
+
+WINDOW RUN, in order
+  request  1  footprint pass   83 deleted, 55 as motion, 2 split(s)
+  request  4  merge step        8 merged away
+  request  5  video pass        0 deleted
+  request  8  merge step        3 merged away
+  request 10  footprint pass   26 deleted, 15 as motion
+  request 13  merge step        4 merged away
+  request 16  merge step        2 merged away
+  request 19  footprint pass    1 deleted, 1 as motion
+  stage 4 (after the video pass): 88 neurons = 86 candidates + 2 split-off parts; saved at the end: 52
+
+MATLAB RUN (checkpoint of stage 4), reconstructed
+  before the pre-video merge: 141 neurons; merged away 7; at the checkpoint 117
+  alignment to the candidates: footprint similarity of the 141 pairs  min 0.73, median 0.99; below 0.60: 0
+  the same by 'most similar candidate': agrees for 140 of 141
+  checkpoint to the post-merge set: similarity of the 117 pairs  min 0.85, median 0.99; below 0.60: 0
+  the script's label rule on the checkpoint would label 117 candidates keep; 113 of them are the aligned ones, 4 are other candidates, 4 aligned ones get no label
+    117  alive
+     36  gone before the merge (first pass, or the update after it)
+     17  gone after the merge (video pass, or the update after the merge)
+      7  merged away (pre-video merge)
+  motion tags: #34 (match 1.00, now: gone after the merge); #87 (match 0.99, now: gone after the merge); #96 (match 0.90, now: gone after the merge)
+
+STAGE 4, CANDIDATE BY CANDIDATE  (kept = alive, or merged into another cell)
+  kept in both           87
+  deleted in both        46
+  MATLAB kept, window deleted    37   (of these deleted as motion in the window: 28)
+  MATLAB deleted, window kept     7
+  same decision for 133 of 177 (75%); kept: MATLAB 124, window 94; Cohen's kappa 0.49
+
+  MATLAB kept, window deleted:
+    #21, #22, #32, #44, #47, #50, #51, #58, #60, #61, #64, #66, #71, #77, #78, #88, #92, #95, #104, #107, #109, #112, #113, #115, #123, #126, #128, #139, #140, #145, #168, #173, #178, #180, #187, #192, #202
+  MATLAB deleted, window kept:
+    #34, #70, #105, #141, #143, #201, #210
+
+  motion deletes: window 70 candidates over the whole review (55 before stage 4); MATLAB 3 tags
+
+WHAT THE WINDOW RUN DID AFTER STAGE 4 WITH THE CANDIDATES BOTH RUNS HAD KEPT
+     50  saved
+     20  deleted at 'Final Check'
+     15  merged into a saved cell
+      2  merged into a cell deleted later
+
+THE LABEL RULE AT THE END OF THE WINDOW RUN (labels.mat against the exact ids)
+  saved neurons 52 (52 carry a candidate's id); labelled keep 52
+  labelled keep and saved under that id: 46
+  labelled keep but NOT a saved id: 6:
+      #3: in the review it was -> merged into #65, saved
+      #8: in the review it was -> merged into #102, saved
+      #13: in the review it was -> merged into #110, saved
+      #14: in the review it was -> merged into #11, saved
+      #15: in the review it was -> merged into #120, saved
+      #205: in the review it was -> deleted, footprint pass 10 (motion)
+  saved ids labelled delete: 6: #11, #65, #102, #110, #120, #135
+  motion: labels.mat marks 67; by id the review motion-deleted 70 candidates; both: 64
+
+THE PRE-VIDEO MERGE OF THE MATLAB RUN, AGAINST THE WINDOW RUN'S MERGES (whole review)
+    #8 most likely into #36 (footprint match 1.00); in the window: the same two were merged
+    #75 most likely into #2 (footprint match 0.97); in the window: the same two were merged
+    #111 most likely into #12 (footprint match 0.98); in the window: the same two were merged
+    #158 most likely into #4 (footprint match 0.99); in the window: the same two were merged
+    #63 most likely into #1 (footprint match 0.97); in the window: the same two were merged
+    #120 most likely into #15 (footprint match 0.98); in the window: the same two were merged
+    #102 most likely into #155 (footprint match 0.98); in the window: not merged with each other (#102: alive (saved); #155: deleted, footprint pass 10 (motion))
+  6 of 7 MATLAB merges were made in the window as well
+  the window run made 12 merged cells out of 29 neurons over the whole review; the MATLAB run had not reached its second merge step
+
+per-candidate table: C:\acorn_scratch\realpass2_pnb102\compare\per_candidate.tsv (177 rows)

@@ -1,0 +1,16 @@
+Session: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\ns_gui\mini_ns
+  movie: mini_ns.mat (mat), 160 x 224, 2000 frames, uint8
+  MATLAB engine started from C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\engine_root (launcher pid 31232); its log: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\ns_gui\mini_ns\.review_ui\engine_20261213_124905.log
+  display limits 26..206
+  window log: C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\ns_gui\mini_ns\.review_ui\window_20261213_124905.log
+  statistics reference: none (the session is not under an area that has one; --area NAME picks one)
+0001 pass footprint: K 34, delete ids [9, 32], motion ids [32], split ids [4, 4, 29], trim ids [2, 5]
+0002 ask intermediate_update: Yes
+0003 ask pre_video_merge: Skip
+0004 pass video: K 33, delete ids [1], motion ids []
+0005 ask another_video_pass: No, continue
+0006 ask manual_merge: Yes
+0007 merge: groups [[17, 3]]
+0008 ask final_check: Save now
+0009 done: n_final 31
+engine exit code 0

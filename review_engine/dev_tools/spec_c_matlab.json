@@ -1,0 +1,56 @@
+{
+ "answers": [
+  [
+   "Intermediate Update",
+   "Skip"
+  ],
+  [
+   "Pre-Video Merge",
+   "Skip"
+  ],
+  [
+   "Video Review",
+   "No, continue"
+  ],
+  [
+   "Manual Merge",
+   "Skip"
+  ],
+  [
+   "Final Check",
+   "Save now"
+  ]
+ ],
+ "passes": [
+  {
+   "del": [
+    2
+   ],
+   "motion": [],
+   "split": [
+    [
+     2,
+     90,
+     102,
+     91,
+     95
+    ],
+    [
+     2,
+     90,
+     102,
+     103,
+     107
+    ]
+   ],
+   "trim": []
+  },
+  {
+   "del": [],
+   "motion": [],
+   "split": [],
+   "trim": []
+  }
+ ],
+ "merges_m": []
+}

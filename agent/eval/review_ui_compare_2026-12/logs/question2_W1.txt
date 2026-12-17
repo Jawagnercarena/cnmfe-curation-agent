@@ -1,0 +1,45 @@
+=== question 2, run W1 ===
+saved result: C:\acorn_scratch\compare_pnb106\exports\W1.mat (18 neurons)
+stage sets:   C:\acorn_scratch\compare_pnb106\runs\W1\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui
+measured against W0's record: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui
+neurons deleted by the reviewer in W0: 72 (29 of them as motion), over passes [1, 5, 10]
+
+== A. the saved neurons against W0's states
+the four cases of the brief (saved column | with itself in state_0008 | with the deleted neuron):
+  column 16, #137 (id 92)    : itself in state_0008: footprint 0.002, trace 0.073 | deleted #122 (id 83) in state_0005: footprint 0.993, trace 0.998; saved pixels 178
+  column  8, #34 (id 31)     : itself in state_0008: footprint 0.064, trace 0.565 | deleted #101 (id 76) in state_0001: footprint 0.628, trace 0.851; saved pixels 451
+  column  7, #59 (id 46)     : itself in state_0008: footprint 0.808, trace 0.724 | deleted #90 (id 70) in state_0010: footprint 0.957, trace 0.900; saved pixels 1494
+  column 18, #164 (id 109)   : itself in state_0008: footprint 0.714, trace 0.931 | deleted #28 (id 26) in state_0005: footprint 0.737, trace 0.931; saved pixels 1171
+
+all saved columns: with itself in state_0008, and the deleted neuron it resembles most (footprint)
+  column  1, #1 (id 1)       : itself: footprint 0.998, trace 0.789 | most like deleted #75 (id 57) (pass 5): footprint 0.977, trace 0.795
+  column  2, #37 (id 33)     : itself: footprint 0.963, trace 0.991 | most like deleted #60 (id 47) (pass 1): footprint 0.208, trace 0.258
+  column  3, #19 (id 18)     : itself: footprint 0.999, trace 1.000 | most like deleted #85 (id 65) (pass 5): footprint 0.092, trace 0.301
+  column  4, #11 (id 11)     : itself: footprint 0.995, trace 1.000 | most like deleted #73 (id 56) (pass 1): footprint 0.133, trace 0.247
+  column  5, #17 (id 16)     : itself: footprint 0.969, trace 0.981 | most like deleted #33 (id 30) (pass 1): footprint 0.151, trace 0.316
+  column  6, #67 (id 52)     : itself: footprint 0.748, trace 0.618 | most like deleted #3 (id 3) (pass 1): footprint 0.716, trace 0.804
+  column  7, #59 (id 46)     : itself: footprint 0.808, trace 0.724 | most like deleted #21 (id 20) (pass 1, motion): footprint 0.965, trace 0.778
+  column  8, #34 (id 31)     : itself: footprint 0.064, trace 0.565 | most like deleted #101 (id 76) (pass 1): footprint 0.628, trace 0.851
+  column  9, #104 (id 77)    : itself: footprint 1.000, trace 1.000 | most like deleted #80 (id 61) (pass 1): footprint 0.034, trace 0.257
+  column 10, #20 (id 19)     : itself: footprint 0.995, trace 1.000 | most like deleted #31 (id 28) (pass 1): footprint 0.033, trace 0.279
+  column 11, #89 (id 69)     : itself: footprint 0.993, trace 0.999 | most like deleted #2 (id 2) (pass 1, motion): footprint 0.000, trace -0.009
+  column 12, #159 (id 104)   : itself: footprint 0.947, trace 0.894 | most like deleted #21 (id 20) (pass 1, motion): footprint 0.738, trace 0.394
+  column 13, #145 (id 96)    : itself: footprint 0.794, trace 0.397 | most like deleted #3 (id 3) (pass 1): footprint 0.745, trace 0.734
+  column 14, #106 (id 78)    : itself: footprint 0.976, trace 0.995 | most like deleted #88 (id 68) (pass 1): footprint 0.651, trace 0.663
+  column 15, #32 (id 29)     : itself: footprint 0.996, trace 0.999 | most like deleted #2 (id 2) (pass 1, motion): footprint 0.000, trace 0.141
+  column 16, #137 (id 92)    : itself: footprint 0.002, trace 0.073 | most like deleted #122 (id 83) (pass 5): footprint 0.993, trace 0.998
+  column 17, #139 (id 93)    : itself: footprint 0.990, trace 0.999 | most like deleted #35 (id 32) (pass 1): footprint 0.840, trace 0.817
+  column 18, #164 (id 109)   : itself: footprint 0.714, trace 0.931 | most like deleted #28 (id 26) (pass 5): footprint 0.737, trace 0.931
+
+== B. similarity of a footprint to itself across each update, from this run's own sets
+  set after pass 1 as applied here: 46 neurons; ids equal W0's checkpoint stage 1: True
+  intermediate update (W0 checkpoint stage 2): 45 neurons compared; lowest 0.271; below 0.60: 2; largest difference from W0's stored value over these neurons: 7.49e-14
+      #163 (id 108): 0.271 (W0 stored 0.271)
+      #122 (id 83): 0.301 (W0 stored 0.301)
+  update after merge step 4 (W0 checkpoint stage 3): 23 neurons compared (left out, survivors of that step's merge groups: 6); lowest 0.017; below 0.60: 2; largest difference from W0's stored value over these neurons: 7.44e-14
+      #85 (id 65): 0.017 (W0 stored 0.017)
+      #145 (id 96): 0.519 (W0 stored 0.519)
+  final update (W0 checkpoint stage 6): 17 neurons compared (left out, survivors of that step's merge groups: 2); lowest 0.013; below 0.60: 2; largest difference from W0's stored value over these neurons: 7.51e-14
+      #137 (id 92): 0.013 (W0 stored 0.013)
+      #34 (id 31): 0.063 (W0 stored 0.063)
+  update after the final-check delete (W0 checkpoint stage 7): 18 neurons compared; lowest 0.829; below 0.60: 0; largest difference from W0's stored value over these neurons: 7.58e-14

@@ -1,0 +1,53 @@
+pre-flight 3, 2026-12-14 14:50:39
+engine root: C:\acorn_scratch\realpass_pnb106\engine_root
+MATLAB: C:\Program Files\MATLAB\R2023b\bin\matlab.exe
+launcher exit code 0, 9.7 s
+--- the statement given to -batch
+repo_root = 'C:/acorn_scratch/realpass_pnb106/engine_root'; cd(repo_root); addpath(genpath(fullfile(repo_root, 'ca_source_extraction'))); addpath(genpath(fullfile(repo_root, 'cnmfe_scripts'))); cvx_dirs = strsplit(genpath(fullfile(repo_root, 'cvx')), pathsep); cvx_dirs = cvx_dirs(~cellfun(@isempty, cvx_dirs)); addpath(strjoin(cvx_dirs(~endsWith(cvx_dirs, [filesep 'narginchk_'])), pathsep)); clear cvx_dirs; addpath(genpath(fullfile(repo_root, 'deconvolveCa'))); addpath(fullfile(repo_root, 'review_engine')); disp(['MATLABPID ' num2str(feature('getpid'))]); disp(['RELEASE ' version]); names = {'AcornReviewUI','updateTemporal_endoscope','updateSpatial_endoscope','viewNeurons','viewNeuronsVideo','rebuild_movie_mat','extract_DF_F','Sources2D','cnmfe_update_BG','cnmfe_manual_merge','CNMFe_final_save','deconvolveCa','cvx_begin'}; for i = 1:numel(names); w = which(names{i}, '-all'); if isempty(w); disp(['WHICH ' names{i} ' 0 NOT_FOUND']); end; for j = 1:numel(w); disp(['WHICH ' names{i} ' ' num2str(j) ' ' w{j}]); end; end; disp('WHICH_DONE'); exit(0);
+--- MATLAB output
+MATLABPID 11476
+RELEASE 23.2.0.2859533 (R2023b) Update 10
+WHICH AcornReviewUI 1 C:\acorn_scratch\realpass_pnb106\engine_root\review_engine\AcornReviewUI.m
+WHICH updateTemporal_endoscope 1 C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\@Sources2D\updateTemporal_endoscope.m
+WHICH updateTemporal_endoscope 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\updateTemporal_endoscope.m
+WHICH updateSpatial_endoscope 1 C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\@Sources2D\updateSpatial_endoscope.m
+WHICH updateSpatial_endoscope 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\updateSpatial_endoscope.m
+WHICH viewNeurons 1 C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\@Sources2D\viewNeurons.m
+WHICH viewNeurons 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\viewNeurons.m
+WHICH viewNeuronsVideo 1 C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\@Sources2D\viewNeuronsVideo.m
+WHICH viewNeuronsVideo 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\viewNeuronsVideo.m
+WHICH rebuild_movie_mat 1 C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\endoscope\rebuild_movie_mat.m
+WHICH extract_DF_F 1 C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\utilities\extract_DF_F.m
+WHICH extract_DF_F 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\utilities\extract_DF_F.m
+WHICH Sources2D 1 C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\@Sources2D\Sources2D.m
+WHICH Sources2D 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\Sources2D.m
+WHICH cnmfe_update_BG 1 C:\acorn_scratch\realpass_pnb106\engine_root\cnmfe_scripts\cnmfe_update_BG.m
+WHICH cnmfe_update_BG 2 C:\code\CNMF_E_legacy_Biane\cnmfe_scripts\cnmfe_update_BG.m
+WHICH cnmfe_manual_merge 1 C:\acorn_scratch\realpass_pnb106\engine_root\cnmfe_scripts\cnmfe_manual_merge.m
+WHICH cnmfe_manual_merge 2 C:\code\CNMF_E_legacy_Biane\cnmfe_scripts\cnmfe_manual_merge.m
+WHICH CNMFe_final_save 1 C:\acorn_scratch\realpass_pnb106\engine_root\CNMFe_final_save.m
+WHICH deconvolveCa 1 C:\acorn_scratch\realpass_pnb106\engine_root\deconvolveCa\deconvolveCa.m
+WHICH deconvolveCa 2 C:\code\CNMF_E_legacy_Biane\deconvolveCa\deconvolveCa.m
+WHICH cvx_begin 1 C:\acorn_scratch\realpass_pnb106\engine_root\cvx\commands\cvx_begin.m
+WHICH cvx_begin 2 C:\code\CNMF_E_legacy_Biane\cvx\commands\cvx_begin.m
+WHICH_DONE
+--- verdict (first hit of each name)
+required  AcornReviewUI                INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\review_engine\AcornReviewUI.m
+required  updateTemporal_endoscope     INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\@Sources2D\updateTemporal_endoscope.m
+required  updateSpatial_endoscope      INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\@Sources2D\updateSpatial_endoscope.m
+required  viewNeurons                  INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\@Sources2D\viewNeurons.m
+extra     viewNeuronsVideo             INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\@Sources2D\viewNeuronsVideo.m
+required  rebuild_movie_mat            INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\endoscope\rebuild_movie_mat.m
+required  extract_DF_F                 INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\utilities\extract_DF_F.m
+extra     Sources2D                    INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\ca_source_extraction\@Sources2D\Sources2D.m
+extra     cnmfe_update_BG              INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\cnmfe_scripts\cnmfe_update_BG.m
+extra     cnmfe_manual_merge           INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\cnmfe_scripts\cnmfe_manual_merge.m
+extra     CNMFe_final_save             INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\CNMFe_final_save.m
+extra     deconvolveCa                 INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\deconvolveCa\deconvolveCa.m
+extra     cvx_begin                    INSIDE   C:\acorn_scratch\realpass_pnb106\engine_root\cvx\commands\cvx_begin.m
+--- MATLAB processes
+before: [21640, 36144, 55380]
+after:  [21640, 36144, 55380]
+the MATLAB of this check was pid 11476; gone: True
+new MATLAB pids after the check: []; pids that ended meanwhile: []
+RESULT: PASS

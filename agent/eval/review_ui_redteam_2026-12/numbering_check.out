@@ -1,0 +1,3 @@
+review_neuron.mat: 104 columns; candidate_features.npz: 159 candidates; note: none
+numbers the review window gives ids 1..N equal the numbers the viewer shows, in order: True
+footprint of id i vs the footprint file's row for that candidate number: smallest cosine 1.000000, largest relative difference 5.67e-08  -> ok: the number on screen is the report's number

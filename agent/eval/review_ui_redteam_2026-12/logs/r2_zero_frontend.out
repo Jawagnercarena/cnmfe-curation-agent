@@ -1,0 +1,16 @@
+MATLAB front-end run: exit code 3221225477, 45 s
+MATLAB processes left over from this run: []
+log C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r2_zero_frontend\frontend.log : 269 lines; [rng] 0, [delete] 6, [order] 1
+---- log tail ----
+[127] 0x00007ff911933d75 C:\Program Files\MATLAB\R2023b\bin\win64\libmwbridge.dll+00081269 ioReadLine+00000165
+
+
+This error was detected while a MEX-file was running. If the MEX-file
+is not an official MathWorks function, please examine its source code
+for errors. Please consult the External Interfaces Guide for information
+on debugging MEX-files.
+** This crash report has been saved to disk as C:\Users\julia\AppData\Local\Temp\matlab_crash_dump.78720-1 **
+
+
+
+MATLAB is exiting because of fatal error

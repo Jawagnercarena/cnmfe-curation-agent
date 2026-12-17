@@ -1,0 +1,22 @@
+exit code 1
+---- report ----
+0001 pass footprint: K 4, delete ids [1, 2, 3, 4], motion ids []
+0002 ask intermediate_update: Skip
+0003 ask pre_video_merge: Skip
+ERROR
+Traceback (most recent call last):
+  File "C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\review_ui\review_app.py", line 186, in _engine_poll
+    self._begin_request(req)
+  File "C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\review_ui\review_app.py", line 213, in _begin_request
+    self._start_pass(req)
+  File "C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\review_ui\review_app.py", line 323, in _start_pass
+    state, sess, model = self._load_request_set(req)
+  File "C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\review_ui\review_app.py", line 306, in _load_request_set
+    model = ReviewModel(sess)
+  File "C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\review_ui\model.py", line 44, in __init__
+    areas = self.masks.reshape(K, -1).sum(axis=1).astype(np.float64)
+ValueError: cannot reshape array of size 0 into shape (0,newaxis)
+
+
+---- stderr tail ----
+

@@ -1,0 +1,58 @@
+run g6e_edit_overwrite: root_edit, spec overwrite, on a copy of what run g2_edit_full left
+MATLAB front-end run: exit code 0, 85 s, log C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\golive\runs\g6e_edit_overwrite\frontend.log
+---- [double] lines ----
+[double] dialog 1 "Existing review found" -> Overwrite
+[double] viewer pass 1 starts
+Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 2, outline rows 90-102, columns 91-95
+Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 2, outline rows 90-102, columns 103-107
+Neuron 5, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    t  [double] neuron 5, outline rows 107-145, columns 109-147
+Neuron 6, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 6, outline rows 64-86, columns 7-51
+Neuron 7, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 7, outline rows 39-73, columns 132-148
+Neuron 7, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    t  [double] neuron 7, outline rows 47-65, columns 132-165
+[double] dialog 2 "Intermediate Update" -> Yes
+[double] dialog 3 "Pre-Video Merge" -> Yes
+[double] merge step 1: 1 group(s)
+[double]   group 1: columns [1 4]
+[double] viewer pass 2 starts
+[double] dialog 4 "Video Review" -> Yes, go again
+[double] viewer pass 3 starts
+[double] dialog 5 "Video Review" -> No, continue
+[double] dialog 6 "Manual Merge" -> Yes
+[double] merge step 2: 1 group(s)
+[double]   group 1: columns [2 3]
+[double] dialog 7 "Final Check" -> Delete neurons
+[double] viewer pass 4 starts
+[double] dialog 8 "Video Check" -> Yes
+[double] viewer pass 5 starts
+[double] dialog 9 "Video Review" -> Yes, go again
+[double] viewer pass 6 starts
+[double] dialog 10 "Video Review" -> No, continue
+[double] dialog 11 "Final Check" -> Merge neurons
+[double] merge step 3: 1 group(s)
+[double]   group 1: columns [1 2]
+[double] dialog 12 "Video Check" -> Yes
+[double] viewer pass 7 starts
+[double] dialog 13 "Video Review" -> No, continue
+[double] dialog 14 "Final Check" -> Save now
+---- log tail ----
+
+Saving keep/delete labels for classifier training...
+  Labels: 17 kept, 17 deleted (from 34 review candidates)
+  Motion deletes: 3 tagged, 1 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/golive/runs/g6e_edit_overwrite/mini_ns ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 25 final neurons saved to C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/golive/runs/g6e_edit_overwrite/mini_ns ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.
+---- what the run left ----
+run_frontend exit code 0; 85 s; MATLAB left over: []
+session folder: 43 files, digest 57BA4008E8ABB986 before; 46 files, digest C80E717481D70225 after; unchanged: False
+labels.mat: True; neuron.mat: True; review_checkpoint.mat: False; merge logs: 6
+.review_ui folder: False; 'ui:' line in review_meta.txt: False
+log lines with 'was not split' / 'was not trimmed' / [WARNING] / TESTDOUBLE: 1
+   [WARNING] Overwriting the existing review in this folder at your request.

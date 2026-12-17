@@ -1,0 +1,23 @@
+record C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui
+requests used: 13 of 14; ignored (another engine, or after 'done'): [14]
+questions: 7
+   1 'Intermediate Update' -> 'Yes'
+   2 'Pre-Video Merge' -> 'Yes'
+   3 'Video Review' -> 'No, continue'
+   4 'Manual Merge' -> 'Yes'
+   5 'Final Check' -> 'Delete neurons'
+   6 'Video Check' -> 'Skip'
+   7 'Final Check' -> 'Save now'
+pass, request 1 (footprint): set size 104, 62 delete(s), 25 of them motion, 4 split(s) at positions [3, 3, 86, 86] with [376, 387, 68, 25] pixels; 108 answers to input()
+     delete positions: [3, 7, 9, 10, 13, 15, 16, 21, 25, 27, 30, 32, 33, 35, 37, 39, 43, 45, 46, 49, 50, 55, 58, 59, 62, 63, 65, 66, 67, 70, 71, 73, 74, 79, 81, 83, 86]
+     motion positions: [2, 6, 14, 18, 19, 28, 29, 31, 42, 52, 61, 64, 69, 76, 82, 85, 87, 90, 91, 95, 96, 100, 102, 103, 104]
+pass, request 5 (video): set size 29, 9 delete(s), 3 of them motion, 1 split(s) at positions [16] with [224] pixels; 30 answers to input()
+     delete positions: [1, 5, 16, 24, 25, 28]
+     motion positions: [6, 13, 29]
+pass, request 10 (footprint): set size 19, 1 delete(s), 1 of them motion, 0 split(s) at positions [] with [] pixels; 19 answers to input()
+     delete positions: []
+     motion positions: [12]
+merge step, request 4: set size 45, 6 group(s): [[21, 30, 3], [18, 19, 39, 25, 42], [34, 17, 33, 4, 36, 43], [26, 37, 5], [9, 7, 31], [10, 8]]
+merge step, request 8: set size 21, 2 group(s): [[6, 9], [15, 18]]
+closing request 13: n_final 18, n_keep 17, n_motion 27
+-> C:\acorn_scratch\compare_pnb106\spec\spec_w0.json

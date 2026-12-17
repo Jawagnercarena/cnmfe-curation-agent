@@ -1,0 +1,56 @@
+pre-flight 2026-12-14 18:35:19; parts ['git', 'w0', 'real', 'movie', 'memory']
+
+== 1. repo
+branch valence-pnb99-mincorr060-2026-12-08, HEAD 5519583
+tracked files changed: ['agent/config/animal_params.json', 'agent/config/param_overrides.json', 'agent/eval/cohort5_2026-09/LOG.md', 'docs/HANDOFF_2026-11-20_3ODOR_STAGING.md']
+git diff --stat on the MATLAB sources: empty
+  agent/review_ui/review_app.py: F6DFC71AAED33443 =
+  agent/review_ui/protocol.py: 9067478BCFB230FC =
+  agent/review_ui/scripted.py: A8C1E0252D3F8017 =
+  agent/review_ui/model.py: 7A6B0D91FCDF321E =
+  agent/review_ui/app.py: 8006FE1E65F93DC5 =
+  agent/review_ui/fake_engine.py: 6E6DA8823208ECD4 =
+  review_engine/AcornReviewUI.m: 9236B383E8FDA055 =
+  review_engine/CNMFe_final_save_review_ui.diff: D920CB934236C898 =
+  CNMFe_final_save.m: DB2039FD8BC2816E =
+RESULT 1 repo: PASS
+
+== 2a. W0 untouched
+W0 session folder C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000
+files in the manifest 97, now 97; gone []; new []; changed (size or SHA-256) []; hashed in 5 s
+  W0 engine root CNMFe_final_save.m: 2A028EF6DBEE59E7 =
+  W0 engine root review_engine/AcornReviewUI.m: 9236B383E8FDA055 =
+RESULT 2a W0: PASS
+
+== 2b. the real session folder on D:
+D:\Julian_CNMFe\vCA1\Block_Valence\AVG5x-TSeries-091526-pnb106-235um-4z-000
+files in the listing 181, now 181 (7587130476 bytes); gone []; new []; size or modification time changed []; folders ['AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons'] (listing ['AVG5x-TSeries-091526-pnb106-235um-4z-000_neurons'])
+review marks present in the real folder: none
+RESULT 2b real folder: PASS
+
+== 4. the movie the MATLAB video viewer loads
+D:\Julian_CNMFe\vCA1\Block_Valence\AVG5x-TSeries-091526-pnb106-235um-4z-000\AVG5x-TSeries-091526-pnb106-235um-4z-000.mat: SHA-256 3C0D6058929877C9..., manifest 3C0D6058929877C9...; 3119906099 bytes; read in 2 s
+RESULT 4 movie: PASS
+
+== 5. memory and other jobs
+free physical memory 210.9 GB of 255.2 GB (gate 170 GB)
+  pid 21640 MATLAB.exe started 12-09 13:35: working set 0.2 GB, private 0.2 GB
+  pid 36144 matlab.exe started 12-09 13:35: working set 0.0 GB, private 0.0 GB
+  pid 40720 matlabwindowhelper.exe started 12-09 13:35: working set 0.3 GB, private 0.4 GB
+  pid 55380 MATLAB.exe started 12-09 13:35: working set 0.8 GB, private 4.5 GB
+  pid 55452 matlabwindowhelper.exe started 12-09 13:35: working set 0.1 GB, private 0.1 GB
+  pid 78380 matlabwindowhelper.exe started 12-09 13:35: working set 0.0 GB, private 0.1 GB
+  pid 84592 matlabwindowhelper.exe started 12-09 13:35: working set 0.0 GB, private 0.0 GB
+  pid 105868 matlabwindowhelper.exe started 12-09 13:35: working set 0.0 GB, private 0.0 GB
+MATLAB processes above 10 GB private bytes: 0 (allowed: at most 1)
+  watcher.log (last written 0 min ago):
+      2026-12-14 18:33:25  [WATCH] No new .tif files. Next check in 60s.
+      2026-12-14 18:34:25  [WATCH] No new .tif files. Next check in 60s.
+      2026-12-14 18:35:25  [WATCH] No new .tif files. Next check in 60s.
+  watcher_vCA1.log (last written 0 min ago):
+      2026-12-14 18:33:27  [WATCH] No new .tif files. Next check in 60s.
+      2026-12-14 18:34:27  [WATCH] No new .tif files. Next check in 60s.
+      2026-12-14 18:35:27  [WATCH] No new .tif files. Next check in 60s.
+RESULT 5 memory: PASS
+
+ALL PASS

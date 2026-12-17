@@ -1,0 +1,26 @@
+2026-12-14 17:06:18  window log opened; python 3.10.19, pid 48216
+2026-12-14 17:06:18  review C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000
+2026-12-14 17:06:18  MATLAB engine log: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\engine_20261214_170615.log
+2026-12-14 17:06:19  window log: C:\acorn_scratch\realpass_pnb106\session\AVG5x-TSeries-091526-pnb106-235um-4z-000\.review_ui\window_20261214_170618.log
+2026-12-14 17:06:19  waiting for MATLAB: it loads the review set and the movie first (on a full session that takes a while). Its messages appear here.
+2026-12-14 17:06:27  MATLAB: [review window] engine attached (pid 43000); requests continue at 14.
+2026-12-14 17:06:27  MATLAB: [review window] question 14 (existing_review): waiting for the answer...
+2026-12-14 17:06:27  whole-field scan done
+2026-12-14 17:06:31  'Existing review found' is answered with the mouse: click one of its buttons (number keys are switched off for this question)
+2026-12-14 17:06:31  'Existing review found' is answered with the mouse: click one of its buttons (number keys are switched off for this question)
+2026-12-14 17:06:32  'Existing review found' is answered with the mouse: click one of its buttons (number keys are switched off for this question)
+2026-12-14 17:06:35  'Existing review found' is answered with the mouse: click one of its buttons (number keys are switched off for this question)
+2026-12-14 17:06:35  'Existing review found' is answered with the mouse: click one of its buttons (number keys are switched off for this question)
+2026-12-14 17:06:35  'Existing review found' is answered with the mouse: click one of its buttons (number keys are switched off for this question)
+2026-12-14 17:06:36  'Existing review found' is answered with the mouse: click one of its buttons (number keys are switched off for this question)
+2026-12-14 17:06:36  'Existing review found' is answered with the mouse: click one of its buttons (number keys are switched off for this question)
+2026-12-14 17:06:36  'Existing review found' is answered with the mouse: click one of its buttons (number keys are switched off for this question)
+2026-12-14 17:06:40  Existing review found: Cancel
+2026-12-14 17:06:40  MATLAB: Error using CNMFe_final_save
+2026-12-14 17:06:40  MATLAB: Cancelled: the existing review in C:/acorn_scratch/realpass_pnb106/session/AVG5x-TSeries-091526-pnb106-235um-4z-000 was left untouched.
+2026-12-14 17:06:40  MATLAB: Error in run (line 99)
+2026-12-14 17:06:40  MATLAB: evalin('caller', strcat(script, ';'));
+2026-12-14 17:06:59  what was answered
+2026-12-14 17:06:59      0014 ask existing_review: Cancel
+2026-12-14 17:06:59      engine ended: MATLAB stopped before the review was saved (exit code 1)
+2026-12-14 17:06:59  window log closed

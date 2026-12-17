@@ -1,0 +1,16 @@
+MATLAB front-end run: exit code 0, 85 s
+MATLAB processes left over from this run: []
+log C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r6_orig_default\frontend.log : 304 lines; [rng] 5, [delete] 31, [order] 1
+---- log tail ----
+  Labels: 18 kept, 17 deleted (from 35 review candidates)
+  Motion deletes: 2 tagged, 2 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/Users/julia/AppData/Local/Temp/claude/s/011395758387/scratchpad/rt/runs/r6_orig_default/mini_pnb106_a ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 27 final neurons saved to C:/Users/julia/AppData/Local/Temp/claude/s/011395758387/scratchpad/rt/runs/r6_orig_default/mini_pnb106_a ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.

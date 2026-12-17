@@ -1,0 +1,13 @@
+mini_ns: 34 review candidates, 31 final neurons, 20 labelled keep, 1 labelled motion delete
+final neurons that are review candidates (id <= 34): 28; made by a split: 3
+A. candidates still in the final set but labelled DELETE: 8 of 28: [17, 2, 5, 25, 22, 11, 28, 30]
+B. candidates NOT in the final set but labelled KEEP: 0: []
+C. edited cells:
+   split parent  id   4: in final set True; label keep; parts id 35 (in final set True; no candidate, no label), id 36 (in final set True; no candidate, no label)
+   split parent  id  29: in final set True; label keep; parts id 37 (in final set True; no candidate, no label)
+   trimmed       id   2: in final set True; label delete
+   trimmed       id   5: in final set True; label delete
+   merge survivor id  17: in final set True; label delete
+   merged away   id   3: in final set False; label delete
+   motion delete id  32: label MOTION delete
+   plain deletes [1, 9]: labels ['delete', 'delete']

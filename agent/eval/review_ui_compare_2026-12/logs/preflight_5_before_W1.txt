@@ -1,0 +1,24 @@
+pre-flight 2026-12-14 18:43:48; parts ['memory']
+
+== 5. memory and other jobs
+free physical memory 209.1 GB of 255.2 GB (gate 170 GB)
+  pid 21640 MATLAB.exe started 12-09 13:35: working set 0.2 GB, private 0.2 GB
+  pid 36144 matlab.exe started 12-09 13:35: working set 0.0 GB, private 0.0 GB
+  pid 40720 matlabwindowhelper.exe started 12-09 13:35: working set 0.3 GB, private 0.4 GB
+  pid 55380 MATLAB.exe started 12-09 13:35: working set 0.8 GB, private 4.5 GB
+  pid 55452 matlabwindowhelper.exe started 12-09 13:35: working set 0.1 GB, private 0.1 GB
+  pid 78380 matlabwindowhelper.exe started 12-09 13:35: working set 0.0 GB, private 0.1 GB
+  pid 84592 matlabwindowhelper.exe started 12-09 13:35: working set 0.0 GB, private 0.0 GB
+  pid 105868 matlabwindowhelper.exe started 12-09 13:35: working set 0.0 GB, private 0.0 GB
+MATLAB processes above 10 GB private bytes: 0 (allowed: at most 1)
+  watcher.log (last written 0 min ago):
+      2026-12-14 18:41:26  [WATCH] No new .tif files. Next check in 60s.
+      2026-12-14 18:42:26  [WATCH] No new .tif files. Next check in 60s.
+      2026-12-14 18:43:26  [WATCH] No new .tif files. Next check in 60s.
+  watcher_vCA1.log (last written 0 min ago):
+      2026-12-14 18:41:28  [WATCH] No new .tif files. Next check in 60s.
+      2026-12-14 18:42:28  [WATCH] No new .tif files. Next check in 60s.
+      2026-12-14 18:43:29  [WATCH] No new .tif files. Next check in 60s.
+RESULT 5 memory: PASS
+
+ALL PASS

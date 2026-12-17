@@ -1,0 +1,60 @@
+reference: ranges and marks
+  ok    kept range = 5th to 95th percentile of the kept group
+  ok    a statistic without measured percentiles has no range
+  ok    a side is marked only where deleted candidates are at least 4x as common as kept ones
+  ok    19 of 100 deleted below the range (under 4 x 5) marks nothing
+  ok    LOW below the range; nothing above it on an unmarked side
+  ok    HIGH above the range; nothing below it on an unmarked side
+  ok    no mark for a missing value or an unmarked statistic
+  ok    a value exactly on the end of the range is inside it
+  ok    range text: [0.50 to 4]
+  ok    numbers are printed with three significant digits at most
+  ok    ranges are printed in the panel's units (dF/F and shares in percent)
+  ok    measured lines: ['     kept:    0.50 to 4, typical 1', '     deleted: 0.00 to 3, typical 0.10', '     deleted outside it: 50 in 100 below, 2 above', '     of all candidates below it, 4 in 100 were kept', '     kept one is higher in 80 of 100 kept-deleted pairs']
+  ok    a marked side also says how many of the candidates there were kept; an unmarked side does not
+  ok    a statistic that is lower in kept cells is worded that way
+  ok    52 of 100 pairs is reported as no separation
+  ok    the closing block names the source, the counts and what a mark is not
+  ok    no sentence about marks when the file has no count of them
+  ok    the closing block reports the marks per candidate
+  ok    a count of marks made with another rule is not shown
+  ok    a reference of another schema is refused
+reference: files
+  ok    load: the area's file, or None when absent or unreadable
+  ok    area: the override, else none for a folder that is not under an area with a file
+panel lines
+  ok    without a reference the panel has no ranges, and stats_text is the same lines
+  ok    without a reference nothing is marked
+  ok    with a reference: range and mark on the line -- busiest block     50 % of events     [15 to 40] HIGH
+  ok    a value inside the range is not marked -- per 1000 fr     8.33            p100 [0.50 to 4]
+  ok    a statistic without a measured range gets none
+  ok    no line is wider than the panel (58 characters): longest 57
+  ok    explanations and measured lines are ASCII
+  ok    explain mode adds the meaning under each number and the measured lines where there are any
+  ok    it says whose detector the events are, how to read the whole-field share, and what a mark is
+  ok    explain mode without a reference says there is none
+  ok    every explanation is shown somewhere in the panel (unused: [])
+measurement on labelled sessions (synthetic data root)
+  ok    auc: 1 when every kept value is higher, 0.5 for the same values, nan for an empty group
+  ok    candidates come from the snapshot, in the order of labels.mat
+  ok    groups: keep, second copy of a kept cell, motion, keep -- ['keep', 'duplicate', 'motion', 'keep']
+  ok    the movie statistics are measured when the movie is there
+  ok    the numbers are the window's own (same code, same values)
+AREA1: 4 session folders, 3 labelled, 2 of those with a .pre_ingest snapshot
+  [1/2] AVG5x-TSeries-010126-syn1-100um-3z-000: 4 reviewed, keep 2, delete 0, motion 1, duplicate 1 (0 s)
+  [2/2] AVG5x-TSeries-010426-syn1-100um-3z-000: SKIPPED -- labels.mat has 3 entries, the review set has 4
+Used 1 sessions, 4 reviewed candidates: {'keep': 2, 'delete': 0, 'motion': 1, 'duplicate': 1}; skipped 1; 0 s
+Wrote C:\Users\julia\AppData\Local\Temp\tmpbom_jzb8\out\AREA1.json
+Wrote C:\Users\julia\AppData\Local\Temp\tmpbom_jzb8\out\AREA1.csv
+  ok    the build leaves the data root exactly as it was
+  ok    4 folders, 3 labelled, 1 usable: 4, 3, 1
+  ok    the session whose labels do not fit the review set is skipped and named: [['AVG5x-TSeries-010426-syn1-100um-3z-000', 'labels.mat has 3 entries, the review set has 4']]
+  ok    group counts and the reviewer are recorded
+  ok    percentiles per group; no separation figure when a group is empty
+  ok    summary by hand: both deletes and the motion tag lie below the kept range; of the 4 candidates below it 1 was kept, of the 2 above it 1 was kept
+  ok    marks by hand (16 identical statistics; only the low end is marked, no delete lies above): the lowest kept, both deletes and the motion tag carry 16 marks, the other 9 kept and the high duplicate none
+  ok    the window reads the file the build wrote (no deleted group here, so nothing is marked)
+  ok    the per-candidate table has one row per reviewed candidate
+  ok    an output under the real data root is refused
+
+RESULT: ALL PASS

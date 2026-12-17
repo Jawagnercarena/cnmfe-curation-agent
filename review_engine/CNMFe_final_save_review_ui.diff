@@ -1,0 +1,322 @@
+--- a/CNMFe_final_save.m
++++ b/CNMFe_final_save.m
+@@ -61,12 +61,23 @@
+            'run_final_review.m, or set session_dir manually before running this script.']);
+ end
+ 
++% Front end.  Run as before (the launcher in the session folder, or by hand) and
++% every prompt and viewer below is MATLAB's own.  agent/review_gui.py runs this
++% same script under matlab -batch with REVIEW_UI set: the prompts and viewers are
++% then shown by the Python review window (review_engine/AcornReviewUI.m), while
++% the step sequence, the updates, the checkpoints and the save stay here.
++ui = [];
++if exist('REVIEW_UI', 'var') && isequal(REVIEW_UI, true)
++    addpath(fullfile(repo_root, 'review_engine'));
++    ui = AcornReviewUI(session_dir, REVIEW_UI_TOKEN);
++end
++
+ % Guard against overwriting a finished review by accident: this script rewrites
+ % labels.mat, neuron.mat, ROIs.jpg, the trace files and the per-neuron images
+ % with no backup.  A second review of a session belongs in a FRESH folder
+ % (central: agent/rereview.py); to redo it here on purpose, confirm.
+ if isfile(fullfile(session_dir, 'labels.mat'))
+-    answer_existing = questdlg( ...
++    answer_existing = review_ask(ui, 'existing_review', ...
+         sprintf(['This folder already holds a finished review (labels.mat).\n\n' ...
+                  'Running again OVERWRITES its labels, neuron.mat, ROIs.jpg and traces ' ...
+                  'with no backup. A second review belongs in a fresh folder.\n\n' ...
+@@ -97,6 +108,7 @@
+ % so we can match them against the final curated set to derive keep/delete labels.
+ A_review_init = full(neuron.A);   % pixels × N_review
+ N_review       = size(A_review_init, 2);
++if ~isempty(ui); ui.begin(neuron); end   % neuron ids 1..N_review, in this order
+ 
+ %% ========================================================
+ %% Resumable review: decide up front whether to resume
+@@ -153,14 +165,18 @@
+         st  = ckmeta.step;
+         lbl = 'an earlier step';
+         if st >= 1 && st <= numel(stage_labels); lbl = stage_labels{st}; end
+-        choice = questdlg( ...
++        choice = review_ask(ui, 'resume', ...
+             sprintf(['A saved checkpoint was found for this session (stopped ' ...
+                      'after: %s).\n\nResume from there, or start the review over ' ...
+                      'from the beginning?\n\nEither way the video data reloads ' ...
+                      'first (~20 min); your choice is applied once it finishes.'], lbl), ...
+             'Resume Review', 'Resume', 'Start over', 'Resume');
+         if strcmp(choice, 'Start over')
+-            delete(checkpoint_file);
++            if isempty(ui)
++                delete(checkpoint_file);
++            else
++                ui.shelve(checkpoint_file);   % moved under .review_ui/, not deleted
++            end
+             fprintf('  Checkpoint discarded; starting the review from the beginning.\n');
+         else
+             do_resume    = true;
+@@ -381,6 +397,11 @@
+     cnmfe_update_BG;
+ end
+ 
++% Window path only: drop Ybg now.  Nothing below reads it -- its one later use is
++% the re-centring just before the save, whose result is never used -- and it is a
++% full double copy of the movie held for the whole review.
++if ~isempty(ui); clear Ybg; end
++
+ % Parameters needed by cnmfe_quick_merge and cnmfe_merge_neighbors
+ merge_thr     = [1e-1, 0.85, 0];
+ dmin          = 1;
+@@ -401,6 +422,7 @@
+     neuron           = ck.neuron;
+     MOTION_DELETE_FP = ck.motion_delete_fp;
+     clear ck;
++    if ~isempty(ui); ui.resume(neuron, resume_stage); end
+     % Keep the restored neuron's data path valid if the session folder moved
+     % since the checkpoint was written (mirrors the load-time sync above).
+     if ~isfile(neuron.options.name)
+@@ -424,11 +446,12 @@
+     fprintf('is a motion artifact (logged as a motion delete). Close when done.\n\n');
+ 
+     neuron.orderROIs('mean');
+-    neuron.viewNeurons([], neuron.C_raw);
++    review_pass(ui, neuron, 'footprint');
+ 
+     n_after_step1 = size(neuron.C, 1);
+     fprintf('Neurons remaining after your review: %d\n', n_after_step1);
+     save_review_checkpoint(session_dir, review_fingerprint, 1);
++    if ~isempty(ui); ui.checkpoint(neuron, 1); end
+ end
+ 
+ %% ========================================================
+@@ -439,7 +462,7 @@
+ % won't appear until temporal components are re-estimated.
+ % Run this before video inspection so you judge corrected traces.
+ if resume_stage < 2
+-    answer_update = questdlg( ...
++    answer_update = review_ask(ui, 'intermediate_update', ...
+         ['Run intermediate update to reclaim signal from deleted neighbors?' ...
+          ' (recommended if you deleted any overlapping neurons; ~1-2 min)'], ...
+         'Intermediate Update', 'Yes', 'Skip', 'Skip');
+@@ -465,20 +488,25 @@
+ end
+ if resume_stage < 2
+     save_review_checkpoint(session_dir, review_fingerprint, 2);
++    if ~isempty(ui); ui.checkpoint(neuron, 2); end
+ end
+ 
+ %% ========================================================
+ %% STEP 1c: Optional manual merge before video inspection
+ %% ========================================================
+ if resume_stage < 3
+-    answer_merge1 = questdlg('Do you want to run manual merge before video inspection?', ...
++    answer_merge1 = review_ask(ui, 'pre_video_merge', 'Do you want to run manual merge before video inspection?', ...
+         'Pre-Video Merge', 'Yes', 'Skip', 'Skip');
+ else
+     answer_merge1 = 'Skip';   % already past this stage on resume; do not re-run
+ end
+ if strcmp(answer_merge1, 'Yes')
+-    cnmfe_manual_merge;
+-    waitfor(fig_merge);
++    if isempty(ui)
++        cnmfe_manual_merge;
++        waitfor(fig_merge);
++    else
++        [neuron_bk, ind_del] = ui.merge(neuron);
++    end
+     % Log merge decisions for pairwise merge classifier training
+     if exist('ind_del', 'var') && any(ind_del)
+         merge_log_file = fullfile(session_dir, sprintf('merge_log_%s.mat', datestr(now, 'HHMMSS')));
+@@ -504,6 +532,7 @@
+ end
+ if resume_stage < 3
+     save_review_checkpoint(session_dir, review_fingerprint, 3);
++    if ~isempty(ui); ui.checkpoint(neuron, 3); end
+ end
+ 
+ %% ========================================================
+@@ -517,29 +546,34 @@
+         fprintf('Tag motion artifacts with (m) so they are logged as motion deletes.\n');
+         fprintf('Close the window when done.\n\n');
+ 
+-        neuron.viewNeuronsVideo([], neuron.C_raw); n_video_passes = n_video_passes + 1;
++        review_pass(ui, neuron, 'video'); n_video_passes = n_video_passes + 1;
+ 
+         fprintf('Neurons remaining: %d\n', size(neuron.C, 1));
+ 
+-        answer_video = questdlg('Do you want to do another pass through the video?', ...
++        answer_video = review_ask(ui, 'another_video_pass', 'Do you want to do another pass through the video?', ...
+             'Video Review', 'Yes, go again', 'No, continue', 'No, continue');
+         video_done = ~strcmp(answer_video, 'Yes, go again');
+     end
+     save_review_checkpoint(session_dir, review_fingerprint, 4);
++    if ~isempty(ui); ui.checkpoint(neuron, 4); end
+ end
+ 
+ %% ========================================================
+ %% STEP 3: Optional manual merge
+ %% ========================================================
+ if resume_stage < 5
+-    answer = questdlg('Do you want to run manual merge (for split cells)?', ...
++    answer = review_ask(ui, 'manual_merge', 'Do you want to run manual merge (for split cells)?', ...
+         'Manual Merge', 'Yes', 'Skip', 'Skip');
+ else
+     answer = 'Skip';   % already past this stage on resume; do not re-run
+ end
+ if strcmp(answer, 'Yes')
+-    cnmfe_manual_merge;
+-    waitfor(fig_merge);   % block until FINISH button closes the figure
++    if isempty(ui)
++        cnmfe_manual_merge;
++        waitfor(fig_merge);   % block until FINISH button closes the figure
++    else
++        [neuron_bk, ind_del] = ui.merge(neuron);
++    end
+     % Log merge decisions for pairwise merge classifier training
+     if exist('ind_del', 'var') && any(ind_del)
+         merge_log_file = fullfile(session_dir, sprintf('merge_log_%s.mat', datestr(now, 'HHMMSS')));
+@@ -549,6 +583,7 @@
+ end
+ if resume_stage < 5
+     save_review_checkpoint(session_dir, review_fingerprint, 5);
++    if ~isempty(ui); ui.checkpoint(neuron, 5); end
+ end
+ 
+ %% ========================================================
+@@ -572,6 +607,7 @@
+     end
+     fprintf('Update done (%.1f s). Final neuron count: %d\n', toc, size(neuron.C, 1));
+     save_review_checkpoint(session_dir, review_fingerprint, 6);
++    if ~isempty(ui); ui.checkpoint(neuron, 6); end
+ end
+ 
+ %% ========================================================
+@@ -579,12 +615,13 @@
+ %% ========================================================
+ review_done = false;
+ while ~review_done
+-    answer_final = questdlg( ...
++    if ~isempty(ui); ui.final_look(neuron); end   % the window shows the set 'Save now' would save
++    answer_final = review_ask(ui, 'final_check', ...
+         sprintf('Neurons remaining: %d.  Make any more changes before saving?', size(neuron.C, 1)), ...
+         'Final Check', 'Delete neurons', 'Merge neurons', 'Save now', 'Save now');
+ 
+     if strcmp(answer_final, 'Delete neurons')
+-        neuron.viewNeurons([], neuron.C_raw);
++        review_pass(ui, neuron, 'footprint');
+         fprintf('Neurons remaining after deletion: %d\n', size(neuron.C, 1));
+         fprintf('Updating components...\n'); tic;
+         for m = 1:2
+@@ -602,23 +639,27 @@
+         fprintf('Update done (%.1f s). Neurons: %d\n', toc, size(neuron.C, 1));
+         % Offer video re-check after deletion so the user can catch any
+         % motion artifacts introduced by the updated traces.
+-        answer_vid = questdlg('Run video inspection on updated set?', ...
++        answer_vid = review_ask(ui, 'video_after_delete', 'Run video inspection on updated set?', ...
+             'Video Check', 'Yes', 'Skip', 'Skip');
+         if strcmp(answer_vid, 'Yes')
+             vid_done = false;
+             while ~vid_done
+                 fprintf('\n--- Video inspection (post-deletion) ---\n');
+-                neuron.viewNeuronsVideo([], neuron.C_raw); n_video_passes = n_video_passes + 1;
++                review_pass(ui, neuron, 'video'); n_video_passes = n_video_passes + 1;
+                 fprintf('Neurons remaining: %d\n', size(neuron.C, 1));
+-                ans_vid2 = questdlg('Another video pass?', 'Video Review', ...
++                ans_vid2 = review_ask(ui, 'another_video_pass_after_delete', 'Another video pass?', 'Video Review', ...
+                     'Yes, go again', 'No, continue', 'No, continue');
+                 vid_done = ~strcmp(ans_vid2, 'Yes, go again');
+             end
+         end
+ 
+     elseif strcmp(answer_final, 'Merge neurons')
+-        cnmfe_manual_merge;
+-        waitfor(fig_merge);
++        if isempty(ui)
++            cnmfe_manual_merge;
++            waitfor(fig_merge);
++        else
++            [neuron_bk, ind_del] = ui.merge(neuron);
++        end
+         if exist('ind_del', 'var') && any(ind_del)
+             merge_log_file = fullfile(session_dir, sprintf('merge_log_%s.mat', datestr(now, 'HHMMSS')));
+             save(merge_log_file, 'neuron_bk', 'ind_del'); n_merge_logs = n_merge_logs + 1;
+@@ -638,15 +679,15 @@
+             end
+             fprintf('Update done (%.1f s). Neurons: %d\n', toc, size(neuron.C, 1));
+             % Offer video re-check after merge.
+-            answer_vid = questdlg('Run video inspection on updated set?', ...
++            answer_vid = review_ask(ui, 'video_after_merge', 'Run video inspection on updated set?', ...
+                 'Video Check', 'Yes', 'Skip', 'Skip');
+             if strcmp(answer_vid, 'Yes')
+                 vid_done = false;
+                 while ~vid_done
+                     fprintf('\n--- Video inspection (post-merge) ---\n');
+-                    neuron.viewNeuronsVideo([], neuron.C_raw); n_video_passes = n_video_passes + 1;
++                    review_pass(ui, neuron, 'video'); n_video_passes = n_video_passes + 1;
+                     fprintf('Neurons remaining: %d\n', size(neuron.C, 1));
+-                    ans_vid2 = questdlg('Another video pass?', 'Video Review', ...
++                    ans_vid2 = review_ask(ui, 'another_video_pass_after_merge', 'Another video pass?', 'Video Review', ...
+                         'Yes, go again', 'No, continue', 'No, continue');
+                     vid_done = ~strcmp(ans_vid2, 'Yes, go again');
+                 end
+@@ -661,6 +702,7 @@
+         % deletes/merges, so snapshot after each completed pass. 'Save now' skips
+         % this (we are about to finalize and clear the checkpoint below).
+         save_review_checkpoint(session_dir, review_fingerprint, 7);
++        if ~isempty(ui); ui.checkpoint(neuron, 7); end
+     end
+ end
+ 
+@@ -746,12 +788,15 @@
+ review_meta.merges_logged      = n_merge_logs;
+ review_meta.resumed_from_stage = resume_stage;
+ review_meta.rereview           = double(isfile(fullfile(session_dir, 'REREVIEW_SESSION.txt')));
++if ~isempty(ui); review_meta.ui = 'python'; end
+ write_review_meta(session_dir, review_meta);
+ clear A_review_init A_final corr_mat nr nf used N_final motion_delete mcorr nmf ncr;
+ MOTION_DELETE_FP = [];
+ 
+-b0 = mean(Y,2) - neuron.A*mean(neuron.C,2);
+-Ybg = bsxfun(@plus, Ybg, b0 - mean(Ybg, 2));
++if isempty(ui)   % on the window path Ybg was cleared after the background step
++    b0 = mean(Y,2) - neuron.A*mean(neuron.C,2);
++    Ybg = bsxfun(@plus, Ybg, b0 - mean(Ybg, 2));
++end
+ 
+ %% ========================================================
+ %% STEP 5: Extract dF/F and save all outputs
+@@ -829,11 +874,35 @@
+ 
+ fprintf('\n=== Done. %d final neurons saved to %s ===\n', number_of_cells, session_dir);
+ fprintf('You can now close MATLAB or process the next session.\n');
++if ~isempty(ui); ui.done(number_of_cells, review_meta.n_keep, review_meta.n_motion_tags); end
+ 
+ 
+ % -----------------------------------------------------------------------
+ % Local functions
+ % -----------------------------------------------------------------------
++
++function answer = review_ask(ui, key, varargin)
++% One question to the reviewer.  varargin is exactly what questdlg takes.  With
++% no review window (ui empty) it IS questdlg; with one, the same text and
++% buttons appear as a card in the window.  key names the call site for the window.
++    if isempty(ui)
++        answer = questdlg(varargin{:});
++    else
++        answer = ui.ask(key, varargin{:});
++    end
++end
++
++function review_pass(ui, neuron, kind)
++% One pass over the neurons: the MATLAB viewer (ui empty), or the review window.
++% kind is 'footprint' (viewNeurons) or 'video' (viewNeuronsVideo).
++    if ~isempty(ui)
++        ui.pass(neuron, kind);
++    elseif strcmp(kind, 'video')
++        neuron.viewNeuronsVideo([], neuron.C_raw);
++    else
++        neuron.viewNeurons([], neuron.C_raw);
++    end
++end
+ 
+ function save_review_checkpoint(session_dir, review_fingerprint, stage)
+ % Atomically write the resumable-review checkpoint at a step boundary. Reads the

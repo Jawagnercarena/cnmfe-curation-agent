@@ -1,0 +1,32 @@
+function h = imfreehand(varargin)
+% TEST DOUBLE (scratch only, never in the repo as .m): the outline a reviewer
+% drew by hand, as the recorded pixel mask.  The input double leaves the
+% outline's 1-based linear pixel indices in ACORN_TEST_NEXT_MASK; createMask()
+% hands back exactly that mask as a d1 x d2 logical, which is all the viewers
+% use (viewNeurons.m, viewNeuronsVideo.m: tmp_ind = temp.createMask()).
+% Called inside the viewers' own try / catch, which would swallow an error and
+% leave the neuron unsplit, so a missing or impossible outline, and any error
+% in this file, end MATLAB (acorn_double_stop).
+global ACORN_TEST_NEXT_MASK
+h = [];
+try
+    px = ACORN_TEST_NEXT_MASK;
+    ACORN_TEST_NEXT_MASK = [];
+    if isempty(px)
+        acorn_double_stop('imfreehand was called without a scripted outline');
+    end
+    d1 = evalin('caller', 'obj.options.d1');
+    d2 = evalin('caller', 'obj.options.d2');
+    if any(px < 1) || any(px > d1 * d2) || any(px ~= round(px))
+        acorn_double_stop(sprintf('a scripted outline has pixels outside the %d x %d frame', d1, d2));
+    end
+    mask = false(d1, d2);
+    mask(px) = true;
+    if nnz(mask) ~= numel(px)
+        acorn_double_stop('a scripted outline names a pixel twice');
+    end
+    h = struct('createMask', @() mask);
+catch acorn_free_err
+    acorn_double_stop(['error inside the imfreehand double: ' getReport(acorn_free_err, 'extended', 'hyperlinks', 'off')]);
+end
+end

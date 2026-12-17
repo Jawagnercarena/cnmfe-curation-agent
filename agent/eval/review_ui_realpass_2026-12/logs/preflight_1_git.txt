@@ -1,0 +1,32 @@
+pre-flight 1, 2026-12-14 14:48:24
+branch: valence-pnb99-mincorr060-2026-12-08  HEAD: 5519583
+--- git status --short
+ M agent/config/animal_params.json
+ M agent/config/param_overrides.json
+ M agent/eval/cohort5_2026-09/LOG.md
+ M docs/HANDOFF_2026-11-20_3ODOR_STAGING.md
+?? agent/eval/cohort5_2026-09/analysis_2026-11-27/
+?? agent/eval/cohort5_2026-09/dimrun_2026-11-21/dimrun_labels_2026-11-27.py
+?? agent/eval/cohort5_2026-09/dimrun_2026-11-21/dimrun_labels_2026-11-27.txt
+?? agent/eval/cohort5_2026-09/push_3odor_first20_2026-11-29.log
+?? agent/eval/exchange_cleanup_2026-11-29/
+?? agent/eval/noise_flag_2026-11/validate_vs_1111.err
+?? agent/eval/review_ui_fixes_2026-12/
+?? agent/eval/review_ui_realpass_2026-12/
+?? agent/eval/review_ui_redteam_2026-12/
+?? agent/review_gui.py
+?? agent/review_stats_reference.py
+?? agent/review_ui/
+?? agent/test_review_ui_orient.py
+?? agent/test_review_ui_panels.py
+?? agent/test_review_ui_protocol.py
+?? agent/test_review_ui_reference.py
+?? agent/test_review_ui_stats.py
+?? agent/test_review_ui_window.py
+?? agent/test_review_ui_winlog.py
+?? docs/HANDOFF_2026-12-13_REVIEW_UI_FIXES.md
+?? docs/HANDOFF_2026-12-13_REVIEW_UI_REDTEAM.md
+?? docs/HANDOFF_2026-12-14_REVIEW_UI_REAL_PASS.md
+?? review_engine/
+--- git diff --stat -- CNMFe_final_save.m ca_source_extraction cnmfe_scripts deconvolveCa utilities  (nothing between this line and the next = no difference)
+--- end

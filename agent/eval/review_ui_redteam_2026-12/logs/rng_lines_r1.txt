@@ -1,0 +1,16 @@
+r1_window/mini_pnb106_a/.review_ui/engine_20261213_123337.log:57:[rng] lt0 n=1 first=0.5376671395
+r1_window/mini_pnb106_a/.review_ui/engine_20261213_123337.log:58:[rng] lt0 n=1 first=1.833885015
+r1_window/mini_pnb106_a/.review_ui/engine_20261213_123337.log:59:[rng] lt0 n=1 first=-2.258846861
+r1_window/mini_pnb106_a/.review_ui/engine_20261213_123337.log:60:[rng] lt0 n=1 first=0.8621733204
+r1_window/mini_pnb106_a/.review_ui/engine_20261213_123337.log:61:[rng] lt0 n=1 first=0.3187652399
+r1_frontend/frontend.log:94:[rng] lt0 n=1 first=0.5376671395
+r1_frontend/frontend.log:95:[rng] lt0 n=1 first=1.833885015
+r1_frontend/frontend.log:96:[rng] lt0 n=1 first=-2.258846861
+r1_frontend/frontend.log:97:[rng] lt0 n=1 first=0.8621733204
+r1_frontend/frontend.log:98:[rng] lt0 n=1 first=0.3187652399
+r1_frontend_realsetup/frontend.log:88:[double] real set-up statements run: overlapA drew 32 random colours
+r1_frontend_realsetup/frontend.log:95:[rng] lt0 n=1 first=-1.068870458
+r1_frontend_realsetup/frontend.log:96:[rng] lt0 n=1 first=-0.8094986944
+r1_frontend_realsetup/frontend.log:97:[rng] lt0 n=1 first=-2.944284162
+r1_frontend_realsetup/frontend.log:98:[rng] lt0 n=1 first=1.438380293
+r1_frontend_realsetup/frontend.log:99:[rng] lt0 n=1 first=0.3251905395

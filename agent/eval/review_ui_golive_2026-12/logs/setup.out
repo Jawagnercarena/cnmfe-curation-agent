@@ -1,0 +1,25 @@
+edited script: 898 -> 967 lines; diff +94 -25
+live CNMFe_final_save.m SHA-256 DB2039FD8BC2816E (expected DB2039FD8BC2816E)
+edited script SHA-256 B1D4A1C7CAB91C34 (expected B1D4A1C7CAB91C34); its diff equals the repo's: True
+root_orig: 1622 library files, 0 differ from the repo, 0 only in the copy
+root_orig: cnmfe_manual_merge.m replaced by the merge double (696F1265CAB8BE2A = 696F1265CAB8BE2A)
+root_edit: 1622 library files, 0 differ from the repo, 0 only in the copy
+root_edit: cnmfe_manual_merge.m replaced by the merge double (696F1265CAB8BE2A = 696F1265CAB8BE2A)
+files of root_edit that root_orig does not hold, or holds differently: ['CNMFe_final_save.m', 'review_engine\\AcornReviewUI.m']
+double input.m: SHA-256 2C9A9A441F052556
+double questdlg.m: SHA-256 0996DE8AB0365567
+double imfreehand.m: SHA-256 736C6C6BA5A67BB1
+first pass of the mini session: 34 neurons, frame 160 x 224
+  split 2a: neuron 2 bbox (89, 102, 90, 107), outline [89, 102, 90, 95], 9% of the footprint's weight inside
+  split 2b: neuron 2 bbox (89, 102, 90, 107), outline [89, 102, 102, 107], 23% of the footprint's weight inside
+  split 6: neuron 6 bbox (63, 110, 6, 51), outline [63, 86, 6, 51], 48% of the footprint's weight inside
+  split 7: neuron 7 bbox (38, 73, 131, 165), outline [38, 73, 131, 148], 29% of the footprint's weight inside
+  trim 7: neuron 7 bbox (38, 73, 131, 165), outline [46, 65, 131, 165], 86% of the footprint's weight inside
+  trim 5: neuron 5 bbox (102, 149, 104, 151), outline [106, 145, 108, 147], 94% of the footprint's weight inside
+spec full: 13 answers, 7 viewer passes, 3 merge steps
+spec stop: 5 answers, 3 viewer passes, 2 merge steps
+spec resume: 9 answers, 4 viewer passes, 1 merge steps
+spec startover: 14 answers, 7 viewer passes, 3 merge steps
+spec cancel: 1 answers, 0 viewer passes, 0 merge steps
+spec overwrite: 14 answers, 7 viewer passes, 3 merge steps
+SET-UP DONE

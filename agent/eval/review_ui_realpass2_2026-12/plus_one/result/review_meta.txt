@@ -1,0 +1,18 @@
+schema: 1
+session: AVG5x-TSeries-091526-pnb102-486um-3z-000
+reviewer_os_user: julia
+machine: name-removed
+matlab: 2023b
+repo_hash: unknown
+started: 2026-12-16 18:21:02
+finished: 2026-12-16 18:28:55
+duration_min: 7.9
+n_review: 177
+n_keep: 51
+n_final: 51
+n_motion_tags: 68
+video_passes: 1
+merges_logged: 4
+resumed_from_stage: 0
+rereview: 0
+ui: python

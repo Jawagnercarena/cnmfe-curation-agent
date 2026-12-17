@@ -1,0 +1,4 @@
+id   2 (trim): the cell keeps 85% of the weight, 96% of the squared weight -> cosine 0.98 -> keep by the rule
+id   4 (split x2): the cell keeps 54% of the weight, 61% of the squared weight -> cosine 0.78 -> keep by the rule; part 1: cosine 0.32; part 2: cosine 0.54
+id   5 (trim): the cell keeps 86% of the weight, 92% of the squared weight -> cosine 0.96 -> keep by the rule
+id  29 (split x1): the cell keeps 43% of the weight, 36% of the squared weight -> cosine 0.60 -> keep by the rule; part 1: cosine 0.80 (above 0.60)

@@ -1,0 +1,6 @@
+# source: C:\code\CNMF_E_LEGACY_BIANE_CLAUDE\CNMFe_final_save.m
+# copy:   C:\acorn_scratch\compare_pnb106\engine_orig\CNMFe_final_save.m
+# made: 2026-12-14 18:35:55  copy 0.0 s  total 0.0 s
+# files: 1  bytes(source): 42210  differing: 0
+path	size_source	size_copy	sha256_source	sha256_copy	result
+CNMFe_final_save.m	42210	42210	DB2039FD8BC2816EC62F462E9766B7D34B8599C7F55C22618DB50C677689920F	DB2039FD8BC2816EC62F462E9766B7D34B8599C7F55C22618DB50C677689920F	OK

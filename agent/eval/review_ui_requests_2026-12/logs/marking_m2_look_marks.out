@@ -1,0 +1,24 @@
+Session: C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\runs\m2_look_marks\mini_ns
+  movie: mini_ns.mat (mat), 160 x 224, 2000 frames, uint8
+  MATLAB engine started from C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\engine_new (launcher pid 55300); its log: C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\runs\m2_look_marks\mini_ns\.review_ui\engine_20261216_140912.log
+  display limits 26..206
+  window log: C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\fl\runs\m2_look_marks\mini_ns\.review_ui\window_20261216_140913.log
+  statistics reference: none (the session is not under an area that has one; --area NAME picks one)
+0001 pass footprint: K 34, delete ids [9, 32], motion ids [32]
+0002 ask intermediate_update: Skip
+0003 ask pre_video_merge: Skip
+0004 pass video: K 32, delete ids [1], motion ids []
+0005 ask another_video_pass: No, continue
+0006 ask manual_merge: Skip
+0007 look: K 29, changed by an update [2, 5, 11, 22, 25, 28]
+0007 ask final_check: Delete neurons
+0007 look: marked delete ids [6, 17], motion ids [6] -> pass 8 answered at once
+0008 pass footprint: K 29, delete ids [6, 17], motion ids [6]
+0009 ask video_after_delete: Skip
+0010 look: K 27, changed by an update [18]
+0010 ask final_check: Save now
+0011 done: n_final 27
+engine exit code 0
+
+window exit code 0; 65 s
+MATLAB processes left over from this run: []

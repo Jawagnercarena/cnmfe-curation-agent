@@ -1,0 +1,25 @@
+function answer = questdlg(varargin)
+% TEST DOUBLE (scratch only, never in the repo): scripted answers for questdlg.
+% The spec file named by ACORN_TEST_SPEC lists [title, answer] pairs in call
+% order; a dialog with another title than the next expected one is an error.
+persistent spec n
+if isempty(spec)
+    spec = jsondecode(fileread(getenv('ACORN_TEST_SPEC')));
+    n = 0;
+end
+n = n + 1;
+ttl = varargin{2};
+btns = varargin(3:end-1);
+if n > numel(spec.answers)
+    error('TESTDOUBLE:unexpected', 'dialog %d ("%s") is not in the spec', n, ttl);
+end
+want = spec.answers{n};
+if ~strcmp(want{1}, ttl)
+    error('TESTDOUBLE:unexpected', 'dialog %d is "%s", the spec expects "%s"', n, ttl, want{1});
+end
+answer = want{2};
+if ~any(strcmp(answer, btns))
+    error('TESTDOUBLE:unexpected', 'dialog %d ("%s") has no button "%s"', n, ttl, answer);
+end
+fprintf('[double] dialog %d "%s" -> %s\n', n, ttl, answer);
+end

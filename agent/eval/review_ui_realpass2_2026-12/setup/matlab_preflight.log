@@ -1,0 +1,35 @@
+AcornReviewUI              first inside the engine copy: 1  (1 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\review_engine\AcornReviewUI.m
+updateTemporal_endoscope   first inside the engine copy: 1  (2 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\ca_source_extraction\@Sources2D\updateTemporal_endoscope.m
+      C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\updateTemporal_endoscope.m
+updateSpatial_endoscope    first inside the engine copy: 1  (2 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\ca_source_extraction\@Sources2D\updateSpatial_endoscope.m
+      C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\updateSpatial_endoscope.m
+viewNeurons                first inside the engine copy: 1  (2 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\ca_source_extraction\@Sources2D\viewNeurons.m
+      C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\viewNeurons.m
+viewNeuronsVideo           first inside the engine copy: 1  (2 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\ca_source_extraction\@Sources2D\viewNeuronsVideo.m
+      C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\viewNeuronsVideo.m
+rebuild_movie_mat          first inside the engine copy: 1  (1 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\ca_source_extraction\endoscope\rebuild_movie_mat.m
+extract_DF_F               first inside the engine copy: 1  (2 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\ca_source_extraction\utilities\extract_DF_F.m
+      C:\code\CNMF_E_legacy_Biane\ca_source_extraction\utilities\extract_DF_F.m
+cnmfe_quick_merge          first inside the engine copy: 1  (2 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\cnmfe_scripts\cnmfe_quick_merge.m
+      C:\code\CNMF_E_legacy_Biane\cnmfe_scripts\cnmfe_quick_merge.m
+cnmfe_merge_neighbors      first inside the engine copy: 1  (2 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\cnmfe_scripts\cnmfe_merge_neighbors.m
+      C:\code\CNMF_E_legacy_Biane\cnmfe_scripts\cnmfe_merge_neighbors.m
+cnmfe_update_BG            first inside the engine copy: 1  (2 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\cnmfe_scripts\cnmfe_update_BG.m
+      C:\code\CNMF_E_legacy_Biane\cnmfe_scripts\cnmfe_update_BG.m
+Sources2D                  first inside the engine copy: 1  (2 on the path)
+      C:\acorn_scratch\realpass2_pnb102\engine_root\ca_source_extraction\@Sources2D\Sources2D.m
+      C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\Sources2D.m
+RESULT: 11 of 11 resolve first inside C:/acorn_scratch/realpass2_pnb102/engine_root
+MATLAB 23.2.0.2859533 (R2023b) Update 10
+exported: step 4, 117 neurons in the checkpoint, 3 motion tag(s), review set 177, 1 merge log(s)
+fingerprint N_review 177, checksum 239555.798385; review_neuron.mat checksum 239555.798385

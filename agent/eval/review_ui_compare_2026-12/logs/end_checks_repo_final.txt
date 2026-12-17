@@ -1,0 +1,18 @@
+pre-flight 2026-12-14 19:06:48; parts ['git']
+
+== 1. repo
+branch valence-pnb99-mincorr060-2026-12-08, HEAD 5519583
+tracked files changed: ['agent/config/animal_params.json', 'agent/config/param_overrides.json', 'agent/eval/cohort5_2026-09/LOG.md', 'docs/HANDOFF_2026-11-20_3ODOR_STAGING.md']
+git diff --stat on the MATLAB sources: empty
+  agent/review_ui/review_app.py: F6DFC71AAED33443 =
+  agent/review_ui/protocol.py: 9067478BCFB230FC =
+  agent/review_ui/scripted.py: A8C1E0252D3F8017 =
+  agent/review_ui/model.py: 7A6B0D91FCDF321E =
+  agent/review_ui/app.py: 8006FE1E65F93DC5 =
+  agent/review_ui/fake_engine.py: 6E6DA8823208ECD4 =
+  review_engine/AcornReviewUI.m: 9236B383E8FDA055 =
+  review_engine/CNMFe_final_save_review_ui.diff: D920CB934236C898 =
+  CNMFe_final_save.m: DB2039FD8BC2816E =
+RESULT 1 repo: PASS
+
+ALL PASS

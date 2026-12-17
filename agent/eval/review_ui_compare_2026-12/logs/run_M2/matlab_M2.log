@@ -1,0 +1,292 @@
+[Warning: Function input has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath>doPathAddition (line 116)
+In addpath (line 80)] 
+Loading agent pre-curated neurons from review_neuron.mat ...
+  104 neurons in the review set (agent already removed confident rejects).
+
+Reloading raw video data (this may take a moment)...
+Loading full-resolution data (512 x 512 x 15506 frames)...
+
+The data has been loaded into RAM. It has 512 X 512 pixels X 15506 frames. 
+Loading all data requires 30.29 GB RAM
+
+
+Loading pre-computed background weights (fast path)...
+  residual Y-A*C             2.4 s
+  demean + downsample        5.1 s
+  transpose to time-major    1.2 s
+Starting parallel pool (parpool) using the 'Threads' profile ...
+Connected to parallel pool with 24 workers.
+  ring gather: 65536 pixels on 24 threads (dominant step)...
+  ring gather               89.4 s
+Parallel pool using the 'Threads' profile is shutting down.
+  upsample + Ysignal         6.4 s
+Background reconstructed (106.8 s).
+
+--- STEP 1: Final neuron inspection (spatial footprints + traces) ---
+Delete any remaining bad neurons: (d) to delete, or (m) if the neuron
+is a motion artifact (logged as a motion delete). Close when done.
+
+Neuron 1, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    
+[double] viewer pass 1 (request 1, footprint): handed 104 neurons as recorded; 108 answers scripted; snapshot C:\acorn_scratch\compare_pnb106\snapshots\M2\pass_seq0001.mat
+k
+Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 3, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 3, outline 1 of this pass, 376 pixels
+Neuron 3, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 3, outline 2 of this pass, 387 pixels
+Neuron 3, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 4, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 5, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 6, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 7, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 8, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 9, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 10, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 11, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 12, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 13, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 14, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 15, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 16, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 17, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 18, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 19, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 20, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 21, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 22, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 23, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 24, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 25, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 26, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 27, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 28, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 29, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 30, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 31, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 32, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 33, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 34, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 35, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 36, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 37, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 38, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 39, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 40, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 41, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 42, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 43, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 44, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 45, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 46, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 47, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 48, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 49, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 50, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 51, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 52, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 53, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 54, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 55, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 56, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 57, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 58, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 59, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 60, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 61, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 62, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 63, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 64, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 65, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 66, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 67, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 68, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 69, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 70, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 71, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 72, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 73, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 74, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 75, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 76, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 77, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 78, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 79, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 80, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 81, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 82, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 83, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 84, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 85, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 86, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 86, outline 3 of this pass, 68 pixels
+Neuron 86, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 86, outline 4 of this pass, 25 pixels
+Neuron 86, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 87, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 88, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 89, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 90, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 91, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 92, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 93, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 94, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 95, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 96, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 97, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 98, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 99, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 100, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 101, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 102, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 103, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 104, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neurons remaining after your review: 46
+  [checkpoint] saved after stage 1 (46 neurons).
+[double] dialog 1 "Intermediate Update" -> Yes
+
+--- Intermediate update (temporal + spatial, no BG re-estimation) ---
+All pairs of neurons are below the merging criterion!
+
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 24 workers.
+2 neurons will be merged into 1 new neurons
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Intermediate update done (50.7 s). Neurons: 45
+  [checkpoint] saved after stage 2 (45 neurons).
+[double] dialog 2 "Pre-Video Merge" -> Yes
+[double] merge step 1 (request 4): handed 45 neurons as recorded; 6 group(s); snapshot C:\acorn_scratch\compare_pnb106\snapshots\M2\merge_seq0004.mat
+[double] real set-up statements run: overlapA drew 45 random colours
+[double]   group 1: columns [21 30 3]
+[double]   group 2: columns [18 19 39 25 42]
+[double]   group 3: columns [34 17 33 4 36 43]
+[double]   group 4: columns [26 37 5]
+[double]   group 5: columns [9 7 31]
+[double]   group 6: columns [10 8]
+[double] merge step 1 done: 16 neuron(s) merged away, 29 left
+Merge log saved: 16 neurons merged (C:\acorn_scratch\compare_pnb106\runs\M2\AVG5x-TSeries-091526-pnb106-235um-4z-000\merge_log_185756.mat)
+
+--- Post-merge update (re-estimating temporal & spatial components) ---
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Post-merge update done (19.0 s). Neurons: 29
+  [checkpoint] saved after stage 3 (29 neurons).
+
+--- STEP 2: Video inspection (motion artifact check) ---
+Watch for spikes that coincide with global brain motion.
+Tag motion artifacts with (m) so they are logged as motion deletes.
+Close the window when done.
+
+Showing neurons..
+Neuron 1, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    
+[double] viewer pass 2 (request 5, video): handed 29 neurons as recorded; 30 answers scripted; snapshot C:\acorn_scratch\compare_pnb106\snapshots\M2\pass_seq0005.mat
+d
+Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 3, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 4, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 5, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 6, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 7, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 8, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 9, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 10, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 11, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 12, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 13, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 14, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 15, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 16, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 16, outline 1 of this pass, 224 pixels
+Neuron 16, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 17, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 18, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 19, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 20, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 21, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 22, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 23, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 24, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 25, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 26, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 27, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 28, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    d
+Neuron 29, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neurons remaining: 21
+[double] dialog 3 "Video Review" -> No, continue
+  [checkpoint] saved after stage 4 (21 neurons).
+[double] dialog 4 "Manual Merge" -> Yes
+[double] merge step 2 (request 8): handed 21 neurons as recorded; 2 group(s); snapshot C:\acorn_scratch\compare_pnb106\snapshots\M2\merge_seq0008.mat
+[double] real set-up statements run: overlapA drew 21 random colours
+[double]   group 1: columns [6 9]
+[double]   group 2: columns [15 18]
+[double] merge step 2 done: 2 neuron(s) merged away, 19 left
+Merge log saved: 2 neurons merged (C:\acorn_scratch\compare_pnb106\runs\M2\AVG5x-TSeries-091526-pnb106-235um-4z-000\merge_log_185849.mat)
+  [checkpoint] saved after stage 5 (19 neurons).
+
+--- Updating spatial & temporal components on curated set ---
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Update done (15.2 s). Final neuron count: 19
+  [checkpoint] saved after stage 6 (19 neurons).
+[double] dialog 5 "Final Check" -> Delete neurons
+Neuron 1, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    
+[double] viewer pass 3 (request 10, footprint): handed 19 neurons as recorded; 19 answers scripted; snapshot C:\acorn_scratch\compare_pnb106\snapshots\M2\pass_seq0010.mat
+k
+Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 3, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 4, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 5, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 6, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 7, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 8, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 9, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 10, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 11, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 12, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    m
+Neuron 13, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 14, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 15, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 16, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 17, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 18, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neuron 19, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    k
+Neurons remaining after deletion: 18
+Updating components...
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Update done (13.9 s). Neurons: 18
+[double] dialog 6 "Video Check" -> Skip
+  [checkpoint] saved after stage 7 (18 neurons).
+[double] dialog 7 "Final Check" -> Save now
+
+Saving keep/delete labels for classifier training...
+  Labels: 17 kept, 87 deleted (from 104 review candidates)
+  Motion deletes: 29 tagged, 27 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/acorn_scratch/compare_pnb106/runs/M2/AVG5x-TSeries-091526-pnb106-235um-4z-000 ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 18 final neurons saved to C:/acorn_scratch/compare_pnb106/runs/M2/AVG5x-TSeries-091526-pnb106-235um-4z-000 ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.

@@ -1,0 +1,30 @@
+MATLAB exit code 0, 7 s; processes left over: []
+
+=== g1 (LIVE script) vs g2 (EDITED script): MATLAB front end, REVIEW_UI unset, the full scripted review with three merge steps ===
+  A: C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/golive/runs/g1_orig_full/mini_ns
+  B: C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/golive/runs/g2_edit_full/mini_ns
+final neurons: 27 vs 27
+neuron.mat: 16 of 17 properties isequaln; different: kernel
+  A      max |diff| 0 (max |value| 9.67)
+  C      max |diff| 0 (max |value| 22.1)
+  C_raw  max |diff| 0 (max |value| 23.1)
+  S      max |diff| 0 (max |value| 19.3)
+  C_df   max |diff| 0 (max |value| 0.567)
+labels.mat: labels equal 1 (kept 19 vs 19 of 34); motion_delete equal 1 (0 vs 0)
+spatial_footprints.mat: isequaln 1
+Coor.mat: isequaln 1
+Cn.mat: isequaln 1
+A.txt: byte-identical 1 (2019754 bytes)
+C.txt: byte-identical 1 (490929 bytes)
+C_raw.txt: byte-identical 1 (429672 bytes)
+S.txt: byte-identical 1 (112246 bytes)
+C_df.txt: byte-identical 1 (500093 bytes)
+Cnn.txt: byte-identical 1 (282716 bytes)
+per-neuron images: 27 vs 27
+review_meta.txt A: schema: 1 | session: mini_ns | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-16 19:11:36 | finished: 2026-12-16 19:12:38 | duration_min: 1.0 | n_review: 34 | n_keep: 19 | n_final: 27 | n_motion_tags: 0 | video_passes: 5 | merges_logged: 3 | resumed_from_stage: 0 | rereview: 0
+review_meta.txt B: schema: 1 | session: mini_ns | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-16 19:13:10 | finished: 2026-12-16 19:14:13 | duration_min: 1.0 | n_review: 34 | n_keep: 19 | n_final: 27 | n_motion_tags: 0 | video_passes: 5 | merges_logged: 3 | resumed_from_stage: 0 | rereview: 0
+merge logs: 3 vs 3
+  log 1: ind_del equal 1 (1 merged away of 33); set before the merge: A equal 1, C_raw equal 1
+  log 2: ind_del equal 1 (1 merged away of 30); set before the merge: A equal 1, C_raw equal 1
+  log 3: ind_del equal 1 (1 merged away of 28); set before the merge: A equal 1, C_raw equal 1
+

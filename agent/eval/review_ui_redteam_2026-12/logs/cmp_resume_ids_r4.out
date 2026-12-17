@@ -1,0 +1,7 @@
+same neuron set (A identical, K 32 vs 32): True
+ids after a MATLAB-started review is resumed in the window: 29 of 32 columns carry a wrong id
+true ids  : [17, 1, 12, 3, 5, 34, 7, 19, 24, 18, 32, 6, 20, 10, 21, 33, 13, 22, 26, 25, 23, 35, 11, 15, 29, 31, 28, 9, 30, 27, 16, 36]
+shown ids : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 31, 32, 33, 34, 35]
+sim       : [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+columns shown as 'new, not traceable' (id > 35): 0; true number of split-made columns: 1
+columns with sim < 0.60 (the window's 'reshaped' warning): 0

@@ -1,0 +1,60 @@
+
+=== AVG5x-TSeries-091526-pnb102-486um-3z-000: 22 requests
+  1 pass  footprint    K 177  sim<0.60: []
+  4 merge              K  96  sim<0.60: []
+      taken over (own = as in pass 1): margin 0: 2, 0.05: 0, 0.10: 0, 0.15: 0
+         #149~#58 del 0.93 own 0.89
+         #147~#50 del 0.94 own 0.89
+  5 pass  video        K  88  sim<0.60: []
+      taken over (own = as in pass 1): margin 0: 4, 0.05: 4, 0.10: 1, 0.15: 1
+         #149~#58 del 0.93 own 0.87
+         #167~#209 del 0.89 own 0.81
+         #147~#50 del 0.94 own 0.87
+         #134~#90 del 0.81 own 0.53
+  8 merge              K  88  sim<0.60: []
+      taken over (own = as in pass 5): margin 0: 0, 0.05: 0, 0.10: 0, 0.15: 0
+  9 ask   final_check  K  85  sim<0.60: []
+      taken over (own = as in pass 5): margin 0: 0, 0.05: 0, 0.10: 0, 0.15: 0
+ 10 pass  footprint    K  85  sim<0.60: []
+      taken over (own = as in pass 5): margin 0: 0, 0.05: 0, 0.10: 0, 0.15: 0
+ 12 ask   final_check  K  59  sim<0.60: ['#122']
+      taken over (own = as in pass 10): margin 0: 2, 0.05: 2, 0.10: 2, 0.15: 1
+         #135~#205 del 0.95 own 0.81
+         #122~#7 del 0.73 own 0.35
+ 13 merge              K  59  sim<0.60: ['#122']
+      taken over (own = as in pass 10): margin 0: 2, 0.05: 2, 0.10: 2, 0.15: 1
+         #135~#205 del 0.95 own 0.81
+         #122~#7 del 0.73 own 0.35
+ 15 ask   final_check  K  55  sim<0.60: ['#122']
+      taken over (own = as in pass 10): margin 0: 2, 0.05: 2, 0.10: 2, 0.15: 2
+         #135~#205 del 0.97 own 0.77
+         #122~#7 del 0.99 own 0.18
+ 16 merge              K  55  sim<0.60: ['#122']
+      taken over (own = as in pass 10): margin 0: 2, 0.05: 2, 0.10: 2, 0.15: 2
+         #135~#205 del 0.97 own 0.77
+         #122~#7 del 0.99 own 0.18
+ 18 ask   final_check  K  53  sim<0.60: ['#122']
+      taken over (own = as in pass 10): margin 0: 2, 0.05: 2, 0.10: 2, 0.15: 2
+         #135~#205 del 0.98 own 0.76
+         #122~#7 del 1.00 own 0.15
+ 19 pass  footprint    K  53  sim<0.60: ['#122']
+      taken over (own = as in pass 10): margin 0: 2, 0.05: 2, 0.10: 2, 0.15: 2
+         #135~#205 del 0.98 own 0.76
+         #122~#7 del 1.00 own 0.15
+ 21 ask   final_check  K  52  sim<0.60: []
+      taken over (own = as in pass 19): margin 0: 0, 0.05: 0, 0.10: 0, 0.15: 0
+
+=== AVG5x-TSeries-091526-pnb106-235um-4z-000: 14 requests
+  1 pass  footprint    K 104  sim<0.60: []
+  4 merge              K  45  sim<0.60: []
+      taken over (own = as in pass 1): margin 0: 0, 0.05: 0, 0.10: 0, 0.15: 0
+  5 pass  video        K  29  sim<0.60: []
+      taken over (own = as in pass 1): margin 0: 3, 0.05: 2, 0.10: 1, 0.15: 1
+         #63~#87 del 0.97 own 0.96
+         #90~#21 del 0.96 own 0.90
+         #145~#3 del 0.63 own 0.17
+  8 merge              K  21  sim<0.60: []
+      taken over (own = as in pass 5): margin 0: 0, 0.05: 0, 0.10: 0, 0.15: 0
+ 10 pass  footprint    K  19  sim<0.60: []
+      taken over (own = as in pass 5): margin 0: 1, 0.05: 1, 0.10: 1, 0.15: 1
+         #137~#122 del 0.84 own 0.01

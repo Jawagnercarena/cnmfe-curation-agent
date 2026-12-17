@@ -1,0 +1,30 @@
+{
+ "label": "p2",
+ "delete_id": 23,
+ "delete_number": 23,
+ "deviation_request": 10,
+ "new_final_request": 13,
+ "n_after": 26,
+ "named": [
+  {
+   "id": 11,
+   "name": "#11 (id 11)",
+   "sim": 0.2772961705845529,
+   "own": 0.2772961705845768,
+   "taken": false,
+   "like": null
+  }
+ ],
+ "target_still_there": false,
+ "min_sim": 0.277,
+ "n_final": 26,
+ "n_keep": 20,
+ "n_motion": 2,
+ "saved": true,
+ "parted": null,
+ "stopped_before_save": false,
+ "launcher_exit_code": 0,
+ "states_equal": 5,
+ "replies_identical": 9,
+ "run_seconds": 63.2
+}

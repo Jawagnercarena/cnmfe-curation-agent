@@ -1,0 +1,47 @@
+run mini_neg_pass: MATLAB path (original script, real viewers, doubles)
+session copy: C:\acorn_scratch\compare_pnb106\mini\runs\mini_neg_pass\mini_pnb106_a
+engine root:  C:\acorn_scratch\compare_pnb106\engine_orig
+doubles:      C:\acorn_scratch\compare_pnb106\doubles
+spec:         C:\acorn_scratch\compare_pnb106\mini\spec\spec_r1_neg_pass.json
+snapshots:    C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_neg_pass
+statement:    parpool('Processes', 4); addpath('C:/acorn_scratch/compare_pnb106/doubles'); session_dir = 'C:/acorn_scratch/compare_pnb106/mini/runs/mini_neg_pass/mini_pnb106_a'; try; run('C:/acorn_scratch/compare_pnb106/engine_orig/CNMFe_final_save.m'); catch acorn_err; disp(getReport(acorn_err, 'extended', 'hyperlinks', 'off')); exit(1); end; exit(0);
+free physical memory before the launch: 211.1 GB
+launched 2026-12-14 18:41:29: launcher pid 91348
+launcher exit code: 2; run time 56 s (0.9 min); ended 2026-12-14 18:42:25
+processes of this run's tree seen: 7; still alive now: []
+free physical memory after the run: 211.1 GB
+log C:\acorn_scratch\compare_pnb106\mini\out\mini_neg_pass\matlab_mini_neg_pass.log: 104 lines
+---- [double] lines ----
+[double] viewer pass 1 (request 1, footprint): handed 35 neurons as recorded; 36 answers scripted; snapshot C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_neg_pass\pass_seq0001.mat
+Neuron 2, keep(k, default)/delete(d)/MOTION delete(m)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    s  [double] neuron 2, outline 1 of this pass, 65 pixels
+[double] dialog 1 "Intermediate Update" -> Yes
+[double] dialog 2 "Pre-Video Merge" -> Yes
+[double] merge step 1 (request 4): handed 32 neurons as recorded; 1 group(s); snapshot C:\acorn_scratch\compare_pnb106\mini\snapshots\mini_neg_pass\merge_seq0004.mat
+[double] real set-up statements run: overlapA drew 32 random colours
+[double]   group 1: columns [1 4]
+[double] merge step 1 done: 1 neuron(s) merged away, 31 left
+[double] FATAL: viewer pass 2 (request 5, video) was handed 30 neurons, the record has 31
+[double] FATAL: the replay parted from the record; MATLAB is ended here with exit code 2.
+---- lines with warning / error / interrupted / not split ----
+[Warning: Function input has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+(1 such line(s))
+---- log tail ----
+
+All pairs of neurons are below the merging criterion!
+
+Post-merge update done (2.7 s). Neurons: 30
+  [checkpoint] saved after stage 3 (30 neurons).
+
+--- STEP 2: Video inspection (motion artifact check) ---
+Watch for spikes that coincide with global brain motion.
+Tag motion artifacts with (m) so they are logged as motion deletes.
+Close the window when done.
+
+Showing neurons..
+Neuron 1, keep(k, default)/delete(d)/MOTION delete(m)/next transient(n)/play(p)/split(s)/trim(t)/trim cancel(tc)/delete all(da)/backward(b)/end(e)/jump to(#):    
+[double] FATAL: viewer pass 2 (request 5, video) was handed 30 neurons, the record has 31
+[double] FATAL: the replay parted from the record; MATLAB is ended here with exit code 2.
+Parallel pool using the 'Processes' profile is shutting down.
+standard outputs present: 0 of 12; MISSING ['labels.mat', 'review_meta.txt', 'neuron.mat', 'A.txt', 'C.txt', 'C_raw.txt', 'S.txt', 'C_df.txt', 'Cnn.txt', 'ROIs.jpg', 'Coor.mat', 'spatial_footprints.mat']
+review_checkpoint.mat left: True
+snapshots written: ['merge_seq0004.mat', 'merge_seq0004_after.mat', 'pass_seq0001.mat']

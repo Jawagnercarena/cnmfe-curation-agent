@@ -1,0 +1,95 @@
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+  [review window] engine attached (pid 79620); requests continue at 3.
+Loading agent pre-curated neurons from review_neuron.mat ...
+  35 neurons in the review set (agent already removed confident rejects).
+  [review window] question 3 (resume): waiting for the answer...
+  [review window] answer: Resume
+  Will resume after "initial neuron review" (stage 1) once the data finishes reloading -- your curated set is safe.
+
+Reloading raw video data (this may take a moment)...
+Loading full-resolution data (192 x 192 x 2000 frames)...
+
+The data has been loaded into RAM. It has 192 X 192 pixels X 2000 frames. 
+Loading all data requires 0.55 GB RAM
+
+
+Estimating background (no pre-computed weights — takes ~10 min)...
+  [review window] resumed with the neuron numbers stored at stage 1.
+  Resumed after "initial neuron review" (stage 1): 36 neurons and 0 motion tag(s) restored.
+  [review window] question 4 (intermediate_update): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 2 (36 neurons).
+  [review window] question 5 (pre_video_merge): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 3 (36 neurons).
+
+--- STEP 2: Video inspection (motion artifact check) ---
+Watch for spikes that coincide with global brain motion.
+Tag motion artifacts with (m) so they are logged as motion deletes.
+Close the window when done.
+
+  [review window] pass 6 (video, 36 neurons): waiting for the reviewer...
+[delete] K=36 idx=zeros(1,0)
+  [review window] pass 6 applied: 0 delete(s), 0 of them motion.
+Neurons remaining: 36
+  [review window] question 7 (another_video_pass): waiting for the answer...
+  [review window] answer: No, continue
+  [checkpoint] saved after stage 4 (36 neurons).
+  [review window] question 8 (manual_merge): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 5 (36 neurons).
+
+--- Updating spatial & temporal components on curated set ---
+2 neurons will be merged into 1 new neurons
+
+[delete] K=36 idx=36
+[Warning: Matrix is singular to working precision.] 
+[> In com (line 24)
+In determine_search_location (line 58)
+In Sources2D/updateSpatial_endoscope (line 32)
+In CNMFe_final_save (line 603)
+In run (line 99)
+] 
+[delete] K=35 idx=[1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35]
+[delete] K=0 idx=zeros(1,0)
+[delete] K=0 idx=zeros(1,0)
+[delete] K=0 idx=zeros(1,0)
+
+--------------------------------------------------------------------------------
+             Access violation detected at 2026-12-13 12:53:05 -0800
+--------------------------------------------------------------------------------
+
+Configuration:
+  Crash Decoding           : Disabled - No sandbox or build area path
+  Crash Mode               : continue (default)
+  Default Encoding         : UTF-8
+  Deployed                 : false
+  Graphics Driver          : Uninitialized hardware 
+  Graphics card 1          : NVIDIA ( 0x10de ) NVIDIA GeForce RTX 5060 Ti Version 32.0.15.9186 (2026-1-20)
+  Java Version             : Java 1.8.0_202-b08 with Oracle Corporation Java HotSpot(TM) 64-Bit Server VM mixed mode
+  MATLAB Architecture      : win64
+  MATLAB Entitlement ID    : 5315167
+  MATLAB Root              : C:\Program Files\MATLAB\R2023b
+  MATLAB Version           : 23.2.0.2859533 (R2023b) Update 10
+  OpenGL                   : hardware
+  Operating System         : Microsoft Windows 11 Pro
+  Process ID               : 79620
+  Processor ID             : x86 Family 26 Model 8 Stepping 1, AuthenticAMD
+  Session Key              : d38a6124-f6db-4ac2-9e05-88864e0e4627
+  Window System            : Version 10.0 (Build 26200)
+
+Fault Count: 1
+
+
+Abnormal termination:
+Access violation
+
+Current Thread: 'MCR 0 interpreter thread' id 51184
+
+Register State (from fault):
+  RAX = 0000000000000000  RBX = 0000000000000000
+  RCX = 0000000000000000  RDX = 0000000000000000
+  RSP = 0000009f943f2e60  RBP = 0000000000000001
+  RSI = 00000208b0b071c0  RDI = 0000000000000000
+ 

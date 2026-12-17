@@ -1,5 +1,6 @@
-# Python dependencies for the CNMFe curation agent (central / training side).
-# Reviewer machines need only MATLAB R2023b — NOT these.
+# Python dependencies for the Python side of ACORN: the curation agent
+# (central / training side) and the Python review window (agent/review_gui.py).
+# A reviewer who reviews in MATLAB needs only MATLAB R2023b, NOT these.
 #   conda activate <env>  &&  pip install -r requirements.txt      (Python 3.10)
 #
 # Versions are floored at the lab's known-good set (2026-06); bump as needed.
@@ -11,3 +12,8 @@ matplotlib>=3.10
 xgboost>=3.2
 lightgbm>=4.6
 pandas>=2.3
+# needed by the review window (agent/review_ui/) and by agent/features.py;
+# floors are the versions the window's tests passed with on 2026-12-15
+scikit-image>=0.25
+h5py>=3.14
+tifffile>=2025.2

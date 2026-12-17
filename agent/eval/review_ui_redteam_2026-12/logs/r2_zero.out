@@ -1,0 +1,20 @@
+launched: launcher pid 87004 log engine_20261213_124216.log
+  [scripted] 0001 pass: footprint: K 35, delete ids [], motion ids [], split ids [3], trim ids [3]
+  [scripted] 0002 ask: intermediate_update: Yes
+done request seen: False; launcher exit code: 3221225477; 44 s
+questions answered: 1 of 5 | passes: 1 of 2 | merges: 0
+MATLAB processes left over from this run: []
+log C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r2_zero\mini_pnb106_a\.review_ui\engine_20261213_124216.log : 230 lines; [rng] 0, [delete] 6, [order] 1
+---- log tail ----
+[127] 0x00007ff911933d75 C:\Program Files\MATLAB\R2023b\bin\win64\libmwbridge.dll+00081269 ioReadLine+00000165
+
+
+This error was detected while a MEX-file was running. If the MEX-file
+is not an official MathWorks function, please examine its source code
+for errors. Please consult the External Interfaces Guide for information
+on debugging MEX-files.
+** This crash report has been saved to disk as C:\Users\julia\AppData\Local\Temp\matlab_crash_dump.68828-1 **
+
+
+
+MATLAB is exiting because of fatal error

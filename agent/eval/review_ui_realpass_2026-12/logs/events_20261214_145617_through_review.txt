@@ -1,0 +1,30 @@
+2026-12-14 14:56:17  ENGINE pid None alive 0 token-match False
+2026-12-14 14:58:28  ENGINE pid 100512 alive 1 token-match True
+2026-12-14 15:00:49  FILE req_0001.json (written 15:00:48) kind=pass view=footprint n=104
+2026-12-14 16:09:43  FILE rep_0001.mat (written 16:09:34)
+2026-12-14 16:09:43  FILE rep_0002.mat (written 16:09:37)
+2026-12-14 16:09:43  FILE req_0002.json (written 16:09:35) kind=ask key=intermediate_update
+2026-12-14 16:10:33  FILE rep_0003.mat (written 16:10:29)
+2026-12-14 16:10:33  FILE req_0003.json (written 16:10:25) kind=ask key=pre_video_merge
+2026-12-14 16:10:33  FILE req_0004.json (written 16:10:29) kind=merge n=45
+2026-12-14 16:11:54  FILE rep_0004.mat (written 16:11:50)
+2026-12-14 16:12:14  FILE req_0005.json (written 16:12:07) kind=pass view=video n=29
+2026-12-14 16:22:50  FILE rep_0005.mat (written 16:22:44)
+2026-12-14 16:22:50  FILE rep_0006.mat (written 16:22:47)
+2026-12-14 16:22:50  FILE req_0006.json (written 16:22:44) kind=ask key=another_video_pass
+2026-12-14 16:22:50  FILE req_0007.json (written 16:22:48) kind=ask key=manual_merge
+2026-12-14 16:23:00  FILE rep_0007.mat (written 16:22:50)
+2026-12-14 16:23:00  FILE req_0008.json (written 16:22:50) kind=merge n=21
+2026-12-14 16:23:40  FILE rep_0008.mat (written 16:23:40)
+2026-12-14 16:24:00  FILE req_0009.json (written 16:23:54) kind=ask key=final_check
+2026-12-14 16:24:31  FILE rep_0009.mat (written 16:24:29)
+2026-12-14 16:24:31  FILE req_0010.json (written 16:24:30) kind=pass view=footprint n=19
+2026-12-14 16:25:01  FILE rep_0010.mat (written 16:24:59)
+2026-12-14 16:25:21  FILE rep_0011.mat (written 16:25:15)
+2026-12-14 16:25:21  FILE rep_0012.mat (written 16:25:19)
+2026-12-14 16:25:21  FILE req_0011.json (written 16:25:11) kind=ask key=video_after_delete
+2026-12-14 16:25:21  FILE req_0012.json (written 16:25:16) kind=ask key=final_check
+2026-12-14 16:25:41  FILE req_0013.json (written 16:25:37) kind=done n_final=18
+2026-12-14 16:25:52  EXIT engine MATLAB pid 100512 exit code 0
+2026-12-14 16:25:52  EXIT engine launcher pid 34932 exit code 0
+2026-12-14 16:26:01  ENGINE pid 100512 alive 0 token-match True

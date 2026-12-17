@@ -1,0 +1,6 @@
+reference: 34 neurons, frame 160 x 224, 2000 frames
+1. find_trace_transients (k 5, minsep 10): peaks and onsets equal MATLAB's for 34 of 34 neurons; the window's own list (k 8) starts with MATLAB's five for 34 of 34
+2. centre of mass: largest |difference| to estCenter over all neurons 8.53e-14 px
+3. 80%-energy outline: 34 neurons compared (0 without an outline on one side); distance from MATLAB's outline points to the window's outline: median over neurons of the median 0.00 px, of the 95th percentile 0.24 px, worst 95th percentile 9.90 px
+4. r1_window: C_df.txt has 28 rows; all-zero rows (0-based): [8]; stats.zeroed_by_save says 8  -> ok
+4. ns_window_vo: C_df.txt has 31 rows; all-zero rows (0-based): [5]; stats.zeroed_by_save says 5  -> ok

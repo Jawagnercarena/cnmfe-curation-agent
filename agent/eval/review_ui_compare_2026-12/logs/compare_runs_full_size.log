@@ -1,0 +1,88 @@
+run_compare.py 2026-12-14 19:00:16; launcher exit code 0; 17 s; MATLAB pid 36960 gone: True
+MATLABPID 36960
+
+=== W0 - W1: the window path against itself ===
+  A: C:/acorn_scratch/realpass_pnb106/session/AVG5x-TSeries-091526-pnb106-235um-4z-000
+  B: C:/acorn_scratch/compare_pnb106/runs/W1/AVG5x-TSeries-091526-pnb106-235um-4z-000
+final neurons: 18 vs 18
+neuron.mat: 16 of 17 properties isequaln; different: kernel
+  A      max |diff| 0 (max |value| 13.3)
+  C      max |diff| 0 (max |value| 32.9)
+  C_raw  max |diff| 0 (max |value| 30.5)
+  S      max |diff| 0 (max |value| 17.1)
+  C_df   max |diff| 0 (max |value| 0.732)
+labels.mat: labels equal 1 (kept 17 vs 17 of 104); motion_delete equal 1 (27 vs 27)
+spatial_footprints.mat: isequaln 1
+Coor.mat: isequaln 1
+Cn.mat: isequaln 1
+A.txt: byte-identical 1 (9535128 bytes)
+C.txt: byte-identical 1 (2363141 bytes)
+C_raw.txt: byte-identical 1 (2181765 bytes)
+S.txt: byte-identical 1 (593108 bytes)
+C_df.txt: byte-identical 1 (2505653 bytes)
+Cnn.txt: byte-identical 1 (2068127 bytes)
+per-neuron images: 18 vs 18
+review_meta.txt A: schema: 1 | session: AVG5x-TSeries-091526-pnb106-235um-4z-000 | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-14 14:58:27 | finished: 2026-12-14 16:25:19 | duration_min: 86.9 | n_review: 104 | n_keep: 17 | n_final: 18 | n_motion_tags: 27 | video_passes: 1 | merges_logged: 2 | resumed_from_stage: 0 | rereview: 0 | ui: python
+review_meta.txt B: schema: 1 | session: AVG5x-TSeries-091526-pnb106-235um-4z-000 | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-14 18:44:11 | finished: 2026-12-14 18:48:19 | duration_min: 4.1 | n_review: 104 | n_keep: 17 | n_final: 18 | n_motion_tags: 27 | video_passes: 1 | merges_logged: 2 | resumed_from_stage: 0 | rereview: 0 | ui: python
+merge logs: 2 vs 2
+  log 1: ind_del equal 1 (16 merged away of 45); set before the merge: A equal 1, C_raw equal 1
+  log 2: ind_del equal 1 (2 merged away of 21); set before the merge: A equal 1, C_raw equal 1
+
+=== M1 - M2: the MATLAB path against itself ===
+  A: C:/acorn_scratch/compare_pnb106/runs/M1/AVG5x-TSeries-091526-pnb106-235um-4z-000
+  B: C:/acorn_scratch/compare_pnb106/runs/M2/AVG5x-TSeries-091526-pnb106-235um-4z-000
+final neurons: 18 vs 18
+neuron.mat: 16 of 17 properties isequaln; different: kernel
+  A      max |diff| 0 (max |value| 13.3)
+  C      max |diff| 0 (max |value| 32.9)
+  C_raw  max |diff| 0 (max |value| 30.5)
+  S      max |diff| 0 (max |value| 17.1)
+  C_df   max |diff| 0 (max |value| 0.732)
+labels.mat: labels equal 1 (kept 17 vs 17 of 104); motion_delete equal 1 (27 vs 27)
+spatial_footprints.mat: isequaln 1
+Coor.mat: isequaln 1
+Cn.mat: isequaln 1
+A.txt: byte-identical 1 (9535128 bytes)
+C.txt: byte-identical 1 (2363141 bytes)
+C_raw.txt: byte-identical 1 (2181765 bytes)
+S.txt: byte-identical 1 (593108 bytes)
+C_df.txt: byte-identical 1 (2505653 bytes)
+Cnn.txt: byte-identical 1 (2068127 bytes)
+per-neuron images: 18 vs 18
+review_meta.txt A: schema: 1 | session: AVG5x-TSeries-091526-pnb106-235um-4z-000 | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-14 18:49:09 | finished: 2026-12-14 18:53:42 | duration_min: 4.6 | n_review: 104 | n_keep: 17 | n_final: 18 | n_motion_tags: 27 | video_passes: 1 | merges_logged: 2 | resumed_from_stage: 0 | rereview: 0
+review_meta.txt B: schema: 1 | session: AVG5x-TSeries-091526-pnb106-235um-4z-000 | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-14 18:54:52 | finished: 2026-12-14 18:59:21 | duration_min: 4.5 | n_review: 104 | n_keep: 17 | n_final: 18 | n_motion_tags: 27 | video_passes: 1 | merges_logged: 2 | resumed_from_stage: 0 | rereview: 0
+merge logs: 2 vs 2
+  log 1: ind_del equal 1 (16 merged away of 45); set before the merge: A equal 1, C_raw equal 1
+  log 2: ind_del equal 1 (2 merged away of 21); set before the merge: A equal 1, C_raw equal 1
+
+=== M1 - W0: the MATLAB path against the window path ===
+  A: C:/acorn_scratch/compare_pnb106/runs/M1/AVG5x-TSeries-091526-pnb106-235um-4z-000
+  B: C:/acorn_scratch/realpass_pnb106/session/AVG5x-TSeries-091526-pnb106-235um-4z-000
+final neurons: 18 vs 18
+neuron.mat: 16 of 17 properties isequaln; different: kernel
+  A      max |diff| 0 (max |value| 13.3)
+  C      max |diff| 0 (max |value| 32.9)
+  C_raw  max |diff| 0 (max |value| 30.5)
+  S      max |diff| 0 (max |value| 17.1)
+  C_df   max |diff| 0 (max |value| 0.732)
+labels.mat: labels equal 1 (kept 17 vs 17 of 104); motion_delete equal 1 (27 vs 27)
+spatial_footprints.mat: isequaln 1
+Coor.mat: isequaln 1
+Cn.mat: isequaln 1
+A.txt: byte-identical 1 (9535128 bytes)
+C.txt: byte-identical 1 (2363141 bytes)
+C_raw.txt: byte-identical 1 (2181765 bytes)
+S.txt: byte-identical 1 (593108 bytes)
+C_df.txt: byte-identical 1 (2505653 bytes)
+Cnn.txt: byte-identical 1 (2068127 bytes)
+per-neuron images: 18 vs 18
+review_meta.txt A: schema: 1 | session: AVG5x-TSeries-091526-pnb106-235um-4z-000 | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-14 18:49:09 | finished: 2026-12-14 18:53:42 | duration_min: 4.6 | n_review: 104 | n_keep: 17 | n_final: 18 | n_motion_tags: 27 | video_passes: 1 | merges_logged: 2 | resumed_from_stage: 0 | rereview: 0
+review_meta.txt B: schema: 1 | session: AVG5x-TSeries-091526-pnb106-235um-4z-000 | reviewer_os_user: julia | machine: name-removed | matlab: 2023b | repo_hash: unknown | started: 2026-12-14 14:58:27 | finished: 2026-12-14 16:25:19 | duration_min: 86.9 | n_review: 104 | n_keep: 17 | n_final: 18 | n_motion_tags: 27 | video_passes: 1 | merges_logged: 2 | resumed_from_stage: 0 | rereview: 0 | ui: python
+merge logs: 2 vs 2
+  log 1: ind_del equal 1 (16 merged away of 45); set before the merge: A equal 1, C_raw equal 1
+  log 2: ind_del equal 1 (2 merged away of 21); set before the merge: A equal 1, C_raw equal 1
+exported C:/acorn_scratch/realpass_pnb106/session/AVG5x-TSeries-091526-pnb106-235um-4z-000: 18 final neurons, 2 merge log(s) -> C:/acorn_scratch/compare_pnb106/exports/W0.mat
+exported C:/acorn_scratch/compare_pnb106/runs/W1/AVG5x-TSeries-091526-pnb106-235um-4z-000: 18 final neurons, 2 merge log(s) -> C:/acorn_scratch/compare_pnb106/exports/W1.mat
+exported C:/acorn_scratch/compare_pnb106/runs/M1/AVG5x-TSeries-091526-pnb106-235um-4z-000: 18 final neurons, 2 merge log(s) -> C:/acorn_scratch/compare_pnb106/exports/M1.mat
+exported C:/acorn_scratch/compare_pnb106/runs/M2/AVG5x-TSeries-091526-pnb106-235um-4z-000: 18 final neurons, 2 merge log(s) -> C:/acorn_scratch/compare_pnb106/exports/M2.mat
+COMPARE_DONE

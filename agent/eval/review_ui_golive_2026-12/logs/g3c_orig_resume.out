@@ -1,0 +1,39 @@
+run g3c_orig_resume: root_orig, spec resume, on a copy of what run g3a_orig_stop left
+MATLAB front-end run: exit code 0, 67 s, log C:\Users\julia\AppData\Local\Temp\claude\s\062987124142\scratchpad\golive\runs\g3c_orig_resume\frontend.log
+---- [double] lines ----
+[double] dialog 1 "Resume Review" -> Resume
+[double] dialog 2 "Final Check" -> Delete neurons
+[double] viewer pass 1 starts
+[double] dialog 3 "Video Check" -> Yes
+[double] viewer pass 2 starts
+[double] dialog 4 "Video Review" -> Yes, go again
+[double] viewer pass 3 starts
+[double] dialog 5 "Video Review" -> No, continue
+[double] dialog 6 "Final Check" -> Merge neurons
+[double] merge step 1: 1 group(s)
+[double]   group 1: columns [1 2]
+[double] dialog 7 "Video Check" -> Yes
+[double] viewer pass 4 starts
+[double] dialog 8 "Video Review" -> No, continue
+[double] dialog 9 "Final Check" -> Save now
+---- log tail ----
+
+Saving keep/delete labels for classifier training...
+  Labels: 17 kept, 17 deleted (from 34 review candidates)
+  Motion deletes: 3 tagged, 1 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/golive/runs/g3c_orig_resume/mini_ns ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 25 final neurons saved to C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/golive/runs/g3c_orig_resume/mini_ns ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.
+---- what the run left ----
+run_frontend exit code 0; 67 s; MATLAB left over: []
+session folder: 6 files, digest B97C5B0828DCDC12 before; 43 files, digest 8F1998B36C1AEC59 after; unchanged: False
+labels.mat: True; neuron.mat: True; review_checkpoint.mat: False; merge logs: 3
+.review_ui folder: False; 'ui:' line in review_meta.txt: False
+log lines with 'was not split' / 'was not trimmed' / [WARNING] / TESTDOUBLE: 0

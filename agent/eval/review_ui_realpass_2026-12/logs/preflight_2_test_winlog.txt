@@ -1,0 +1,41 @@
+﻿python.exe : Traceback (most recent call last):
+At line:1 char:612
++ ... ; $t0 = Get-Date; & $py "$r\agent\test_review_ui_$n.py" *> $o; $code  ...
++                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "c:\code\CNMF_E_LEGACY_BIANE_CLAUDE\agent\test_review_ui_winlog.py", line 107, in <module>
+    raise RuntimeError("a callback went wrong")
+RuntimeError: a callback went wrong
+the log file
+  ok    open_log creates the folder and a time-stamped file
+  ok    every line is on disk at once (no close needed), a block is indented
+  ok    every line carries a time stamp
+  ok    a character outside ASCII is replaced, it never raises
+  ok    a line after close is dropped quietly
+where the log goes
+  ok    view: DATA_PARENT/.review_logs (a dot folder)
+  ok    view without a data root: no log, with the reason
+  ok    review: the session's .review_ui folder
+  ok    review --fake: no log
+  ok    --log-dir wins in every mode
+  ok    --selfcheck: its own folder
+  ok    a network path is refused: nothing is written there
+  ok    network paths are recognised in both spellings; a local folder is not one
+  ok    a folder that cannot be made does not stop anything: no log, and it says so
+the window writes to it
+  ok    the log has the window's text output, the mark that was made included
+  ok    an error in a window callback is written with its traceback and said in the window
+  ok    nothing in the session folder was created or modified
+through the launcher
+  ok    view --selfcheck: one log in the selfcheck folder, with the start-up lines (exit 0)
+  ok    and none in the data root
+  ok    a log or selfcheck folder inside the session folder is refused
+  ok    review --fake: runs, says there is no log, writes none anywhere (exit 0)
+  ok    review --log-dir: the log has what the window said and what was answered
+the default folder for the viewer, in a temp data root
+  ok    the viewer's log lands in <data root>/.review_logs as view_<session>_<time>.log
+  ok    and the session folder is still untouched
+
+RESULT: ALL PASS

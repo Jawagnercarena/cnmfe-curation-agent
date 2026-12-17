@@ -1205,3 +1205,72 @@ Total to review at threshold 0: 451 candidates (164 + 183 + 104); the deployed 0
   Added to `NOT_RUN` in `stage_3odor_2026-11-21.py`. With the three redone days (092926-pnb105-430um,
   092926-pnb109-133um-001, 093026-pnb109-90um; dropped 11-21) 4 of 71 are not run; 64 remain to stage
   (58 at 0.70, 6 at 0.60). Its tif stays in `D:\2p data\3odor`; nothing moved or deleted.
+
+## 2026-12-08 16:15-16:24: the 12 cohort-5 Block_Valence sessions RE-CURATED with the 225-session model
+
+- User: "I want to reprocess the 12 block valence sessions with the updated model before I review them." Read as
+  re-scoring the saved candidates, not a CNMF-E re-run. The 12 = 091526 + 091626 x pnb99/102/104/105/106/109 in
+  `vCA1/Block_Valence` (staged 11-25; reviewed on the central machine, not pushed).
+- Before: the watcher had curated all 12 on 11-25/26. `agent/model/vCA1/history/classifier_2026-11-20_174937.joblib`
+  (211 sessions) at 0.02 reproduces all 12 stored auto-reject sets exactly. Live model, read from `classifier.joblib`
+  (saved 11-29 19:27): xgboost, 225 sessions, 35 features, feature_version 2, reject_threshold 0.02.
+- `recurate_sessions_vCA1.py` on the 12 explicit session paths, no threshold override (the joblib's own 0.02).
+  091526-pnb99 first (16:15), the other 11 at 16:17-16:24. None of the 12 has a labels.mat. The four files it
+  rewrites (candidate_features.npz, review_neuron.mat, review_report.pdf, review_summary.txt) were copied first, into
+  the session scratchpad only (temporary).
+- MEASURED: candidates / auto-rejected before -> after (newly rejected, rescued) / to review:
+  * 091526: pnb102 228 / 53 -> 51 (3, 5) / 177; pnb104 258 / 78 -> 81 (9, 6) / 177; pnb105 199 / 66 -> 65 (4, 5) /
+    134; pnb106 159 / 57 -> 55 (1, 3) / 104; pnb109 210 / 31 -> 30 (2, 3) / 180; pnb99 58 / 9 -> 9 (1, 1) / 49.
+  * 091626: pnb102 271 / 42 -> 43 (3, 2) / 228; pnb104 308 / 97 -> 83 (3, 17) / 225; pnb105 268 / 80 -> 84 (9, 5) /
+    184; pnb106 290 / 94 -> 94 (7, 7) / 196; pnb109 207 / 32 -> 29 (1, 4) / 178; pnb99 181 / 27 -> 25 (0, 2) / 156.
+  * Total 2637 / 666 -> 649 (43, 60) / 1988.
+- Verified from the files: feature matrices identical before and after in all 12; every npz auto-reject set equals
+  the live model at 0.02; the neuron count inside each review_neuron.mat (headless MATLAB load) equals the to-review
+  count. The load is needed because `_write_review_mat` copies the full neuron.mat when its MATLAB step fails.
+- Every change is next to the cut. Rescued (60): old score 0.0078-0.0199 (median 0.0145), new 0.0201-0.0496 (median
+  0.0237), none >= 0.05. Newly rejected (43): old 0.0205-0.0438 (median 0.0261), new 0.0084-0.0198 (median 0.0166).
+  321 of the 2637 candidates lie within 0.01 of the cut under the old model; their score change has median +0.0012,
+  5th-95th percentile -0.0101 .. +0.0211.
+- Standing: the vCA1 watcher retrains by itself once a labels.mat is newer than classifier.joblib, so the first
+  finished review of these sessions on the central machine triggers a retrain. The review sets made here are not
+  re-made by it.
+
+## 2026-12-08 17:51-19:11: USER DECISION -- 091526-pnb99 (Block_Valence) re-run at session-level min_corr 0.60
+
+- User: "re-run 091526-pnb99 at min_corr 0.60" (AVG5x-TSeries-091526-pnb99-442um-3z-000: 58 candidates at the
+  animal-level 0.70, 49 to review after the re-curation above).
+- `agent/config/param_overrides.json`: pnb99 gains the session entry = min_corr 0.60, plus `_decision_2026-12-08`.
+  Validated: JSON parses, ASCII only, params.load_param_overrides() returns {'min_corr': 0.6} for the session. The
+  other 11 Block_Valence sessions stay at their animal-level 0.70.
+- `rerun_queue.py` gains `--task <folder>` (default unchanged: 6odorDualDiffRew); the task folder was hard-wired.
+  No delete or move call in the file (grep).
+- Pre-run: only the user's interactive MATLAB running, vCA1 watcher idle, 218.4 GB RAM free. Dry run first, then
+  `rerun_queue.py --task Block_Valence --sessions AVG5x-TSeries-091526-pnb99-442um-3z-000 --archive
+  .prev_mincorr070_2026-12-08 --threshold model --go`, started detached at 17:51:39 (logs
+  agent/logs/rerun_valence_pnb99_2026-12-08_stdout.log / _stderr.log and rerun_cohort5_custom.log). The 0.70
+  outputs (8 files; npz, review_neuron.mat and summary are the 16:15 re-curated versions) were copied into
+  `<session>/.prev_mincorr070_2026-12-08/`.
+- Run 17:51 -> 19:11 (79.7 min; MATLAB 78.3 min); stderr empty; no MATLAB left behind. Log: estimate min_corr 0.74 /
+  min_pnr 5.4, "Animal override (pnb99): min_corr=0.7", "Session override (pnb99): min_corr=0.6"; final params
+  {gSig 9, gSiz 36, min_corr 0.6, min_pnr 5.4, bd 10}. Headless 158 candidates; curator with the 225-session model
+  at 0.02: 46 auto-rejected, 112 to review, 21 merge pairs (0.70 run: 2), 0 motion flags.
+- Verified from the files: all outputs dated 19:10-19:11 (neuron.mat, A.txt, C_raw.txt, footprints,
+  ROIs_candidates.jpg, Cn, pnr, Ybg_weights, npz, PDF, review_neuron.mat, summary, launcher); movie .mat (11-25
+  21:48) and .tif untouched; no labels.mat / ROIs.jpg / review_assigned.txt; npz auto-reject set == live model at
+  0.02; review_neuron.mat holds 112 neurons and neuron.mat 158 (headless MATLAB load); Cn.mat / pnr.mat values
+  identical to the archived ones (max abs diff 0). REVIEW_QUEUE.md (19:12): 112, Ready.
+- Old vs new (support A > 0.3 max, Jaccard): 50 of the old 58 have a new counterpart at >= 0.5 (54 at >= 0.3; median
+  best match 0.83); the 50 map onto 49 distinct new candidates. Old review set (49): 46 matched and again to review,
+  0 matched and now auto-rejected, 3 below 0.5 (old #30 0.41, #41 0.49, #51 0.39; their best partners, new #77, #52
+  and #67, score 0.135 / 0.350 / 0.219, so all three are in the review set). Old auto-rejected (9): 3 matched and
+  now to review, 1 matched and auto-rejected, 5 unmatched. Added (no old counterpart at >= 0.5): 109 = 45
+  auto-rejected + 64 to review; scores 10 >= 0.5 / 11 at 0.2-0.5 / 43 at 0.02-0.2 / 45 < 0.02. The review set of
+  112 by score: 45 >= 0.5, 18 at 0.2-0.5, 49 at 0.02-0.2.
+- Advisory noise flag of the same run (noise_flag.json): noise_rel 0.180 < cut 0.19 -> "bright", DISAGREES with the
+  hand-set 0.60; it changed nothing. pnb99 in the 0.165-0.19 band again (11-29 entry: flag wrong on 090526-pnb99 at
+  0.170 and 092926-pnb99 at 0.167); no outcome here until the session is reviewed.
+- Note: `neuron.options.min_corr` / `min_pnr` in the saved neuron.mat read 0.3 / 10, not 0.6 / 5.4, and the archived
+  0.70 review_neuron.mat reads 0.3 too. The saved object is the full-resolution `neuron_full` copy
+  (CNMFe_Biane_headless.m:164); the seeding values are set by `updateParams` at line 87, before seeding at line 92
+  (read from the script, not traced further). The [PARAMS] log lines are the record of the seeding value.
+- State: all 12 unreviewed. The scratchpad copies of the pre-recurate review files are temporary.

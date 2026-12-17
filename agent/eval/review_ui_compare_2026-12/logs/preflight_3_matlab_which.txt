@@ -1,0 +1,78 @@
+pre-flight 3, 2026-12-14 18:37:04
+engine root: C:\acorn_scratch\compare_pnb106\engine_orig
+doubles: C:\acorn_scratch\compare_pnb106\doubles
+MATLAB: C:\Program Files\MATLAB\R2023b\bin\matlab.exe
+launcher exit code 0, 7.9 s
+--- the statement given to -batch
+addpath('C:/acorn_scratch/compare_pnb106/doubles'); repo_root = 'C:/acorn_scratch/compare_pnb106/engine_orig'; cd(repo_root); addpath(genpath(fullfile(repo_root, 'ca_source_extraction'))); addpath(genpath(fullfile(repo_root, 'cnmfe_scripts'))); cvx_dirs = strsplit(genpath(fullfile(repo_root, 'cvx')), pathsep); cvx_dirs = cvx_dirs(~cellfun(@isempty, cvx_dirs)); addpath(strjoin(cvx_dirs(~endsWith(cvx_dirs, [filesep 'narginchk_'])), pathsep)); clear cvx_dirs; addpath(genpath(fullfile(repo_root, 'deconvolveCa'))); disp(['MATLABPID ' num2str(feature('getpid'))]); disp(['RELEASE ' version]); names = {'input','questdlg','imfreehand','acorn_double_stop','cnmfe_manual_merge','viewNeurons','viewNeuronsVideo','updateTemporal_endoscope','updateSpatial_endoscope','cnmfe_manual_merge_merge_neurons','rebuild_movie_mat','extract_DF_F','Sources2D','cnmfe_load_data','cnmfe_quick_merge','cnmfe_merge_neighbors','find_trace_transients','deconvolveCa','GetSn','estimate_time_constant','CNMFe_final_save'}; for i = 1:numel(names); w = which(names{i}, '-all'); if isempty(w); disp(['WHICH ' names{i} ' 0 NOT_FOUND']); end; for j = 1:numel(w); disp(['WHICH ' names{i} ' ' num2str(j) ' ' w{j}]); end; end; disp('WHICH_DONE'); exit(0);
+--- MATLAB output
+[Warning: Function input has the same name as a MATLAB built-in. We suggest you rename the function to avoid a potential name conflict.] 
+[> In path (line 109)
+In addpath>doPathAddition (line 116)
+In addpath (line 80)] 
+MATLABPID 45108
+RELEASE 23.2.0.2859533 (R2023b) Update 10
+WHICH input 1 C:\acorn_scratch\compare_pnb106\doubles\input.m
+WHICH input 2 built-in (C:\Program Files\MATLAB\R2023b\toolbox\matlab\lang\input)
+WHICH questdlg 1 C:\acorn_scratch\compare_pnb106\doubles\questdlg.m
+WHICH questdlg 2 C:\Program Files\MATLAB\R2023b\toolbox\matlab\uitools\questdlg.m
+WHICH imfreehand 1 C:\acorn_scratch\compare_pnb106\doubles\imfreehand.m
+WHICH imfreehand 2 C:\Program Files\MATLAB\R2023b\toolbox\images\imuitools\imfreehand.m
+WHICH acorn_double_stop 1 C:\acorn_scratch\compare_pnb106\doubles\acorn_double_stop.m
+WHICH cnmfe_manual_merge 1 C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_manual_merge.m
+WHICH cnmfe_manual_merge 2 C:\code\CNMF_E_legacy_Biane\cnmfe_scripts\cnmfe_manual_merge.m
+WHICH viewNeurons 1 C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\@Sources2D\viewNeurons.m
+WHICH viewNeurons 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\viewNeurons.m
+WHICH viewNeuronsVideo 1 C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\@Sources2D\viewNeuronsVideo.m
+WHICH viewNeuronsVideo 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\viewNeuronsVideo.m
+WHICH updateTemporal_endoscope 1 C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\@Sources2D\updateTemporal_endoscope.m
+WHICH updateTemporal_endoscope 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\updateTemporal_endoscope.m
+WHICH updateSpatial_endoscope 1 C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\@Sources2D\updateSpatial_endoscope.m
+WHICH updateSpatial_endoscope 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\updateSpatial_endoscope.m
+WHICH cnmfe_manual_merge_merge_neurons 1 C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_manual_merge_merge_neurons.m
+WHICH cnmfe_manual_merge_merge_neurons 2 C:\code\CNMF_E_legacy_Biane\cnmfe_scripts\cnmfe_manual_merge_merge_neurons.m
+WHICH rebuild_movie_mat 1 C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\endoscope\rebuild_movie_mat.m
+WHICH extract_DF_F 1 C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\utilities\extract_DF_F.m
+WHICH extract_DF_F 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\utilities\extract_DF_F.m
+WHICH Sources2D 1 C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\@Sources2D\Sources2D.m
+WHICH Sources2D 2 C:\code\CNMF_E_legacy_Biane\ca_source_extraction\@Sources2D\Sources2D.m
+WHICH cnmfe_load_data 1 C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_load_data.m
+WHICH cnmfe_load_data 2 C:\code\CNMF_E_legacy_Biane\cnmfe_scripts\cnmfe_load_data.m
+WHICH cnmfe_quick_merge 1 C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_quick_merge.m
+WHICH cnmfe_quick_merge 2 C:\code\CNMF_E_legacy_Biane\cnmfe_scripts\cnmfe_quick_merge.m
+WHICH cnmfe_merge_neighbors 1 C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_merge_neighbors.m
+WHICH cnmfe_merge_neighbors 2 C:\code\CNMF_E_legacy_Biane\cnmfe_scripts\cnmfe_merge_neighbors.m
+WHICH find_trace_transients 1 C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\utilities\find_trace_transients.m
+WHICH deconvolveCa 1 C:\acorn_scratch\compare_pnb106\engine_orig\deconvolveCa\deconvolveCa.m
+WHICH deconvolveCa 2 C:\code\CNMF_E_legacy_Biane\deconvolveCa\deconvolveCa.m
+WHICH GetSn 1 C:\acorn_scratch\compare_pnb106\engine_orig\deconvolveCa\functions\GetSn.m
+WHICH GetSn 2 C:\code\CNMF_E_legacy_Biane\deconvolveCa\functions\GetSn.m
+WHICH estimate_time_constant 1 C:\acorn_scratch\compare_pnb106\engine_orig\deconvolveCa\functions\estimate_time_constant.m
+WHICH estimate_time_constant 2 C:\code\CNMF_E_legacy_Biane\deconvolveCa\functions\estimate_time_constant.m
+WHICH CNMFe_final_save 1 C:\acorn_scratch\compare_pnb106\engine_orig\CNMFe_final_save.m
+WHICH_DONE
+--- verdict (first hit of each name)
+doubles  input                              OK       C:\acorn_scratch\compare_pnb106\doubles\input.m
+doubles  questdlg                           OK       C:\acorn_scratch\compare_pnb106\doubles\questdlg.m
+doubles  imfreehand                         OK       C:\acorn_scratch\compare_pnb106\doubles\imfreehand.m
+doubles  acorn_double_stop                  OK       C:\acorn_scratch\compare_pnb106\doubles\acorn_double_stop.m
+engine   cnmfe_manual_merge                 OK       C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_manual_merge.m
+engine   viewNeurons                        OK       C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\@Sources2D\viewNeurons.m
+engine   viewNeuronsVideo                   OK       C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\@Sources2D\viewNeuronsVideo.m
+engine   updateTemporal_endoscope           OK       C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\@Sources2D\updateTemporal_endoscope.m
+engine   updateSpatial_endoscope            OK       C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\@Sources2D\updateSpatial_endoscope.m
+engine   cnmfe_manual_merge_merge_neurons   OK       C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_manual_merge_merge_neurons.m
+engine   rebuild_movie_mat                  OK       C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\endoscope\rebuild_movie_mat.m
+engine   extract_DF_F                       OK       C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\utilities\extract_DF_F.m
+engine   Sources2D                          OK       C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\@Sources2D\Sources2D.m
+engine   cnmfe_load_data                    OK       C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_load_data.m
+engine   cnmfe_quick_merge                  OK       C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_quick_merge.m
+engine   cnmfe_merge_neighbors              OK       C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_merge_neighbors.m
+engine   find_trace_transients              OK       C:\acorn_scratch\compare_pnb106\engine_orig\ca_source_extraction\utilities\find_trace_transients.m
+engine   deconvolveCa                       OK       C:\acorn_scratch\compare_pnb106\engine_orig\deconvolveCa\deconvolveCa.m
+engine   GetSn                              OK       C:\acorn_scratch\compare_pnb106\engine_orig\deconvolveCa\functions\GetSn.m
+engine   estimate_time_constant             OK       C:\acorn_scratch\compare_pnb106\engine_orig\deconvolveCa\functions\estimate_time_constant.m
+engine   CNMFe_final_save                   OK       C:\acorn_scratch\compare_pnb106\engine_orig\CNMFe_final_save.m
+cnmfe_manual_merge resolves to C:\acorn_scratch\compare_pnb106\engine_orig\cnmfe_scripts\cnmfe_manual_merge.m: True; that file is the merge double: True
+the MATLAB of this check was pid 45108; gone: True
+RESULT: PASS

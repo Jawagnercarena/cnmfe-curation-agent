@@ -1,0 +1,3 @@
+{"answers": [["Intermediate Update", "Yes"], ["Pre-Video Merge", "Skip"], ["Video Review", "No, continue"], ["Manual Merge", "Skip"], ["Final Check", "Save now"]],
+ "passes": [{"del": [], "motion": [], "split": [[5, [104, 147, 106, 149]]], "trim": [[5, [106, 145, 108, 147]]]}, {"del": [], "motion": [], "split": [], "trim": []}],
+ "merges": []}

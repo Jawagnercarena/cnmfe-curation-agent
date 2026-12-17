@@ -1,0 +1,22 @@
+record C:\Users\julia\AppData\Local\Temp\claude\s\011395758387\scratchpad\rt\runs\r1_window\mini_pnb106_a\.review_ui
+requests used: 12 of 12; ignored (another engine, or after 'done'): []
+questions: 7
+   1 'Intermediate Update' -> 'Yes'
+   2 'Pre-Video Merge' -> 'Yes'
+   3 'Video Review' -> 'No, continue'
+   4 'Manual Merge' -> 'Skip'
+   5 'Final Check' -> 'Delete neurons'
+   6 'Video Check' -> 'Skip'
+   7 'Final Check' -> 'Save now'
+pass, request 1 (footprint): set size 35, 3 delete(s), 1 of them motion, 1 split(s) at positions [2] with [65] pixels; 36 answers to input()
+     delete positions: [3, 10]
+     motion positions: [6]
+pass, request 5 (video): set size 30, 1 delete(s), 0 of them motion, 0 split(s) at positions [] with [] pixels; 30 answers to input()
+     delete positions: [2]
+     motion positions: []
+pass, request 9 (footprint): set size 29, 1 delete(s), 0 of them motion, 0 split(s) at positions [] with [] pixels; 29 answers to input()
+     delete positions: [4]
+     motion positions: []
+merge step, request 4: set size 32, 1 group(s): [[1, 4]]
+closing request 12: n_final 28, n_keep 19, n_motion 1
+-> C:\acorn_scratch\compare_pnb106\mini\spec\spec_r1.json

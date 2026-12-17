@@ -1,0 +1,1 @@
+{"seq":12,"kind":"ask","key":"final_check","title":"Final Check","text":"Neurons remaining: 27.  Make any more changes before saving?","default":"Save now","token":"(removed)","buttons":["Delete neurons","Merge neurons","Save now"],"look":true,"n":27,"n_review":34}

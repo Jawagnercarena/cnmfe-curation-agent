@@ -1,0 +1,10 @@
+sessions with a review_meta.txt that has n_final and n_keep: 41; skipped: {'no n_final/n_keep': 0, 'unreadable': 0}
+vCA1: 41 sessions, 1449 final neurons, 1447 keep labels; final neurons without a keep label: 2 = 0.1%
+   per session: median 0.0%, 90th percentile 0.0%, max 3.6%; sessions with none: 39; with n_keep > n_final: 0
+ALL: 41 sessions, 1449 final neurons, 2 of them without a keep label (0.1%)
+   largest share: vCA1/6odorDualDiffRew/AVG5x-TSeries-090726-pnb104-503um-3z-000: n_review 162, n_final 28, n_keep 27, merges logged 3
+   largest share: vCA1/6odorDualDiffRew/AVG5x-TSeries-090526-pnb102-627um-28z-000: n_review 176, n_final 38, n_keep 37, merges logged 4
+   largest share: vCA1/3odor/AVG5x-TSeries-092926-pnb102-460um-3z-000: n_review 164, n_final 20, n_keep 20, merges logged 2
+   largest share: vCA1/3odor/AVG5x-TSeries-092926-pnb99-518um-3z-000: n_review 183, n_final 36, n_keep 36, merges logged 2
+   largest share: vCA1/3odor/AVG5x-TSeries-100126-pnb99-493um-3z-000: n_review 104, n_final 19, n_keep 19, merges logged 2
+   largest share: vCA1/6odorDualDiffRew/AVG5x-TSeries-052126-pnb97-573um-3z-000: n_review 83, n_final 15, n_keep 15, merges logged 1

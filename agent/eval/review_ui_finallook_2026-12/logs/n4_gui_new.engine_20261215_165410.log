@@ -1,0 +1,98 @@
+Starting parallel pool (parpool) using the 'Processes' profile ...
+Connected to parallel pool with 4 workers.
+  [review window] engine attached (pid 89716); requests continue at 1.
+Loading agent pre-curated neurons from review_neuron.mat ...
+  34 neurons in the review set (agent already removed confident rejects).
+
+Reloading raw video data (this may take a moment)...
+Loading full-resolution data (160 x 224 x 2000 frames)...
+
+The data has been loaded into RAM. It has 160 X 224 pixels X 2000 frames. 
+Loading all data requires 0.53 GB RAM
+
+
+Estimating background (no pre-computed weights — takes ~10 min)...
+
+--- STEP 1: Final neuron inspection (spatial footprints + traces) ---
+Delete any remaining bad neurons: (d) to delete, or (m) if the neuron
+is a motion artifact (logged as a motion delete). Close when done.
+
+  [review window] pass 1 (footprint, 34 neurons): waiting for the reviewer...
+  [review window] pass 1 applied: 2 delete(s), 1 of them motion.
+Neurons remaining after your review: 32
+  [checkpoint] saved after stage 1 (32 neurons).
+  [review window] question 2 (intermediate_update): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 2 (32 neurons).
+  [review window] question 3 (pre_video_merge): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 3 (32 neurons).
+
+--- STEP 2: Video inspection (motion artifact check) ---
+Watch for spikes that coincide with global brain motion.
+Tag motion artifacts with (m) so they are logged as motion deletes.
+Close the window when done.
+
+  [review window] pass 4 (video, 32 neurons): waiting for the reviewer...
+  [review window] pass 4 applied: 1 delete(s), 0 of them motion.
+Neurons remaining: 31
+  [review window] question 5 (another_video_pass): waiting for the answer...
+  [review window] answer: No, continue
+  [checkpoint] saved after stage 4 (31 neurons).
+  [review window] question 6 (manual_merge): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 5 (31 neurons).
+
+--- Updating spatial & temporal components on curated set ---
+2 neurons will be merged into 1 new neurons
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Update done (3.4 s). Final neuron count: 29
+  [checkpoint] saved after stage 6 (29 neurons).
+  [review window] final look: the 29 neuron(s) that would be saved go with question 7.
+  [review window] question 7 (final_check): waiting for the answer...
+  [review window] answer: Delete neurons
+  [review window] pass 8 (footprint, 29 neurons): waiting for the reviewer...
+  [review window] pass 8 applied: 2 delete(s), 0 of them motion.
+Neurons remaining after deletion: 27
+Updating components...
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+All pairs of neurons are below the merging criterion!
+
+Update done (2.4 s). Neurons: 27
+  [review window] question 9 (video_after_delete): waiting for the answer...
+  [review window] answer: Skip
+  [checkpoint] saved after stage 7 (27 neurons).
+  [review window] final look: the 27 neuron(s) that would be saved go with question 10.
+  [review window] question 10 (final_check): waiting for the answer...
+  [review window] answer: Merge neurons
+  [review window] merge step 11 (27 neurons): waiting for the reviewer...
+  [review window] merge step 11 applied: 0 group(s), 0 neuron(s) merged away.
+  [checkpoint] saved after stage 7 (27 neurons).
+  [review window] final look: the 27 neuron(s) that would be saved go with question 12.
+  [review window] question 12 (final_check): waiting for the answer...
+  [review window] answer: Save now
+
+Saving keep/delete labels for classifier training...
+  Labels: 20 kept, 14 deleted (from 34 review candidates)
+  Motion deletes: 1 tagged, 1 matched to review candidates.
+  labels.mat saved.
+  review_meta.txt written.
+
+--- Saving final outputs to C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/fl/runs/n4_gui_new/mini_ns ---
+The folder has been created and old results will be overwritten. 
+  Checkpoint cleared (session complete).
+
+=== Done. 27 final neurons saved to C:/Users/julia/AppData/Local/Temp/claude/s/062987124142/scratchpad/fl/runs/n4_gui_new/mini_ns ===
+You can now close MATLAB or process the next session.
+Parallel pool using the 'Processes' profile is shutting down.

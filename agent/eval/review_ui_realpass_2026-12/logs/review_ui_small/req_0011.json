@@ -1,0 +1,1 @@
+{"seq":11,"kind":"ask","key":"video_after_delete","title":"Video Check","text":"Run video inspection on updated set?","default":"Skip","token":"527c89669be23009","buttons":["Yes","Skip"]}

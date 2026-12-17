@@ -1,0 +1,25 @@
+AVG5x-TSeries-091526-pnb106-235um-4z-000: 104 review candidates, 15506 frames
+
+1. default trace units (noise SD above the trace median)
+   the window's zero line sits above CNMF-E's baseline by: median 0.31 SD, 90th percentile 0.70 SD, largest 5.83 SD (candidate #75)
+   so the denoised trace at rest (C = 0) is drawn BELOW the zero line by that much; cells where it is more than 1 SD below: 1 of 104, more than 2 SD: 1
+     # 75: zero line 5.83 SD above baseline; denoised trace above 0.5 SD in 100% of frames; 5th percentile of C = 2.408
+     # 54: zero line 0.96 SD above baseline; denoised trace above 0.5 SD in 44% of frames; 5th percentile of C = 0.000
+     #  3: zero line 0.92 SD above baseline; denoised trace above 0.5 SD in 46% of frames; 5th percentile of C = 0.000
+     #  8: zero line 0.88 SD above baseline; denoised trace above 0.5 SD in 45% of frames; 5th percentile of C = 0.000
+     # 56: zero line 0.88 SD above baseline; denoised trace above 0.5 SD in 44% of frames; 5th percentile of C = 0.000
+
+2. merge screen (each picked trace: minus its own median, over its own noise)
+   suggested pairs (overlap >= 0.30 and r >= 0.70): 2
+   #2 + #121 (r 0.78): window peaks 13 vs 15 SD (ratio 0.89); resting level of the denoised trace -0.87 vs -0.34 SD; MATLAB figure (trace / its max): both peak at 1.00, median level 0.073 vs 0.028
+   #122 + #137 (r 0.74): window peaks 24 vs 8 SD (ratio 3.09); resting level of the denoised trace -0.22 vs -0.11 SD; MATLAB figure (trace / its max): both peak at 1.00, median level 0.009 vs 0.014
+
+3. the stand-in engine after a merge (no MATLAB, nothing re-estimated)
+   merge #121 <- #2: the next pass shows for the merged cell
+     raw trace (grey): the fitted trace, noise 0.627 (was 0.874), largest peak 14 SD (was 15)
+     denoised trace (blue): the survivor's OLD one, never re-estimated: peak 13 SD on the new axis; correlation with the new raw trace 0.822
+     S row (orange, under the trace): a copy of the RAW trace -- non-zero in 100% of frames, negative in 29% (before the merge: non-zero in 1.2%, never negative). Drawn scaled to its maximum, it is a second noisy trace along the bottom of the panel.
+   merge #122 <- #137: the next pass shows for the merged cell
+     raw trace (grey): the fitted trace, noise 0.869 (was 0.766), largest peak 15 SD (was 24)
+     denoised trace (blue): the survivor's OLD one, never re-estimated: peak 14 SD on the new axis; correlation with the new raw trace 0.354
+     S row (orange, under the trace): a copy of the RAW trace -- non-zero in 100% of frames, negative in 44% (before the merge: non-zero in 1.2%, never negative). Drawn scaled to its maximum, it is a second noisy trace along the bottom of the panel.
