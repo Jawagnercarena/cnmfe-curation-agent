@@ -170,6 +170,10 @@ review script, so the session folder ends up with the same files as after a
 MATLAB review. You choose per session: section 3, step 2 (MATLAB) or this
 section (the window).
 
+Both run the repo's one `CNMFe_final_save.m`. Started from MATLAB it shows
+MATLAB's own questions and viewers, as it always has; started by the window it
+sends them to the window instead.
+
 > **Status, December 2026.** The window is new. It has been used for two full
 > reviews, on the central machine; no reviewer machine has run it yet. **Ask
 > the central operator before you review an assigned session in it.**
@@ -187,28 +191,9 @@ as well.
    conda env create -f environment.yml
    conda activate ACORN
    ```
-3. **Build the engine copy.** The window needs a copy of the review script that
-   can talk to it. The copy lives outside the repo; the repo's own
-   `CNMFe_final_save.m` is not changed, and the MATLAB review keeps using it.
-   In the same prompt, still in the repo folder, with a new and empty folder
-   for `ENGINE` (put today's date in its name):
-   ```
-   set ENGINE=D:\acorn_engine_2026-12-15
-   robocopy ca_source_extraction "%ENGINE%\ca_source_extraction" /E
-   robocopy cnmfe_scripts "%ENGINE%\cnmfe_scripts" /E
-   robocopy cvx "%ENGINE%\cvx" /E
-   robocopy deconvolveCa "%ENGINE%\deconvolveCa" /E
-   mkdir "%ENGINE%\review_engine"
-   copy review_engine\AcornReviewUI.m "%ENGINE%\review_engine\"
-   python review_engine\dev_tools\make_edited_script.py . "%ENGINE%" "%ENGINE%\script_edit.diff"
-   ```
-   Each `robocopy` ends with a summary whose `FAILED` column must be 0. The
-   last command must print one line that starts with `edited script:`. If it
-   stops with an `AssertionError` instead, the review script has changed in a
-   way the tool does not know: do not use the window, and tell the central
-   operator. The copy takes about 175 MB.
-4. **After every `git pull`, build a new engine copy** in a new folder and use
-   that one. An old copy keeps running the old code.
+
+That is all the window needs: it runs the review script straight from the repo
+folder. After a later `git pull` nothing has to be rebuilt.
 
 If your MATLAB is not at `C:\Program Files\MATLAB\R2023b\bin\matlab.exe`, copy
 `agent\.env.example` to `agent\.env` and set `CNMFE_MATLAB_EXE` in it.
@@ -220,7 +205,7 @@ If your MATLAB is not at `C:\Program Files\MATLAB\R2023b\bin\matlab.exe`, copy
 2. **Start the window.** In *Anaconda Prompt*:
    ```
    conda activate ACORN
-   python <path-to>\CNMF_E_LEGACY_BIANE_CLAUDE\agent\review_gui.py review "D:\review_work\{area}\{task}\{session}" --engine-root "D:\acorn_engine_2026-12-15"
+   python <path-to>\CNMF_E_LEGACY_BIANE_CLAUDE\agent\review_gui.py review "D:\review_work\{area}\{task}\{session}"
    ```
    Always give the full path of the session folder. The window opens and says
    it is waiting for MATLAB while MATLAB loads the session; on the central
@@ -260,7 +245,7 @@ If your MATLAB is not at `C:\Program Files\MATLAB\R2023b\bin\matlab.exe`, copy
   at the same time.
 - **Stopping and going on.** If you close the window before the save, MATLAB
   stops by itself after 10 minutes. To stop it at once, run the same command
-  with `stop` in place of `review` (and without `--engine-root`). To go on,
+  with `stop` in place of `review`. To go on,
   run the `review` command again: if the script had reached a checkpoint, the
   window asks whether to resume from it.
 - **Only `review` works on a bundle.** The launcher's `view` and `--fake` modes
@@ -282,8 +267,10 @@ If your MATLAB is not at `C:\Program Files\MATLAB\R2023b\bin\matlab.exe`, copy
 
 Review window (section 3c) only:
 
-- **"Not started: ... has no review-window hooks yet"** - `--engine-root` is
-  missing or points at the repo. Give it the engine copy folder.
+- **"Not started: ... has no review-window hooks yet"** - the
+  `CNMFe_final_save.m` in your repo folder is not the current one (an old or a
+  locally changed file). Run `git pull` and start again; if the message stays,
+  tell the central operator.
 - **"Not started: an engine is already running for this session"** - the MATLAB
   of an earlier window is still up. Wait 10 minutes, or run the `stop` command.
 - **"This session has a review_checkpoint.mat that the review window did not
@@ -303,7 +290,8 @@ Review window (section 3c) only:
 - Red guide (pnb* animals): the push builds or refreshes it (`retro_align guide-for-push`, run from the retro project; about 2.5 s when the guide is current; the one first build timed took 48 s). X: must be mapped in the window running the push, because the single images come from there. The push prints the hook's result (`red guide ok`, `NOT MADE: <reason>`, or with `--dry-run` `would be built at push`) and then `red guide: included` or `STALE, NOT included`. A failed guide never blocks the push: the session goes without one. `CNMFE_RETRO_GUIDE_BUILD=0` skips building and only adds a guide that already exists and matches. Re-review bundles only add an existing guide. Ingest never copies a returned guide back.
 - Bring results home + retrain:  `python agent/ingest_returns.py` (auto-discovers every `inbox\<name>\` folder; the reviewer-name prefix is dropped into the canonical tree)
 - Set the server path once via `CNMFE_EXCHANGE_ROOT` (see `agent/.env.example`).
-- Review on the central machine, either way: in MATLAB, run the session's `run_final_review.m` as a reviewer does; in the review window, `<PYTHON_EXE> agent/review_gui.py review <full path of the session folder> --engine-root <engine copy> --area <area>`. State, commands, checks and open steps of the window: [REVIEW_WINDOW.md](REVIEW_WINDOW.md). A bare session name opens the REAL session under the data root. Julian's reviews on the central machine run on a scratch copy, given as a full path, and are then ingested by that path (decided 2026-12-16; the three commands are in REVIEW_WINDOW.md).
+- Review on the central machine, either way: in MATLAB, run the session's `run_final_review.m` as a reviewer does; in the review window, `<PYTHON_EXE> agent/review_gui.py review <full path of the session folder> --area <area>`. State, commands, checks and open steps of the window: [REVIEW_WINDOW.md](REVIEW_WINDOW.md). A bare session name opens the REAL session under the data root. Julian's reviews on the central machine run on a scratch copy, given as a full path, and are then ingested by that path (decided 2026-12-16; the three commands are in REVIEW_WINDOW.md).
+- Since 2026-12-17 the repo's `CNMFe_final_save.m` carries the review-window lines (the script edit), so the window runs from the repo and needs no engine copy; `--engine-root <folder>` still runs it from another root (a test copy). A MATLAB review takes the same statements as before: checked on a small crop, record `agent/eval/review_ui_golive_2026-12/README.md`. Do not switch branches or pull while a review runs from the checkout.
 - A return that was reviewed in the window has the line `ui: python` in `review_meta.txt` and holds a `.review_ui\` folder (ingest skips dot folders). Since 2026-12-16 such a return is ingested like any other: its `labels.mat` is made by the same rule as a MATLAB review's (REVIEW_WINDOW.md, open step 5).
 - Reviewer machines get their Python from `environment.yml` (environment `ACORN`); section 3c is the reviewer's side of the window.
 - **Server safety:** these scripts never delete anything from the server. `push`

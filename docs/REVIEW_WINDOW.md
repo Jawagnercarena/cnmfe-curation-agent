@@ -14,21 +14,23 @@ review window is a second front end for that same script. A Python window
 (Tk + matplotlib) is the screen and the keyboard; MATLAB still computes
 everything.
 
-The window starts an EDITED COPY of the script under `matlab -batch`. At each
-prompt, viewer or merge figure the script writes its neuron set and a request
+The window starts the script under `matlab -batch` with `REVIEW_UI` set (until
+2026-12-17 an edited copy of it; since then the edit is in the repo's script,
+below). At each prompt, viewer or merge figure the script writes its neuron set and a request
 into `<session>/.review_ui/`, waits for the window's reply file, applies it
 with the statements the MATLAB viewers use, and carries on. The step sequence,
 the updates, the checkpoints, the label rule and the save are the script's.
 
-Three things are not done on purpose:
+The live `CNMFe_final_save.m` carries the edit since 2026-12-17 (Julian: "yes,
+apply the edit and rewrite section 3c"), so the checkout itself is the window's
+engine (below).
 
-- The live `CNMFe_final_save.m` is NOT edited. The edit exists as a diff, and
-  the window runs from an engine copy in scratch (below). Applying it to the
-  live file waits for Julian's go-ahead.
+Two things are not done on purpose:
+
 - Remote reviewers keep the MATLAB tool. Their path must behave exactly as
   before. Since 2026-12-15 `docs/REVIEW_SETUP.md` section 3c also tells a
-  reviewer how to use the window instead (Python from `environment.yml`, an
-  engine copy built by hand). No reviewer machine has run it, and the section
+  reviewer how to use the window instead (Python from `environment.yml`; no
+  engine copy since 2026-12-17). No reviewer machine has run it, and the section
   tells reviewers to ask the operator first.
 - Nothing of this is pushed or merged. It was committed on 2026-12-15 on
   branch `review-window-2026-12-15`, which starts from commit 5519583 of
@@ -46,7 +48,7 @@ scikit-image 0.25.2 and tifffile 2025.2.18 were added to it.
 |---|---|
 | `<PYTHON_EXE> agent/review_gui.py view <session>` | Read-only viewer on a pending session. No MATLAB, nothing written into the session folder. |
 | `... review <session> --fake` | The review window against a Python stand-in for MATLAB. Nothing is computed or saved. For trying the screen, never for judging traces. |
-| `... review <session folder> --engine-root <engine copy> --area vCA1` | The real review, MATLAB as the engine. Writes the same outputs into the session folder as a MATLAB review. |
+| `... review <session folder> --area vCA1` | The real review, MATLAB as the engine, run from this checkout. Writes the same outputs into the session folder as a MATLAB review. `--engine-root <folder>` runs it from another root instead (a test copy). |
 | `... status <session>` / `... stop <session>` | What is known about the session's engine / ask it to stop (it keeps its checkpoint). |
 
 `<session>` is a folder, or a bare name that is looked up under the data root:
@@ -55,25 +57,33 @@ copy, given as a full path. `--area` is needed for a folder outside the data
 root. Do not pass `--pool` at full size (it makes the background step run
 serially). The launcher's docstring lists every option.
 
-**The engine copy.** A folder holding `ca_source_extraction`, `cnmfe_scripts`,
-`cvx`, `deconvolveCa` (copied from the repo), `review_engine/AcornReviewUI.m`,
-and the edited script, which
-`review_engine/dev_tools/make_edited_script.py <repo> <out_root> <diff_path>`
-builds from the live script without touching it. With the live script at
-SHA-256 `DB2039FD8BC2816E...` the edited script is `B1D4A1C7CAB91C34...`, and the
-diff it writes must equal `review_engine/CNMFe_final_save_review_ui.diff`
-(`BD0D9CECB715A611...`).
+**The script edit (applied 2026-12-17).** Until that day the live script was
+left alone and the window ran from an "engine copy" in scratch: the four
+library folders, `review_engine/AcornReviewUI.m` and an edited script built by
+`review_engine/dev_tools/make_edited_script.py`. On 2026-12-17, at Julian's
+word, the edited script was put in place of the live one: SHA-256
+`DB2039FD8BC2816E...` before, `B1D4A1C7CAB91C34...` after, which is the script
+the go-live check ran (table below). The change is the committed diff
+`review_engine/CNMFe_final_save_review_ui.diff` (`BD0D9CECB715A611...`): 94
+lines added, 25 removed. The engine class is `AF24613C58FD31F0...`.
 
-The engine class and the script edit changed twice on 2026-12-15: for the
-notice about changed footprints, and for the final look (class now
-`AF24613C58FD31F0...`). Before the final look they were class
-`8DD1A4D002B095E3...`, edited script `2A028EF6DBEE59E7...`, diff
-`D920CB934236C898...`; the real pass and the full-size comparison ran on older
-copies still. Checked 2026-12-16: `C:\acorn_scratch\realpass2_pnb102\engine_root`
-is a current copy (edited script `B1D4A1C7CAB91C34...`, class
-`AF24613C58FD31F0...`); the one under `realpass_pnb106` is old and has neither
-the notice nor the final look. A copy is stale as soon as the repo's MATLAB
-code, the class or the diff changes: compare the hashes before a review.
+What follows from it:
+
+- `review` needs no `--engine-root`: the launcher runs the script of this
+  checkout (`engine.engine_root_default`). The engine copies under
+  `C:\acorn_scratch` are not needed any more (`realpass2_pnb102\engine_root`
+  held this script and class on 2026-12-16; the one under `realpass_pnb106` is
+  older). A copy is stale as soon as the repo's code changes.
+- A MATLAB review (`run_final_review.m`, or the script by hand) runs the same
+  file with `ui` empty: MATLAB's own dialogs, viewers and merge figure, as
+  before.
+- The checkout is the engine, as it always was for a MATLAB review: do not
+  switch branches or pull while a review runs from it.
+- A review started from the checkout writes the commit into `review_meta.txt`
+  (`repo_hash`); from an engine copy it was `unknown`. The hash names the
+  commit, not uncommitted changes.
+- `make_edited_script.py` starts from the unedited script and now stops with
+  an `AssertionError` on this checkout; it and the diff file are records.
 
 **Julian's reviews on the central machine (decided 2026-12-16: "scratch plus
 ingest").** A session is reviewed on a scratch copy and then ingested, never
@@ -83,7 +93,7 @@ review done in place leaves none), and the real folder is untouched until the
 review is finished. Per session, from the repo folder:
 
     <PYTHON_EXE> agent/eval/review_ui_realpass2_2026-12/tools/copy_session.py "D:\Julian_CNMFe\vCA1\Block_Valence\<session>" "C:\acorn_scratch\valence\<session>"
-    <PYTHON_EXE> agent/review_gui.py review "C:\acorn_scratch\valence\<session>\session\<session>" --engine-root "C:\acorn_scratch\realpass2_pnb102\engine_root" --area vCA1
+    <PYTHON_EXE> agent/review_gui.py review "C:\acorn_scratch\valence\<session>\session\<session>" --area vCA1
     <PYTHON_EXE> agent/ingest_returns.py "C:\acorn_scratch\valence\<session>\session\<session>" --dry-run
 
 The copy tool refuses a session that already holds `labels.mat` or
@@ -122,6 +132,7 @@ sessions had no labels; none had a MATLAB checkpoint or an assignment.
 | Marking in the final look | 12-16 | Window side only, engine unchanged. Tests above. Real MATLAB on the non-square small crop, two reviews: two cells deleted in a pass (scripted reviewer) against the same two marked in the final look (the real window on autopilot): outputs identical, labels and motion tags included; MATLAB took the pass the window answered by itself. Eight mutants | `agent/eval/review_ui_requests_2026-12/README.md` |
 | Second pass replayed with one more delete | 12-16 | At Julian's word ("yes, do the replay"). His recorded answers were given to MATLAB again on a fresh copy: every request and all 13 neuron sets equal the record value for value up to the last "Final Check", the saved 52. There #135, the motion-deleted #205 under another number, was deleted as motion (the reply a mark in the final look sends). After the update: 51 neurons, lowest similarity 0.990, the notice names no cell, saved. The other 51 against his saved set: footprint cosine 0.990 at the lowest, raw-trace r 0.9989; no saved neuron near the deleted signal (closest footprint 0.06). `labels.mat` differs in one candidate (#205: keep to delete, with a motion tag). 8.5 min. The tool was first checked on the small crop against the real window marking the same cell: identical | `agent/eval/review_ui_realpass2_2026-12/plus_one/README.md` |
 | Go-live check of the script edit | 12-16 | At Julian's word ("run the go-live check"). Real MATLAB on the non-square small crop, MATLAB front end, `REVIEW_UI` unset, eleven scripted reviews from two roots that differ only in the script (live against edited) and the engine class. All eleven dialogs, both viewers with deletes, motion deletes, four splits and two trims, and all three merge steps were taken. Six comparisons, all identical, labels, motion tag and merge logs included: the full review; a review stopped at "Final Check" and resumed; the same stopped by the LIVE script and resumed by the EDITED one; "Start over"; "Overwrite" of an existing review. "Cancel" leaves the folder unchanged. No `.review_ui` folder and no `ui:` line on this path. Small crop only | `agent/eval/review_ui_golive_2026-12/README.md` |
+| Script edit applied | 12-17 | At Julian's word ("yes, apply the edit and rewrite section 3c"). The live script now is the script the go-live check ran (hash equal). With the checkout itself as the root, on the non-square small crop with real MATLAB: a review through the real window on autopilot, no `--engine-root`, equals the same review run from an engine copy on 12-16, and its last final look is the saved set; a scripted review with the MATLAB front end (deletes, motion deletes, four splits, two trims, a delete at "Final Check"; no merge step) equals the original script's. The seven test files pass. The runs wrote nothing into the checkout | `agent/eval/review_ui_golive_2026-12/README.md`, "Applied" |
 
 Measured at full size (one session, 512 x 512, 15,506 frames):
 
@@ -131,7 +142,8 @@ Measured at full size (one session, 512 x 512, 15,506 frames):
 | Held while the reviewer works in pass 1 | 66 GB | 96.5 GB |
 | Launch to the first pass | about 2.5 min | about 2.2 min |
 
-Not checked: a person at the window as changed on 2026-12-16 (the
+Not checked: the script in the checkout at full size (the next real review
+is its first); a person at the window as changed on 2026-12-16 (the
 standard-deviation image, the whole-field band, the merge screen's outlines,
 its light under the mouse and its stacked traces, the wider notice, marking in
 the final look: seen in off-screen renders and driven in a hidden window
@@ -211,14 +223,13 @@ stays):
    Check" and a resume did not come up. The same day the review was replayed
    with one more motion delete, #135 (table above): 51 neurons, in a second
    scratch copy.
-4. Go live: apply the script edit to the live `CNMFe_final_save.m`. Julian's
-   go-ahead, and only while no MATLAB review runs from this checkout. The
-   check he asked for on 2026-12-16 is done (table above): with the MATLAB
-   front end the edited script gives what the live script gives, on the small
-   crop. Not applied. Applying it also means rewriting section 3c of
-   `docs/REVIEW_SETUP.md` (no engine copy any more) and the engine-copy
-   paragraph above; `make_edited_script.py` then no longer applies, since it
-   starts from the unedited script.
+4. Go live: apply the script edit to the live `CNMFe_final_save.m`. DONE
+   2026-12-17 (Julian: "yes, apply the edit and rewrite section 3c"), after
+   the check of 2026-12-16 and while no MATLAB was running. Checked afterwards
+   from the checkout itself, both front ends, on the small crop (table above).
+   Section 3c of `docs/REVIEW_SETUP.md` no longer has an engine copy. Committed
+   that day on the review-window branch, local only. Reviewers get the script
+   when the branch is merged and they pull.
 5. The label rule for sessions reviewed in the window. DECIDED 2026-12-16
    (Julian: "keep the label rule"): `labels.mat` is made by the script's
    footprint matching, as for a MATLAB review, and a window review is
@@ -230,10 +241,9 @@ stays):
    retrained at 18:37 on 227 sessions.
 6. A first window review on a reviewer machine (added 2026-12-15, after the
    reviewer instructions were written): an environment built from
-   `environment.yml`, an engine copy built with the recipe of
-   `docs/REVIEW_SETUP.md` section 3c, a pulled bundle. Of this only the recipe
-   was run, on the central machine: it gives the edited script
-   `2A028EF6DBEE59E7...` and a diff equal to the repo's.
+   `environment.yml`, the merged branch pulled, a pulled bundle. None of it
+   has been run. (The engine-copy recipe of the first version of section 3c
+   is gone since 2026-12-17.)
 
 Built on 2026-12-16 at Julian's word ("build all five"), from his requests of
 the second real pass (`agent/eval/review_ui_realpass2_2026-12/notes_during_pass.md`):

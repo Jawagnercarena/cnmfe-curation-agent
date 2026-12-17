@@ -1,0 +1,23 @@
+{
+ "answers": [
+  ["Intermediate Update", "Yes"],
+  ["Pre-Video Merge", "Skip"],
+  ["Video Review", "Yes, go again"],
+  ["Video Review", "No, continue"],
+  ["Manual Merge", "Skip"],
+  ["Final Check", "Delete neurons"],
+  ["Video Check", "Yes"],
+  ["Video Review", "No, continue"],
+  ["Final Check", "Save now"]
+ ],
+ "passes": [
+  {"del": [3, 10], "motion": [6, 12],
+   "split": [[2, 90, 102, 91, 95], [2, 90, 102, 103, 107], [6, 64, 86, 7, 51], [7, 39, 73, 132, 148]],
+   "trim": [[5, 107, 145, 109, 147], [7, 47, 65, 132, 165]]},
+  {"del": [2], "motion": [], "split": [], "trim": []},
+  {"del": [], "motion": [1], "split": [], "trim": []},
+  {"del": [4], "motion": [], "split": [], "trim": []},
+  {"del": [], "motion": [], "split": [], "trim": []}
+ ],
+ "merges_m": []
+}

@@ -1,0 +1,7 @@
+test_review_ui_orient.py: 18 ok lines, 0 FAIL lines, last line: RESULT: ALL PASS
+test_review_ui_stats.py: 53 ok lines, 0 FAIL lines, last line: RESULT: ALL PASS
+test_review_ui_panels.py: 105 ok lines, 0 FAIL lines, last line: RESULT: ALL PASS
+test_review_ui_protocol.py: 100 ok lines, 0 FAIL lines, last line: RESULT: ALL PASS
+test_review_ui_window.py: 185 ok lines, 0 FAIL lines, last line: RESULT: ALL PASS
+test_review_ui_reference.py: 48 ok lines, 0 FAIL lines, last line: RESULT: ALL PASS
+test_review_ui_winlog.py: 24 ok lines, 0 FAIL lines, last line: RESULT: ALL PASS

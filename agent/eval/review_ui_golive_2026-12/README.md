@@ -102,3 +102,49 @@ resume, and everything was run again.
   desktop in place of `-batch`: all answers came from doubles.
 - Another MATLAB release than R2023b; a reviewer machine.
 - More than one "Resume" point: the stop was after stage 6 only.
+
+## Applied (2026-12-17)
+
+Julian, 2026-12-17: "yes, apply the edit and rewrite section 3c." Record:
+`applied_2026-12-17/` (`logs/`, `tools/`).
+
+How: `review_engine/dev_tools/make_edited_script.py` built the edited script
+from the live one into scratch; its SHA-256 was `B1D4A1C7CAB91C34`, the script
+this check ran, and the diff it wrote was byte-equal to the committed one. No
+MATLAB was running. That file was then copied over `CNMFe_final_save.m` in the
+checkout (before: `DB2039FD8BC2816E`, equal to the committed file; after:
+`B1D4A1C7CAB91C34`, 898 -> 967 lines, +94 -25). The launcher now takes the
+checkout as its engine (`engine.script_has_hooks` true for the default root).
+
+Checked afterwards, the checkout itself as the root:
+
+- The seven `agent/test_review_ui_*.py` files: 18 / 53 / 105 / 100 / 185 / 48 /
+  24 checks, all `RESULT: ALL PASS` (`logs/tests_summary.txt`).
+- The real window, hidden and on autopilot, with NO `--engine-root`
+  (`tools/gui_run_repo.py`, `tools/spec_mark_look.json`): "MATLAB engine
+  started from" names the checkout; 11 requests, 27 neurons saved, engine exit
+  code 0. Against the same review run from an engine copy on 2026-12-16:
+  identical; the last final look is the saved set.
+- The MATLAB front end with the doubles (`tools/frontend_run.py`,
+  `tools/nomerge.json`: 2 deletes, 2 motion deletes, 4 splits, 2 trims, the
+  intermediate update, three video passes, a delete at "Final Check"; no merge
+  step, because the merge figure's double exists only in scratch roots and is
+  never written into the checkout). The original script from `root_orig`
+  against the script in the checkout: identical, 29 neurons, 23 keep labels,
+  1 motion tag; no `.review_ui` folder and no `ui:` line in either.
+- "Identical" as above (`logs/compare_apply.log`): A, C, C_raw, S, C_df differ
+  by 0, labels and motion tags equal, the six text outputs byte-identical.
+- `git status` of the checkout, ignored files included, was the same before
+  and after the three runs: a review writes nothing into the checkout. No
+  MATLAB was left over.
+
+Seen in these runs: a review started from the checkout writes the commit into
+`review_meta.txt` (`repo_hash: 5e63ed4`); from an engine copy it was
+`unknown`. The hash names the commit, not uncommitted changes.
+
+Since then `make_edited_script.py` no longer runs on the checkout (it starts
+from the unedited script and stops with an `AssertionError`), and
+`tools/golive_setup.py` refuses for the same reason (it checks the live
+script's old hash). Both, and the diff file, are records. Still not checked:
+everything under "Not checked" above; the first full-size run of the script in
+the checkout is the next real review.
