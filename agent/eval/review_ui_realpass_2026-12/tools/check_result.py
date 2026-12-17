@@ -78,7 +78,8 @@ def main(argv) -> int:
         if ":" in ln:
             k, v = ln.split(":", 1)
             meta[k.strip()] = v.strip()
-    say("review_meta.txt: " + "; ".join(f"{k}: {v}" for k, v in meta.items()))
+    # without the machine field: this log is kept as a record in a public repository
+    say("review_meta.txt: " + "; ".join(f"{k}: {v}" for k, v in meta.items() if k != "machine"))
     n_review = int(meta.get("n_review", -1))
     n_keep = int(meta.get("n_keep", -1))
     n_final = int(meta.get("n_final", -1))

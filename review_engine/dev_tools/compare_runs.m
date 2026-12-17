@@ -63,6 +63,15 @@ end
 pa = dir(fullfile(dir_a, '*_neurons', '*.png')); pb = dir(fullfile(dir_b, '*_neurons', '*.png'));
 fprintf('per-neuron images: %d vs %d\n', numel(pa), numel(pb));
 ma = fileread(fullfile(dir_a, 'review_meta.txt')); mb = fileread(fullfile(dir_b, 'review_meta.txt'));
-fprintf('review_meta.txt A: %s\n', strrep(strtrim(ma), newline, ' | '));
-fprintf('review_meta.txt B: %s\n', strrep(strtrim(mb), newline, ' | '));
+fprintf('review_meta.txt A: %s\n', meta_line(ma));
+fprintf('review_meta.txt B: %s\n', meta_line(mb));
+end
+
+function s = meta_line(text)
+% review_meta.txt on one line, WITHOUT its machine field.  The logs this tool
+% writes are kept as records in a public repository, and the name of the
+% machine a review ran on has no place there.
+lines = regexp(strtrim(text), '\r?\n', 'split');
+lines = lines(cellfun(@isempty, regexp(lines, '^\s*machine\s*:', 'once')));
+s = strjoin(lines, ' | ');
 end
